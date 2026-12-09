@@ -309,7 +309,6 @@ const courseData = [
         <tr><td>प्रदेश</td><td>pradesh</td><td>Province</td></tr>
         <tr><td>वडा कार्यालय</td><td>vaḍā kāryālaya</td><td>Ward office</td></tr>
     </tbody></table></div>
-    <details class="pc-source-details"><summary>Sources</summary><ul><li><a href="https://www.lawcommission.gov.np/content/13437/the-constitution-of-nepal/" target="_blank" rel="noopener">Constitution of Nepal — Nepal Law Commission</a> (Articles 2, 4, 56–57, 61–76, 83–86, 100, 127, 133 and Schedules 5–9).</li><li><a href="https://hr.parliament.gov.np/" target="_blank" rel="noopener">Federal Parliament</a></li><li><a href="https://mofaga.gov.np/" target="_blank" rel="noopener">Ministry of Federal Affairs and General Administration</a></li><li><a href="https://election.gov.np/" target="_blank" rel="noopener">Election Commission of Nepal</a></li></ul></details>
 </div>`
                     },
                     {
