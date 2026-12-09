@@ -431,6 +431,36 @@
 .government-page .gov-quiz p {margin:.7rem 0 0;font-size:.88rem;}
 @media(max-width:620px){.government-page .gov-timeline{grid-template-columns:repeat(5,minmax(0,1fr));}.government-page .gov-timeline span{font-size:.65rem;}.government-page .gov-branches,.government-page .gov-compare,.government-page .gov-parliament,.government-page .gov-watchdogs{grid-template-columns:1fr;}.government-page .gov-local-counts{grid-template-columns:repeat(2,minmax(0,1fr));}.government-page .gov-two{gap:6px;}.government-page .gov-two>div{padding:.55rem;}.government-page .gov-two small{font-size:.62rem;}.government-page .gov-tier{grid-template-columns:46px minmax(0,1fr);gap:8px;padding:.8rem;}}
 
+    
+/* The People and Cultures: compact explanatory visuals, not a directory of cards. */
+.people-portrait .pc-stats { margin:1.3rem 0 .45rem; }
+.people-portrait .pc-photo-pair { margin:1.35rem 0 1.65rem;align-items:start; }
+.people-portrait .pc-photo img { object-fit:contain; width:100%;max-height:390px;height:auto;aspect-ratio:auto;background:var(--bg-surface); }
+.people-portrait .pc-photo-pair img { width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:var(--bg-surface); }
+.people-portrait .people-labels { margin:1rem 0 1.6rem;border-top:1px solid var(--pc-border); }
+.people-portrait .people-labels>div { padding:.8rem .2rem;border-bottom:1px solid var(--pc-border); }
+.people-portrait .people-labels p { margin:.18rem 0 0;font-size:.92rem;line-height:1.6; }
+.people-portrait .people-language-chart { margin:1.3rem 0 .5rem;display:grid;gap:.65rem; }
+.people-portrait .people-lang-row { display:grid;grid-template-columns:minmax(110px,155px) minmax(65px,1fr) 46px;align-items:center;gap:10px;font-size:.88rem; }
+.people-portrait .people-lang-row small { display:block;color:var(--text-muted);font-size:.7rem; }
+.people-portrait .people-lang-row b { text-align:right;font-size:.8rem;font-variant-numeric:tabular-nums; }
+.people-portrait .people-lang-track { height:9px;border-radius:2px;background:var(--bg-surface-hover);overflow:hidden; }
+.people-portrait .people-lang-track>div { background:var(--link-color);height:100%;border-radius:2px; }
+.people-portrait .people-religion-bar { display:flex;overflow:hidden;border-radius:5px;height:15px;margin:1.3rem 0 .7rem; }
+.people-portrait .people-religion-key { display:flex;flex-wrap:wrap;gap:5px 15px;font-size:.79rem;color:var(--text-content);margin-bottom:.5rem; }
+.people-portrait .people-religion-key span { display:flex;align-items:center;gap:5px; }
+.people-portrait .people-religion-key span:before { content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:#999; }
+.people-portrait .people-religion-key span:nth-child(1):before {background:#c88d4d}
+.people-portrait .people-religion-key span:nth-child(2):before {background:#6b9b89}
+.people-portrait .people-religion-key span:nth-child(3):before {background:#6a88b2}
+.people-portrait .people-religion-key span:nth-child(4):before {background:#ad7597}
+.people-portrait .people-religion-key span:nth-child(5):before {background:#a4a86c}
+.people-portrait .people-festivals,.people-portrait .people-words { min-width:0;font-size:.9rem; }
+.people-portrait .people-festivals td,.people-portrait .people-words td { font-size:.9rem;vertical-align:top; }
+.people-portrait .people-festivals td:first-child { width:35%; }
+.people-portrait .people-words td:first-child { font-size:1rem;font-weight:600; }
+@media(max-width:600px) { .people-portrait .people-lang-row {grid-template-columns:minmax(86px,110px) minmax(40px,1fr) 40px;gap:7px;font-size:.8rem;} .people-portrait .pc-photo-pair {grid-template-columns:1fr;} .people-portrait .people-festivals td,.people-portrait .people-words td {padding:8px 6px;font-size:.83rem;} }
+
     </style>
     <script>
         // Load theme before render to prevent flash
@@ -529,7 +559,7 @@
         </aside>
     </div>
 
-    <script src="js/data.js?v=8"></script>
+    <script src="js/data.js?v=9"></script>
     <script>
         // Part 1: About Nepal navigation structure
         (function () {
@@ -551,137 +581,7 @@
 
             if (people) {
                 people.title = 'The People and Cultures';
-                people.content = `
-                    <div class="people-cultures-page">
-                        <p class="pc-lede">Nepal has roughly <strong>29 million people</strong>, but there is no single “Nepali people” in an ethnic sense. The 2021 census recorded <strong>142 caste and ethnic groups</strong> and <strong>124 mother tongues</strong>. No single group, language, religion, or way of life can stand in for the whole country.</p>
-                        <p>That diversity makes more sense once you look at the geography. Nepal sits between the Gangetic plains of South Asia and the Tibetan Plateau, with mountains, valleys and old trade routes in between. Different peoples settled, migrated, traded, fought, mixed and built kingdoms here long before the modern border existed. Modern Nepal is what happened when many of those historical worlds gradually became one country.</p>
-
-                        <div class="pc-mosaic" aria-label="Cultural celebrations in Nepal">
-                            <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Tamang_Sonam_Losar_2019.jpg/1280px-Tamang_Sonam_Losar_2019.jpg" alt="Crowd at a Tamang Sonam Lhosar celebration in Kathmandu"></figure>
-                            <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Gurung_Tamu_Lhosar_2018_01.jpg/1280px-Gurung_Tamu_Lhosar_2018_01.jpg" alt="Gurung people during Tamu Lhosar in Kathmandu"></figure>
-                            <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Kirat_Rai_ethnic_womens_in_Sakela_Ubhauli_festival.jpg/1280px-Kirat_Rai_ethnic_womens_in_Sakela_Ubhauli_festival.jpg" alt="Rai women during the Sakela festival"></figure>
-                            <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Tharu_Dance_during_Maghi.jpg/1280px-Tharu_Dance_during_Maghi.jpg" alt="Tharu dance during Maghi in Nepal"></figure>
-                        </div>
-                        <p class="pc-mosaic-caption">Four celebrations, four cultural worlds, one country. Sonam Lhosar, Tamu Lhosar, Sakela and Maghi.</p>
-
-                        <div class="pc-stats">
-                            <div class="pc-stat"><strong>29.16M</strong><span>population in the 2021 census</span></div>
-                            <div class="pc-stat"><strong>142</strong><span>recorded caste / ethnic groups</span></div>
-                            <div class="pc-stat"><strong>124</strong><span>recorded mother tongues</span></div>
-                            <div class="pc-stat"><strong>44.9%</strong><span>reported Nepali as mother tongue</span></div>
-                        </div>
-
-                        <div class="pc-note"><strong>Read this first:</strong> caste, ethnicity, language, religion and region are not the same thing. A Tamang is not simply a position in the Hindu caste system. Madhesi is not one caste. Dalit is not one community. Janajati includes dozens of very different peoples. These labels overlap, and real lives are messier than census boxes.</div>
-
-                        <h2>Many histories, one country</h2>
-                        <p>People did not arrive in Nepal through one door. The southern plains connect naturally with the old cultural regions of Mithila, Bhojpuri and Awadh. The northern valleys connect with the Tibetan and wider Himalayan world. The middle hills developed their own kingdoms, languages and communities. Kathmandu Valley became a major meeting point between them. Nepal therefore did not begin as one homogeneous people who later became diverse. It was already diverse when the modern state expanded around it.</p>
-
-                        <div class="pc-profiles">
-                            <div class="pc-profile"><div class="pc-profile-title">Khas-Arya</div><p>Kshetri, Hill Brahman or Bahun, Thakuri and Sanyasi/Dasnami make up a large part of the hill population. The old Khas world was especially important in western Nepal, and the language once called Khas Kura eventually developed into modern Nepali. Bahuns were historically associated with priestly and scholarly roles, Kshetris with warrior and ruling traditions, and Thakuris with royal lineages. Those are historical patterns, not modern job descriptions.</p></div>
-                            <div class="pc-profile"><div class="pc-profile-title">Adivasi Janajati</div><p>Nepal officially recognizes 60 Indigenous Nationalities. This umbrella includes peoples as different as Magar, Tamang, Gurung, Newar, Rai, Limbu, Sherpa and Tharu. Many had their own languages, ritual systems and political traditions before incorporation into the modern Nepali state. There is no single “Janajati culture.”</p></div>
-                            <div class="pc-profile"><div class="pc-profile-title">Magar, Tamang and Gurung</div><p>Magars are Nepal's largest Janajati population and have deep roots in the central and western hills. Tamangs are strongly concentrated around the hills surrounding Kathmandu and retain important Buddhist and local ritual traditions. Gurungs, or Tamu, are historically associated with the Gandaki region. Magars and Gurungs also became prominent in Gurkha military history. <strong>Gurkha is not an ethnicity.</strong></p></div>
-                            <div class="pc-profile"><div class="pc-profile-title">Kirati east</div><p>Eastern Nepal contains Rai, Limbu or Yakthung, Yakkha, Sunuwar and other communities linked broadly with Kirati histories. “Rai” itself contains numerous linguistic groups rather than one single language. Rai and Limbu traditions are strongly connected with <em>Mundhum</em>, orally transmitted bodies of ritual knowledge, genealogy, cosmology and story.</p></div>
-                        </div>
-
-                        <h2>Newars and Kathmandu Valley</h2>
-                        <p>The Newars, or Newa, developed much of the historic urban civilization of Kathmandu Valley. Kathmandu, Patan and Bhaktapur grew through Newar trade, agriculture, architecture, metalwork, woodcarving, temples, Buddhist monasteries and dense networks of festivals. Newar society itself is highly diverse, containing Hindu and Buddhist traditions, internal caste groups, merchants, farmers, artisans and priests. Their historic language is <strong>Nepal Bhasa</strong>, which is different from modern Nepali despite the confusing name.</p>
-
-                        <figure class="pc-photo">
-                            <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Indra_Jatra,_Kathmandu_Durbar_Square.jpg/1280px-Indra_Jatra,_Kathmandu_Durbar_Square.jpg" alt="Crowds during Indra Jatra at Kathmandu Durbar Square">
-                            <figcaption class="pc-credit">Indra Jatra, Kathmandu Durbar Square. Photo: Shadow Ayush, CC BY-SA 4.0.</figcaption>
-                        </figure>
-
-                        <h2>From the high Himalaya to Madhesh</h2>
-                        <p>Climb north and the cultural landscape changes again. Sherpa society developed in close connection with Tibetan Buddhism and the high Himalayan world, especially around Solukhumbu. The international use of “sherpa” for a guide hides a basic fact: <strong>Sherpa is a people, not an occupation.</strong> Other northern communities include Thakali, Lopa of Mustang, Dolpo peoples, Hyolmo, Lhomi, Walung and others whose histories were shaped by high-altitude agriculture and trade across Himalayan passes.</p>
-
-                        <figure class="pc-photo">
-                            <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Tengboche_Buddhist_Monastery,_Nepal.jpg/1280px-Tengboche_Buddhist_Monastery,_Nepal.jpg" alt="Tengboche Buddhist Monastery in Nepal">
-                            <figcaption class="pc-credit">Tengboche Buddhist Monastery. Photo: Vyacheslav Argenberg, CC BY 4.0.</figcaption>
-                        </figure>
-
-                        <p>Descend into the Tarai and another Nepal appears. The <strong>Tharu</strong> are one of the country's largest Indigenous populations, with several distinct regional cultures. Twentieth-century malaria eradication, forest clearance and migration from the hills transformed the plains. Development opened roads and farmland, but many Tharu families also lost land and some became trapped in systems such as Kamaiya bonded labour, later abolished.</p>
-                        <p><strong>Madhesh</strong> is broader still. Madhesi is not one ethnicity or caste. Southern Nepal contains Yadav, Teli, Kushwaha/Koiri, Kurmi, Kayastha, Tarai Brahman, Dalit, Muslim and many other communities. Maithili, Bhojpuri, Bajjika and Awadhi cultural regions continue across the Nepal-India border. Political borders can be precise on a map while culture remains continuous across them.</p>
-
-                        <div class="pc-photo-pair">
-                            <figure>
-                                <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Tharu_Dance_during_Maghi.jpg/1280px-Tharu_Dance_during_Maghi.jpg" alt="Tharu dance during Maghi">
-                                <figcaption class="pc-credit">Maghi celebration. Photo: Sussidip, CC BY-SA 4.0.</figcaption>
-                            </figure>
-                            <figure>
-                                <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Janaki_Mandir_Janakpur_Nepal.jpg/1280px-Janaki_Mandir_Janakpur_Nepal.jpg" alt="Janaki Mandir in Janakpur, Nepal">
-                                <figcaption class="pc-credit">Janaki Mandir, Janakpur. Photo: Baap8969, CC0.</figcaption>
-                            </figure>
-                        </div>
-
-                        <p>Nepal's Muslim population is concentrated especially in the Tarai but is present across the country. Nepali Muslims may speak Urdu, Maithili, Bhojpuri, Awadhi, Nepali or several languages. Islam has been part of Nepal's social landscape for centuries, not an outside footnote to it.</p>
-
-                        <h2>Language: another map of Nepal</h2>
-                        <p>The 2021 census recorded 124 mother tongues, yet only about <strong>44.9% of Nepalis reported Nepali as their mother tongue</strong>. Nepali nevertheless functions far more widely as the country's common language through government, school, media, migration and everyday communication between communities.</p>
-                        <div class="pc-language-line">
-                            <span class="pc-pill">Nepali 44.9%</span><span class="pc-pill">Maithili 11.0%</span><span class="pc-pill">Bhojpuri 6.2%</span><span class="pc-pill">Tharu 5.9%</span><span class="pc-pill">Tamang ≈4.9%</span><span class="pc-pill">Bajjika 3.9%</span><span class="pc-pill">Awadhi 3.0%</span><span class="pc-pill">Nepal Bhasa ≈3.0%</span>
-                        </div>
-                        <p>Most languages belong to two large families: <strong>Indo-Aryan</strong>, including Nepali, Maithili, Bhojpuri and Awadhi, and <strong>Sino-Tibetan</strong>, including Tamang, Nepal Bhasa, Gurung, Sherpa, Limbu and many Kirati languages. Nepal also contains smaller linguistic families and the remarkable Kusunda language isolate. A person may use one ancestral language at home, Nepali with strangers, Hindi through media and English at school or work. Multilingualism is ordinary.</p>
-                        <p>Some communities now have far more people identifying with an ancestry than actively speaking its language. A language can disappear from the mouth before it disappears from memory.</p>
-
-                        <h2>Religion and festivals</h2>
-                        <p>The census records Nepal as roughly <strong>81% Hindu, 8% Buddhist, 5% Muslim, 3% Kirat and 2% Christian</strong>, with smaller Bon, Prakriti, Jain, Sikh and Baha'i populations. Lived religion is less tidy. Hindu and Buddhist practices overlap deeply in Kathmandu Valley. Tamang and Himalayan traditions can combine Buddhism with older local ritual practices. Rai and Limbu worlds include Mundhum, ancestor and nature traditions. Religion can be belief, but it can also be inheritance, family ritual and place.</p>
-                        <p>The festival calendar is equally layered. Dashain and Tihar dominate much of Hindu Nepal; Chhath is central across much of the plains; Newar communities celebrate Indra Jatra, Bisket Jatra, Gai Jatra and Mha Puja; Rai communities celebrate Sakela; Tamangs Sonam Lhosar; Gurungs Tamu Lhosar; Tharus Maghi; Buddhists Buddha Jayanti; Muslims Eid. “Nepali festivals” is therefore slightly misleading. They are <strong>festivals celebrated by Nepalis</strong>.</p>
-
-                        <h2>Caste, family and everyday social life</h2>
-                        <p>The familiar Hindu model of Brahmin, Kshatriya, Vaishya and Shudra is only a theoretical starting point. Actual Nepali society developed through many <em>jati</em> and regional hierarchies. The <strong>1854 Muluki Ain</strong> went further and legally ranked much of Nepal's diverse population inside a national caste order, including peoples who had not originally belonged to a Hindu caste system. Legal caste hierarchy was later abolished, and caste-based untouchability and discrimination are now crimes. Social habits changed more slowly.</p>
-                        <p><strong>Dalit</strong> is therefore not one caste. It is a broad term covering historically oppressed caste communities, including Hill groups such as Bishwokarma/Kami, Pariyar/Damai and Mijar/Sarki and Tarai groups such as Chamar/Ram, Musahar and Dusadh/Paswan. Hereditary occupations historically included metalwork, tailoring, music, leatherwork and agricultural labour. Those histories should not be mistaken for what individuals do today.</p>
-
-                        <div class="pc-social-grid">
-                            <div class="pc-social-item"><strong>Family & respect</strong><p>Kinship remains powerful. Age and relationship often affect behavior and speech. Nepali itself encodes this through forms such as तँ, तिमी and तपाईं. All can translate as “you,” but they do not describe the same relationship. Grammar becomes sociology.</p></div>
-                            <div class="pc-social-item"><strong>Marriage</strong><p>Family-arranged marriage remains common, but there is a wide spectrum from introductions with free choice to independent dating and elopement. Caste, ethnicity, religion and family reputation can still matter, especially when marriage turns abstract tolerance into a family decision.</p></div>
-                            <div class="pc-social-item"><strong>Gender</strong><p>Patriarchal structures remain influential but vary greatly by region, class and community. Child marriage persists despite being illegal. Chhaupadi, menstrual seclusion associated especially with parts of western Nepal, is also illegal but has not vanished completely. Neither practice should be generalized to every Nepali household.</p></div>
-                            <div class="pc-social-item"><strong>Class</strong><p>Money, education, land, English, migration and urban networks increasingly rearrange older hierarchies. A wealthy Dalit professional and a poor high-caste farmer cannot be understood by the old caste ladder alone. Modern Nepal added new inequalities before the older ones fully disappeared.</p></div>
-                        </div>
-
-                        <h2>Modern Nepal is part of the culture too</h2>
-                        <p>The Nepal photographed for tourists is real: temples, terraces, prayer flags, village houses and traditional dress. It is simply incomplete. Modern Nepal is also motorbikes, private schools, TikTok, K-pop, IELTS institutes, cafés, engineering colleges, language schools, smartphones and migration agencies. Tradition did not disappear. It acquired Wi-Fi.</p>
-
-                        <figure class="pc-photo">
-                            <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Thamel_Kathmandu_(1).jpg/1280px-Thamel_Kathmandu_(1).jpg" alt="A street in Thamel, Kathmandu in 2023">
-                            <figcaption class="pc-credit">Thamel, Kathmandu, 2023. Photo: Radosław Botev / Fundacja Nomos, CC BY 3.0 PL.</figcaption>
-                        </figure>
-
-                        <p>Migration may be one of the strongest cultural forces in Nepal today. The 2021 census counted about <strong>2.19 million members of Nepali households living abroad</strong>, and roughly 23% of households had at least one absent member overseas under the census definition. India, the Gulf, Malaysia, Australia, Britain, the United States, Japan, South Korea and many other destinations now sit inside Nepali family life through work, study, money and video calls.</p>
-                        <p>Migration changes more than income. Villages lose young adults. Grandparents raise children. Concrete houses appear. Foreign words enter everyday speech. Marriage networks cross continents. People return with different expectations, while others never return. The diaspora is not separate from modern Nepali culture. It is helping remake it.</p>
-
-                        <h2>What is changing?</h2>
-                        <p>Some languages are shrinking as families shift toward Nepali or English. Some rituals survive mainly as public festivals. Caste boundaries are weaker in some places and stubborn in others. Inter-caste and inter-ethnic marriage is more visible. Cities mix populations that once lived farther apart. At the same time, communities are reviving languages, recovering histories, teaching scripts and asserting identities that older versions of the national story often pushed aside.</p>
-                        <p>Nepal once pursued national unity largely through a dominant hill-Hindu, Nepali-speaking model. Democracy, federalism, Madhesh movements, Janajati activism, Dalit movements and secularism forced a broader question: <strong>who gets to define what “Nepali” means?</strong> That argument is still alive.</p>
-
-                        <div class="pc-ending">So what is Nepali culture? It is Hindu and Buddhist, Kirati and Muslim; Himalayan and South Asian; caste history and resistance to caste; Dashain and Chhath, Sakela and Losar. It is a Newar courtyard in Bhaktapur, a Tharu village in the Tarai, and a twenty-year-old in Kathmandu preparing for IELTS while eating momo and watching Korean television. Nepal did not become a country because everyone was the same. It became a country while never being the same.</div>
-
-                        <details class="pc-source-details">
-                            <summary>Sources and image credits</summary>
-                            <p><strong>Core references</strong></p>
-                            <ul>
-                                <li><a href="https://censusnepal.cbs.gov.np/results/files/result-folder/Final%20Population%20Composition.pdf" target="_blank" rel="noopener">National Population and Housing Census 2021: Population Composition</a></li>
-                                <li><a href="https://censusnepal.cbs.gov.np/results/files/result-folder/Language%20in%20Nepal.pdf" target="_blank" rel="noopener">National Population and Housing Census 2021: Language in Nepal</a></li>
-                                <li><a href="https://censusnepal.cbs.gov.np/results/files/result-folder/Religion%20in%20Nepal.pdf" target="_blank" rel="noopener">National Population and Housing Census 2021: Religion in Nepal</a></li>
-                                <li><a href="https://nfdin.gov.np/pages/introduction/" target="_blank" rel="noopener">National Foundation for Development of Indigenous Nationalities (NFDIN)</a></li>
-                                <li><a href="https://repository.lawcommission.gov.np/np/category/documents/prevailing-law/%E0%A4%B8%E0%A4%82%E0%A4%B5%E0%A4%BF%E0%A4%A7%E0%A4%BE%E0%A4%A8/constitution-of-nepal/" target="_blank" rel="noopener">Constitution of Nepal, Nepal Law Commission</a></li>
-                                <li><a href="https://www.unesco.org/en/articles/launch-national-initiative-development-inventory-intangible-cultural-heritage-nepal" target="_blank" rel="noopener">UNESCO: national inventory of Nepal's intangible cultural heritage</a></li>
-                                <li><a href="https://publications.iom.int/books/mapping-nepalese-diaspora" target="_blank" rel="noopener">IOM: Mapping the Nepalese Diaspora</a></li>
-                            </ul>
-                            <p><strong>Photographs</strong></p>
-                            <ul>
-                                <li><a href="https://commons.wikimedia.org/wiki/File:Tamang_Sonam_Losar_2019.jpg" target="_blank" rel="noopener">Tamang Sonam Lhosar 2019</a> — S Pakhrin, CC BY 2.0</li>
-                                <li><a href="https://commons.wikimedia.org/wiki/File:Gurung_Tamu_Lhosar_2018_01.jpg" target="_blank" rel="noopener">Gurung Tamu Lhosar 2018</a> — S Pakhrin, CC BY 2.0</li>
-                                <li><a href="https://commons.wikimedia.org/wiki/File:Kirat_Rai_ethnic_womens_in_Sakela_Ubhauli_festival.jpg" target="_blank" rel="noopener">Rai Sakela / Ubhauli</a> — Kathmandu Post, CC BY-SA 4.0</li>
-                                <li><a href="https://commons.wikimedia.org/wiki/File:Tharu_Dance_during_Maghi.jpg" target="_blank" rel="noopener">Tharu dance during Maghi</a> — Sussidip, CC BY-SA 4.0</li>
-                                <li><a href="https://commons.wikimedia.org/wiki/File:Indra_Jatra,_Kathmandu_Durbar_Square.jpg" target="_blank" rel="noopener">Indra Jatra, Kathmandu Durbar Square</a> — Shadow Ayush, CC BY-SA 4.0</li>
-                                <li><a href="https://commons.wikimedia.org/wiki/File:Tengboche_Buddhist_Monastery,_Nepal.jpg" target="_blank" rel="noopener">Tengboche Buddhist Monastery</a> — Vyacheslav Argenberg, CC BY 4.0</li>
-                                <li><a href="https://commons.wikimedia.org/wiki/File:Janaki_Mandir_Janakpur_Nepal.jpg" target="_blank" rel="noopener">Janaki Mandir, Janakpur</a> — Baap8969, CC0</li>
-                                <li><a href="https://commons.wikimedia.org/wiki/File:Thamel_Kathmandu_(1).jpg" target="_blank" rel="noopener">Thamel, Kathmandu, 2023</a> — Radosław Botev / Fundacja Nomos, CC BY 3.0 PL</li>
-                            </ul>
-                            <p>Numbers are rounded for readability. Cultural categories overlap and are used here as an orientation, not as fixed biological divisions.</p>
-                        </details>
-                    </div>
-                `;
+                
             }
 
 

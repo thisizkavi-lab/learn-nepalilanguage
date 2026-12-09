@@ -180,71 +180,138 @@ const courseData = [
                         id: "the-people",
                         title: "The People",
                         content: `
-                            <h2>The People — Who Lives Here?</h2>
-                            <p>Nepal is small on the map.<br>It is not small in diversity.</p>
-                            <p>Roughly 30 million people. Dozens of ethnic groups. Over 120+ languages spoken across the country.</p>
-                            <p>There is no single “Nepali look.” No single culture.</p>
-                            
-                            <hr class="section-divider">
-                            
-                            <h3>Ethnic and Cultural Groups</h3>
-                            <p>Broadly, Nepal’s population includes:</p>
-                            <ul>
-                                <li>Indo-Aryan groups (such as Khas, Madhesi communities in the Terai)</li>
-                                <li>Tibeto-Burman groups (such as Tamang, Gurung, Rai, Limbu, Sherpa, Magar, Newar, Tharu, and many others)</li>
-                            </ul>
-                            <p>Each group has its own history, dress, food traditions, rituals, and sometimes its own language.</p>
-                            <p>For example:</p>
-                            <ul>
-                                <li>Sherpa communities are known globally for high-altitude mountaineering.</li>
-                                <li>Newars shaped much of the urban culture and architecture of the Kathmandu Valley.</li>
-                                <li>Tharu communities have deep roots in the Terai plains.</li>
-                            </ul>
-                            <p>And that’s just scratching the surface.</p>
-                            
-                            <hr class="section-divider">
-                            
-                            <h3>Language</h3>
-                            <p>The official language is Nepali.</p>
-                            <p>But it’s not the only one.</p>
-                            <p>Maithili, Bhojpuri, Tharu, Tamang, Nepal Bhasa (Newari), and many others are spoken daily.</p>
-                            <p>Nepali became the state language during the unification period under Prithvi Narayan Shah and later state-building efforts. Over time, it became the lingua franca — the bridge language between communities.</p>
-                            <p>So when you learn Nepali, you’re learning the connector language of a very diverse society.</p>
-                            
-                            <hr class="section-divider">
-                            
-                            <h3>Religion</h3>
-                            <p>Nepal is religiously layered.</p>
-                            <p>The majority identify as Hindu.<br>Buddhism has deep historical roots.<br>There are also Muslim, Kirat, Christian, and other communities.</p>
-                            <p>And in daily life, religious boundaries often blend. Temples and stupas stand close to each other. Festivals overlap.</p>
-                            
-                            <hr class="section-divider">
-                            
-                            <h3>Food and Daily Life</h3>
-                            <p>Food shifts by region:</p>
-                            <ul>
-                                <li>In the hills and mountains: rice, lentils, vegetables — dal bhat is the daily staple.</li>
-                                <li>In the Terai: more wheat-based dishes, stronger North Indian influence.</li>
-                                <li>In Himalayan regions: barley, potatoes, yak products.</li>
-                            </ul>
-                            <p>Clothing also varies — from daura suruwal and sari to regional dresses unique to specific ethnic groups.</p>
-                            <p>Urban youth today might wear jeans and hoodies.<br>Rural elders might wear traditional attire daily.</p>
-                            <p>Both are equally Nepali.</p>
-                            
-                            <hr class="section-divider">
-                            
-                            <h3>Identity</h3>
-                            <p>Nepal calls itself:</p>
-                            <ul>
-                                <li>Multilingual</li>
-                                <li>Multiethnic</li>
-                                <li>Multireligious</li>
-                            </ul>
-                            <p>And that’s not just a slogan.</p>
-                            <p>It’s reality.</p>
-                            <p>But diversity also means tension — over representation, language rights, federal boundaries, and inclusion. These debates are ongoing.</p>
-                            <p>Nepal is still negotiating what “national identity” really means.</p>
-                        `
+<div class="people-cultures-page people-portrait">
+    <p>Nepal is small on the map.<br>It is not small in diversity.</p>
+    <p>People often imagine Nepal as a country of mountains, temples and villages. All of that exists. So do the crowded cities, the flat southern plains, the languages you may never have heard, and the millions of families connected to life abroad.</p>
+    <div class="pc-stats">
+        <div class="pc-stat"><strong>29.2M</strong><span>people</span></div>
+        <div class="pc-stat"><strong>142</strong><span>caste and ethnic groups</span></div>
+        <div class="pc-stat"><strong>124</strong><span>mother tongues</span></div>
+        <div class="pc-stat"><strong>10</strong><span>recorded religions</span></div>
+    </div>
+    <p class="pc-mosaic-caption">National census, 2021. These are recorded identities, not fixed divisions between people.</p>
+    <p>There is no single Nepali ethnicity. No single Nepali language that everyone grows up speaking. No single way to be Nepali.</p>
+
+    <hr class="section-divider">
+    <h2>Many histories, one country</h2>
+    <p>Before Nepal was one country, it was already many cultural worlds. The plains in the south connect with northern India. The high valleys in the north connect with Tibet. Between them lie the hills and the Kathmandu Valley, where people developed their own kingdoms, languages and ways of life.</p>
+    <p>Those worlds have mixed for centuries. The communities below have historical roots in particular regions, but people now live throughout Nepal and beyond.</p>
+
+    <h3>The hills</h3>
+    <p><strong>Khas-Arya (खस आर्य)</strong> includes Chhetri, Bahun (hill Brahman), Thakuri and Sanyasi/Dasnami communities. The old Khas kingdoms of western Nepal helped shape the language that became modern Nepali. Historically, Bahuns were associated with religious and scholarly roles, and Chhetris and Thakuris with military and ruling traditions. These are historical associations, not descriptions of individuals today.</p>
+    <p><strong>Magar (मगर)</strong> communities have long histories in the central and western hills. They have several languages and traditions, and were prominent in the history of the Gurkha regiments.</p>
+    <p><strong>Tamang (तामाङ)</strong> communities have deep roots in the hills around Kathmandu. Buddhism, local ritual traditions, Tamang languages and the Sonam Lhosar festival are important parts of their cultural heritage.</p>
+    <p><strong>Gurung (गुरुङ)</strong>, also called Tamu, have historical roots around the Annapurna and Gandaki region. Tamu Lhosar marks their traditional New Year. Gurungs and Magars are strongly associated with Gurkha military history, but Gurkha itself is not an ethnicity.</p>
+    <div class="pc-photo-pair"><figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Tamang_Sonam_Losar_2019.jpg/1280px-Tamang_Sonam_Losar_2019.jpg" alt="People taking part in the Tamang Sonam Lhosar celebration."><figcaption class="pc-credit">Sonam Lhosar, Kathmandu, 2019. <a href="https://commons.wikimedia.org/wiki/File:Tamang_Sonam_Losar_2019.jpg" target="_blank" rel="noopener">S Pakhrin</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption></figure><figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Gurung_Tamu_Lhosar_2018_01.jpg/1280px-Gurung_Tamu_Lhosar_2018_01.jpg" alt="Participants at the Gurung Tamu Lhosar celebration."><figcaption class="pc-credit">Tamu Lhosar, Kathmandu, 2018. <a href="https://commons.wikimedia.org/wiki/File:Gurung_Tamu_Lhosar_2018_01.jpg" target="_blank" rel="noopener">S Pakhrin</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption></figure></div>
+    <p>In the eastern hills are <strong>Rai (राई)</strong>, <strong>Limbu / Yakthung (लिम्बू / याक्थुङ)</strong>, Yakkha and Sunuwar communities, among others. Their histories are often connected with the Kirat world. Mundhum is a living body of oral stories, rituals and ancestral knowledge. Rai is an umbrella identity with many different languages.</p>
+    <p>There are also smaller communities such as Chepang, Majhi, Kumal and Raute, each with its own history. Being small in number does not make a culture less important.</p>
+
+    <h3>Kathmandu Valley</h3>
+    <p>The <strong>Newar / Newa (नेवार / नेवाः)</strong> communities shaped much of the valley's historic urban life. Their architecture, festivals, metalwork, trade, music and food are still visible throughout Kathmandu, Patan and Bhaktapur.</p>
+    <figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Indra_Jatra,_Kathmandu_Durbar_Square.jpg/1280px-Indra_Jatra,_Kathmandu_Durbar_Square.jpg" alt="A crowd gathered at Kathmandu Durbar Square for Indra Jatra."><figcaption class="pc-credit">Indra Jatra, Kathmandu Durbar Square. <a href="https://commons.wikimedia.org/wiki/File:Indra_Jatra,_Kathmandu_Durbar_Square.jpg" target="_blank" rel="noopener">Shadow Ayush</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+    <p>Newar culture contains both Hindu and Buddhist traditions, as well as its own social groups. Its historic language, Nepal Bhasa (नेपाल भाषा), is different from Nepali.</p>
+
+    <h3>The Himalaya</h3>
+    <p>In the north are <strong>Sherpa (शेर्पा)</strong> communities, especially in the Khumbu region, with strong ties to Tibetan Buddhist culture. Sherpa is the name of a people, not another word for mountain guide.</p>
+    <p>Thakali, Lopa, Dolpo, Hyolmo and other Himalayan communities have distinct histories. In different valleys, farming, herding, monasteries and trade across the mountains shaped everyday life.</p>
+    <figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Tengboche_Buddhist_Monastery,_Nepal.jpg/1280px-Tengboche_Buddhist_Monastery,_Nepal.jpg" alt="Tengboche Buddhist monastery in the Himalaya."><figcaption class="pc-credit">Tengboche monastery, Khumbu. <a href="https://commons.wikimedia.org/wiki/File:Tengboche_Buddhist_Monastery,_Nepal.jpg" target="_blank" rel="noopener">Vyacheslav Argenberg</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+
+    <h3>The southern plains</h3>
+    <p>South of the hills lies the Tarai (तराई). Its fertile plains are home to many communities and languages.</p>
+    <p><strong>Tharu (थारू)</strong> communities have deep roots across the plains. They include distinct regional groups with their own languages, dances, food and festivals. Maghi is an important celebration for many Tharu families.</p>
+    <p><strong>Madhesi (मधेसी)</strong> describes a broad regional and cultural identity, not a single caste or ethnic group. The southern plains include Yadav, Teli, Kurmi, Kushwaha, Kayastha, Brahman, Dalit and Muslim communities, among many others. Maithili, Bhojpuri, Bajjika and Awadhi cultures extend across the Nepal–India border. Many Tharu and other communities identify separately rather than as Madhesi.</p>
+    <div class="pc-photo-pair"><figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Tharu_Dance_during_Maghi.jpg/1280px-Tharu_Dance_during_Maghi.jpg" alt="Tharu dancers celebrating Maghi in Rautahat."><figcaption class="pc-credit">Maghi celebration, Rautahat. <a href="https://commons.wikimedia.org/wiki/File:Tharu_Dance_during_Maghi.jpg" target="_blank" rel="noopener">Sussidip</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure><figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Janaki_Mandir_Janakpur_Nepal.jpg/1280px-Janaki_Mandir_Janakpur_Nepal.jpg" alt="Janaki Mandir temple in Janakpur."><figcaption class="pc-credit">Janaki Mandir, Janakpur. <a href="https://commons.wikimedia.org/wiki/File:Janaki_Mandir_Janakpur_Nepal.jpg" target="_blank" rel="noopener">Baap8969</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></figcaption></figure></div>
+    <p>Nepali Muslims have lived in Nepal for centuries. Many live in the Tarai, but Muslim communities also exist elsewhere. Rajbanshi, Dhimal and Santhal communities are among the other peoples with long histories in the eastern plains.</p>
+
+    <hr class="section-divider">
+    <h2>What do these labels mean?</h2>
+    <p>A nationality, an ethnicity, a caste, a language and a religion are different things. A person can be Nepali, identify as Tamang, speak Nepali at work and practise Buddhism. None of these identities cancels the others.</p>
+    <div class="people-labels">
+        <div><strong>Janajati · जनजाति</strong><p>A broad term for Indigenous nationalities, including many of the peoples described above. They do not share one language or culture.</p></div>
+        <div><strong>Dalit · दलित</strong><p>An umbrella identity for communities historically subjected to caste-based exclusion, in both the hills and plains. Not a single caste.</p></div>
+        <div><strong>Madhesi · मधेसी</strong><p>A broad regional and cultural identity connected with the southern plains. It is not interchangeable with every resident of the Tarai.</p></div>
+    </div>
+    <p>To understand caste in Nepal, it helps to know one date: 1854. The Muluki Ain, a national legal code, formally ranked many communities within a caste hierarchy. Restrictions affected social contact, marriage and work. The legal order was reformed in 1963; caste discrimination and untouchability are prohibited today.</p>
+    <p>Hill Dalit communities include Bishwokarma, Pariyar and Mijar. In the Tarai, examples include Musahar, Chamar/Ram and Dusadh/Paswan. Historical discrimination remains relevant to people's lives, but no person's occupation, character or worth follows from their caste.</p>
+    <p>A law can change in a day. Social habits take longer. Caste and ethnicity still matter in some families and institutions, while their importance varies greatly across people and places.</p>
+
+    <hr class="section-divider">
+    <h2>Many languages, one shared language</h2>
+    <p>Nepali is the official language of the federation and a common language between communities. Yet in the 2021 census, fewer than half of the population reported it as their mother tongue.</p>
+    <div class="people-language-chart" aria-label="Selected mother tongues, national census 2021">
+        <div class="people-lang-row"><span>Nepali <small>नेपाली</small></span><div class="people-lang-track"><div style="width:44.9%"></div></div><b>44.9%</b></div><div class="people-lang-row"><span>Maithili <small>मैथिली</small></span><div class="people-lang-track"><div style="width:11.1%"></div></div><b>11.1%</b></div><div class="people-lang-row"><span>Bhojpuri <small>भोजपुरी</small></span><div class="people-lang-track"><div style="width:6.2%"></div></div><b>6.2%</b></div><div class="people-lang-row"><span>Tharu <small>थारू</small></span><div class="people-lang-track"><div style="width:5.9%"></div></div><b>5.9%</b></div><div class="people-lang-row"><span>Tamang <small>तामाङ</small></span><div class="people-lang-track"><div style="width:4.9%"></div></div><b>4.9%</b></div><div class="people-lang-row"><span>Bajjika <small>बज्जिका</small></span><div class="people-lang-track"><div style="width:3.9%"></div></div><b>3.9%</b></div><div class="people-lang-row"><span>Other languages <small>अन्य भाषा</small></span><div class="people-lang-track"><div style="width:23.1%"></div></div><b>23.1%</b></div>
+    </div>
+    <p class="pc-mosaic-caption">Selected mother tongues; rounded. “Other” includes Awadhi, Nepal Bhasa, Magar languages, Doteli and many more.</p>
+    <p>Most languages in Nepal belong to two large families. Indo-Aryan includes Nepali, Maithili and Bhojpuri. Sino-Tibetan includes Tamang, Sherpa, Nepal Bhasa and many languages of the eastern hills. Nepal also has languages outside these two families, including Kusunda, which has no established relatives.</p>
+    <p>At home, a person may speak Tharu. In the market, Nepali. At school, English. Across the border, Maithili or Hindi. The combination varies, but multilingual life is common.</p>
+    <p>When you learn Nepali, you are learning a bridge between communities, not a replacement for their languages.</p>
+
+    <hr class="section-divider">
+    <h2>Religion and festivals</h2>
+    <p>Nepal was once officially a Hindu kingdom. Today it is a secular state. Its religious traditions remain deeply woven into everyday life.</p>
+    <div class="people-religion-bar" aria-label="2021 census: Hindu 81.2 percent, Buddhist 8.2 percent, Muslim 5.1 percent, Kirat 3.2 percent, Christian 1.8 percent, other 0.5 percent">
+        <span style="flex:81.2;background:#c88d4d"></span><span style="flex:8.2;background:#6b9b89"></span><span style="flex:5.1;background:#6a88b2"></span><span style="flex:3.2;background:#ad7597"></span><span style="flex:1.8;background:#a4a86c"></span><span style="flex:.5;background:#999"></span>
+    </div>
+    <div class="people-religion-key"><span>Hindu 81.2%</span><span>Buddhist 8.2%</span><span>Muslim 5.1%</span><span>Kirat 3.2%</span><span>Christian 1.8%</span><span>Other 0.5%</span></div>
+    <p class="pc-mosaic-caption">Religious identification in the 2021 census, rounded.</p>
+    <p>In Kathmandu, a shrine may be important to both Hindus and Buddhists. Kirat traditions preserve knowledge through rituals and oral stories. Families may share celebrations across religious boundaries. The census tells us what people identify as; it cannot fully describe what they practise.</p>
+    <p>Here are some of the celebrations you are likely to hear about:</p>
+    <div class="table-responsive"><table class="nepali-table people-festivals"><thead><tr><th>Festival</th><th>What it means in daily life</th></tr></thead><tbody>
+        <tr><td><strong>दशैं · Dashain</strong></td><td>Family reunions, blessings, tika and jamara, especially in Hindu traditions.</td></tr>
+        <tr><td><strong>तिहार · Tihar</strong></td><td>Lamps, flowers, songs, Bhai Tika and rituals honouring animals and deities.</td></tr>
+        <tr><td><strong>छठ · Chhath</strong></td><td>Offerings to the setting and rising sun, especially in the southern plains.</td></tr>
+        <tr><td><strong>ल्होसार · Lhosar</strong></td><td>New Year celebrations on different dates, including Tamang, Gurung and Himalayan traditions.</td></tr>
+        <tr><td><strong>साकेला · Sakela</strong></td><td>Rai community celebrations connected with seasonal cycles, dance and nature.</td></tr>
+        <tr><td><strong>माघी · Maghi</strong></td><td>An important Tharu festival associated with the New Year and community gatherings.</td></tr>
+        <tr><td><strong>इन्द्र जात्रा · Indra Jatra</strong></td><td>A major festival of Kathmandu, with processions, chariots and masked dances.</td></tr>
+        <tr><td><strong>बुद्ध जयन्ती · Buddha Jayanti</strong></td><td>Commemorates the Buddha, with observances at Buddhist sacred places.</td></tr>
+        <tr><td><strong>ईद · Eid</strong></td><td>Muslim prayers, family gatherings and celebration.</td></tr>
+    </tbody></table></div>
+    <p>Not every Nepali celebrates the same festivals. Even when families celebrate the same one, their rituals may differ.</p>
+
+    <hr class="section-divider">
+    <h2>Inside everyday life</h2>
+    <p>Culture is not only what people wear at festivals. It is also how they greet you, invite you into their home, speak to an elder and share a meal.</p>
+    <h3>Family and respect</h3>
+    <p>Kinship words extend beyond the family. You may hear someone call a shopkeeper दाइ (older brother) or a woman दिदी (older sister), even when they are strangers. The words make the relationship warmer and more familiar.</p>
+    <p>Even the word “you” has levels of closeness and respect:</p>
+    <div class="people-labels people-address">
+        <div><strong>तपाईं · tapāī̃</strong><p>Polite or respectful. A good default with strangers.</p></div>
+        <div><strong>तिमी · timī</strong><p>Familiar. Often used with friends or younger people.</p></div>
+        <div><strong>तँ · tã</strong><p>Very intimate; can sound rude or disrespectful outside close relationships.</p></div>
+    </div>
+    <p>These differences also change the verbs you use. Language tells you something about the relationship, not just the sentence.</p>
+    <h3>Hospitality and food</h3>
+    <p>Being offered tea or food is a familiar form of hospitality. A common greeting is खाना खानुभयो? — “Have you eaten?” Sometimes the question is less about food than care.</p>
+    <p>Dal bhat is widely eaten, but meals change from home to home. Rice, lentils, vegetables, roti, dhindo and many regional dishes reflect geography, farming and family traditions. In some households, people eat with the right hand; in others, they use spoons. Ask before entering a sacred place, taking photos or assuming what someone eats.</p>
+    <h3>Clothing and relationships</h3>
+    <p>Daura suruwal, Dhaka topi, sari and regional dress remain part of public and family celebrations. Everyday clothes often look much like those elsewhere in the world. Marriage may involve families, individual choice or both. Generational expectations, religion and community can shape those decisions differently.</p>
+    <p>Do not confuse one household's habits with the habits of a whole country.</p>
+
+    <hr class="section-divider">
+    <h2>Nepal beyond the postcard</h2>
+    <figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Thamel_Kathmandu_(1).jpg/1280px-Thamel_Kathmandu_(1).jpg" alt="A contemporary street scene in Thamel, Kathmandu."><figcaption class="pc-credit">An ordinary street in Thamel, 2023. <a href="https://commons.wikimedia.org/wiki/File:Thamel_Kathmandu_(1).jpg" target="_blank" rel="noopener">Radosław Botev / Fundacja Nomos</a> · <a href="https://creativecommons.org/licenses/by/3.0/pl/" target="_blank" rel="noopener">CC BY 3.0 PL</a></figcaption></figure>
+    <p>Temples and old villages are not the whole of Nepali life. There are university students, office workers, farmers, software developers, drivers and shopkeepers. There are cafés, smartphones, film songs, football and late-night conversations with relatives abroad.</p>
+    <p>In 2021, about 2.19 million household members were recorded as absent abroad. Nearly one in four households had someone living overseas. For many families, work and study in another country are part of ordinary life.</p>
+    <p>Migration, education and cities bring people and languages together. Some traditions change; others are deliberately revived. A young person can listen to Korean music, wear traditional clothes at a festival and speak three languages in one day. There is no contradiction.</p>
+
+    <hr class="section-divider">
+    <h2>Words that help you understand Nepali life</h2>
+    <div class="table-responsive"><table class="nepali-table people-words"><thead><tr><th>Nepali</th><th>Pronunciation</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td>नमस्ते</td><td>namaste</td><td>A respectful greeting</td></tr>
+    <tr><td>हजुर</td><td>hajur</td><td>Respectful address; also a polite response</td></tr>
+    <tr><td>दाइ / दिदी</td><td>dāi / didī</td><td>Older brother / sister</td></tr>
+    <tr><td>भाइ / बहिनी</td><td>bhāi / bahinī</td><td>Younger brother / sister</td></tr>
+    <tr><td>घर / परिवार</td><td>ghar / parivār</td><td>Home / family</td></tr>
+    <tr><td>गाउँ / सहर</td><td>gāũ / sahar</td><td>Village / city</td></tr>
+    <tr><td>जात / समुदाय</td><td>jāt / samudāya</td><td>Caste or social group / community</td></tr>
+    <tr><td>मातृभाषा</td><td>mātṛbhāṣā</td><td>Mother tongue</td></tr>
+    <tr><td>संस्कार / परम्परा</td><td>saṃskār / paramparā</td><td>Inherited customs and rituals / tradition</td></tr>
+    <tr><td>चाडपर्व</td><td>chāḍparva</td><td>Festivals</td></tr>
+    <tr><td>विदेश</td><td>videsh</td><td>Abroad</td></tr>
+    </tbody></table></div>
+    <p>Being Nepali is a shared identity, not a requirement to be the same.</p>
+</div>`
                     },
                     {
                         id: "government-structure",
