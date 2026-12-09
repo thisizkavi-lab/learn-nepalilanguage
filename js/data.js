@@ -250,79 +250,66 @@ const courseData = [
                         id: "government-structure",
                         title: "Government Structure",
                         content: `<div class="people-cultures-page government-page">
-    <p class="pc-lede">Nepal is a <strong>federal parliamentary republic</strong>. People elect representatives, representatives make laws and support a government, and courts interpret the law. The Constitution of 2015 sets the rules for all three.</p>
-    <div class="gov-timeline" aria-label="Nepal's constitutional transition">
-        <div><b>1951</b><span>Rana rule ends</span></div><div><b>1990</b><span>Multiparty democracy</span></div><div><b>2006</b><span>Peace agreement</span></div><div><b>2008</b><span>Republic declared</span></div><div><b>2015</b><span>New constitution</span></div>
-    </div>
-    <div class="gov-overview">
-        <div class="gov-root"><strong>People of Nepal</strong><span lang="ne">नेपाली जनता</span><small>Sovereignty belongs to the people · Article 2</small></div>
-        <div class="gov-arrow" aria-hidden="true">↓</div>
-        <div class="gov-root gov-constitution"><strong>Constitution</strong><span lang="ne">संविधान</span><small>The supreme law · Article 1</small></div>
-        <div class="gov-two">
-            <div><small>WHERE POWER IS EXERCISED</small><strong>3 levels of government</strong><span>Federal · Provincial · Local</span></div>
-            <div><small>HOW POWER IS EXERCISED</small><strong>3 branches of the state</strong><span>Legislature · Executive · Judiciary</span></div>
-        </div>
-    </div>
-    <p>These are two different ideas. <strong>Federalism</strong> distributes responsibilities across places; <strong>separation of powers</strong> divides the work of making, applying and interpreting laws.</p>
-    <h2 id="the-big-transformation-from-kingdom-to-republic">From kingdom to republic</h2>
-    <p>For much of its modern history, Nepal was governed as a unitary monarchy. The 1990 movement restored multiparty democracy under a constitutional monarchy. A decade-long armed conflict (1996–2006), the 2006 people's movement and the peace process led to the abolition of the monarchy on 28 May 2008. The elected Constituent Assembly promulgated the new constitution on 20 September 2015.</p>
-    <p>Federalism was introduced to distribute power and resources, improve representation and bring public decisions closer to communities. Implementation is still ongoing.</p>
-    <h2 id="the-three-tiers-of-government">Three levels of government</h2>
-    <p>Imagine a citizen needs a passport, a regional hospital and a birth registration. These services involve different public authorities.</p>
+    <p>Nepal was a kingdom. In 2008, it became a republic. In 2015, a new constitution laid out how the country would govern itself.</p>
+    <p>Today, Nepal is a <strong>federal democratic republic</strong>. Three words, three ideas.</p>
+    <p><strong>Federal</strong> — power is shared across different levels of government.<br>
+    <strong>Democratic</strong> — people elect their representatives.<br>
+    <strong>Republic</strong> — the head of state is not a hereditary monarch.</p>
+
+    <hr class="section-divider">
+    <h2 id="the-three-tiers-of-government">Where power sits</h2>
+    <p>For much of Nepal's history, decisions were concentrated in Kathmandu. Federalism distributes responsibility across the country.</p>
     <div class="gov-tiers">
-        <div class="gov-tier"><div class="gov-number">1</div><div><strong>Federal government</strong><span lang="ne">संघीय सरकार</span><p>Prime Minister, federal ministries and Parliament.</p><div class="gov-example">National defence, foreign affairs, citizenship, passports, currency.</div></div></div>
-        <div class="gov-tier"><div class="gov-number">7</div><div><strong>Provincial governments</strong><span lang="ne">प्रदेश सरकार</span><p>Chief Minister, provincial cabinet and Provincial Assembly.</p><div class="gov-example">Provincial roads, provincial hospitals and provincial administration.</div></div></div>
-        <div class="gov-tier"><div class="gov-number">753</div><div><strong>Local governments</strong><span lang="ne">स्थानीय तह</span><p>Mayor or rural municipality chairperson, local executive and assembly.</p><div class="gov-example">Birth registration, local roads, waste collection, basic health and school services.</div></div></div>
+        <div class="gov-tier"><div class="gov-number">1</div><div><strong>Federal government</strong><span lang="ne">संघीय सरकार</span><p>The whole country — defence, foreign affairs, passports and currency.</p></div></div>
+        <div class="gov-tier"><div class="gov-number">7</div><div><strong>Provincial governments</strong><span lang="ne">प्रदेश सरकार</span><p>Each province — regional roads, hospitals and development.</p></div></div>
+        <div class="gov-tier"><div class="gov-number">753</div><div><strong>Local governments</strong><span lang="ne">स्थानीय तह</span><p>Cities and villages — birth registration, local roads, schools and waste collection.</p></div></div>
     </div>
-    <p class="gov-small">The constitution lists exclusive and shared powers in Schedules 5–9. Education, health, infrastructure and environmental protection can involve more than one level; these examples are not exhaustive. Citizenship certificates are generally issued by district administration authorities, not ward offices.</p>
-    <div class="gov-local-counts"><div><b>6</b><span>Metropolitan cities</span></div><div><b>11</b><span>Sub-metropolitan cities</span></div><div><b>276</b><span>Municipalities</span></div><div><b>460</b><span>Rural municipalities</span></div></div>
-    <p>Local governments are subdivided into wards. A ward office (वडा कार्यालय) is often the first place residents go for registration, recommendations and local services. Nepal's 77 districts are administrative units, not a fourth constitutional tier.</p>
-    <h2 id="the-seven-provinces-of-nepal">The seven provinces</h2>
-    <p>Each province has an elected assembly and a Chief Minister who leads its government. Its Province Head (प्रदेश प्रमुख) is appointed by the President and performs constitutional functions.</p>
-    <div class="table-responsive"><table class="gov-table"><thead><tr><th>Province</th><th>Capital</th><th>Districts</th></tr></thead><tbody>
-        <tr><td><strong>Koshi</strong><span lang="ne">कोशी</span></td><td>Biratnagar</td><td>14</td></tr>
-        <tr><td><strong>Madhesh</strong><span lang="ne">मधेश</span></td><td>Janakpur</td><td>8</td></tr>
-        <tr><td><strong>Bagmati</strong><span lang="ne">बागमती</span></td><td>Hetauda</td><td>13</td></tr>
-        <tr><td><strong>Gandaki</strong><span lang="ne">गण्डकी</span></td><td>Pokhara</td><td>11</td></tr>
-        <tr><td><strong>Lumbini</strong><span lang="ne">लुम्बिनी</span></td><td>Deukhuri (Dang)</td><td>12</td></tr>
-        <tr><td><strong>Karnali</strong><span lang="ne">कर्णाली</span></td><td>Birendranagar</td><td>10</td></tr>
-        <tr><td><strong>Sudurpashchim</strong><span lang="ne">सुदूरपश्चिम</span></td><td>Godawari (designated; administration has operated from Dhangadhi)</td><td>9</td></tr>
-    </tbody></table></div>
-    <p class="gov-small">The Inter-Provincial Council (Article 234) helps resolve political disputes between the federation and provinces or between provinces.</p>
-    <h2 id="the-three-branches-of-power">Three branches of power</h2>
+    <p>Some responsibilities, such as health and education, are shared. Each level has its own elected representatives.</p>
+    <p>The seven provinces are Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali and Sudurpashchim. Kathmandu is the federal capital, in Bagmati Province.</p>
+
+    <hr class="section-divider">
+    <h2 id="the-three-branches-of-power">How power works</h2>
+    <p>Governing a country involves three different jobs.</p>
     <div class="gov-branches">
-        <div><span class="gov-branch-icon" aria-hidden="true">01</span><strong>Legislature</strong><span lang="ne">व्यवस्थापिका</span><b>Makes laws</b><p>Parliament debates bills, passes budgets and holds the government accountable.</p></div>
-        <div><span class="gov-branch-icon" aria-hidden="true">02</span><strong>Executive</strong><span lang="ne">कार्यपालिका</span><b>Implements laws</b><p>The Prime Minister and Council of Ministers run the federal government.</p></div>
-        <div><span class="gov-branch-icon" aria-hidden="true">03</span><strong>Judiciary</strong><span lang="ne">न्यायपालिका</span><b>Interprets laws</b><p>Courts resolve disputes and can review whether laws comply with the constitution.</p></div>
+        <div><strong>Legislature</strong><span lang="ne">व्यवस्थापिका</span><b>Makes laws</b><p>Parliament.</p></div>
+        <div><strong>Executive</strong><span lang="ne">कार्यपालिका</span><b>Applies laws</b><p>Prime Minister and ministers.</p></div>
+        <div><strong>Judiciary</strong><span lang="ne">न्यायपालिका</span><b>Interprets laws</b><p>The courts.</p></div>
     </div>
-    <p>The branches have distinct functions, but they are not completely separate: Nepal is parliamentary, so the executive depends on the support of the elected House of Representatives.</p>
-    <h3>President vs. Prime Minister</h3>
-    <div class="gov-compare"><div><strong>President · राष्ट्रपति</strong><small>Head of state</small><p>Elected indirectly for five years by federal and provincial lawmakers. Performs constitutional duties, generally on ministerial advice, with exceptions specified by law.</p></div><div><strong>Prime Minister · प्रधानमन्त्री</strong><small>Head of government</small><p>Appointed by the President under Article 76. Leads the cabinet and must maintain the confidence of the House of Representatives. The federal cabinet may have at most 25 ministers, including the Prime Minister.</p></div></div>
-    <h3>Parliament · संघीय संसद</h3>
-    <div class="gov-parliament"><div><b>275</b><strong>House of Representatives</strong><span lang="ne">प्रतिनिधि सभा</span><p>165 constituency seats + 110 proportional seats. Normally a five-year term. Determines confidence in the government.</p></div><div><b>59</b><strong>National Assembly</strong><span lang="ne">राष्ट्रिय सभा</span><p>56 indirectly elected and 3 appointed by the President on government recommendation. Six-year terms; one-third rotate out every two years.</p></div></div>
-    <p>Most bills can begin in either house. Money Bills begin only in the House of Representatives. The National Assembly reviews them and may return suggestions. After the required parliamentary process, a bill goes to the President for assent (Articles 110–113).</p>
-    <h3>Courts · अदालत</h3>
-    <div class="gov-court-flow"><div><strong>Supreme Court</strong><span>सर्वोच्च अदालत</span></div><span aria-hidden="true">↓</span><div><strong>High Courts</strong><span>उच्च अदालत · one in each province</span></div><span aria-hidden="true">↓</span><div><strong>District Courts</strong><span>जिल्ला अदालत</span></div></div>
-    <p>The Supreme Court has constitutional review powers. Local judicial committees, chaired by deputy mayors or rural vice-chairpersons, resolve or mediate specified local disputes under law; they are not another level of the court hierarchy.</p>
-    <h2 id="how-elections-work-the-mixed-system">How elections work</h2>
-    <p>At a House of Representatives general election, eligible voters aged 18 or older vote for a constituency candidate and a political party. Nepal combines two electoral systems.</p>
-    <div class="gov-seatbar" aria-label="165 constituency seats (60 percent); 110 proportional representation seats (40 percent)"><div><b>165</b><span>Direct · 60%</span></div><div><b>110</b><span>Proportional · 40%</span></div></div>
-    <div class="gov-compare"><div><strong>Direct (FPTP)</strong><small>प्रत्यक्ष निर्वाचन</small><p>Choose a candidate in your constituency. Whoever receives the most votes wins, even without an absolute majority.</p></div><div><strong>Proportional (PR)</strong><small>समानुपातिक निर्वाचन</small><p>Choose a party. Seats are distributed according to qualifying parties' national PR votes under electoral law.</p></div></div>
-    <p>PR lists must include specified communities and regions, and representation rules require at least one-third of each party's elected federal parliamentary members to be women. Provincial assemblies have a corresponding one-third rule. Local election law also sets requirements for women and Dalit women in ward representation.</p>
-    <h2 id="political-reality-coalitions--stability">How a government is formed</h2>
-    <div class="gov-process"><div><b>1</b><span>Voters elect the House</span></div><div><b>2</b><span>A leader seeks majority support</span></div><div><b>3</b><span>President appoints a Prime Minister under Article 76</span></div><div><b>4</b><span>Cabinet governs while retaining confidence</span></div></div>
-    <p>With all 275 seats filled, 138 seats constitute a majority. If no party wins enough seats on its own, parties may form a coalition. The constitution provides successive routes for appointing a Prime Minister, including coalition and minority-government arrangements.</p>
-    <div class="pc-note"><strong>Example (fictional):</strong> Party A wins 115 seats and Party B wins 35. Together they hold 150 seats, enough to support a government. If their alliance breaks down, a new confidence vote may be necessary.</div>
-    <p>Article 100 restricts formal no-confidence motions during the first two years after appointment. This does not guarantee two years in office: if a governing party splits or a coalition partner withdraws support, a confidence vote is required within 30 days. A mixed electoral system does not make single-party majorities impossible.</p>
-    <h2 id="constitutional-watchdogs--checks">Who checks the government?</h2>
-    <div class="gov-watchdogs"><div><strong>Election Commission</strong><span>निर्वाचन आयोग</span><p>Conducts and supervises elections.</p></div><div><strong>Commission for the Investigation of Abuse of Authority</strong><span>अख्तियार दुरुपयोग अनुसन्धान आयोग</span><p>Investigates corruption within its constitutional jurisdiction.</p></div><div><strong>Auditor General</strong><span>महालेखा परीक्षक</span><p>Audits public accounts.</p></div><div><strong>National Human Rights Commission</strong><span>राष्ट्रिय मानव अधिकार आयोग</span><p>Investigates rights violations and makes recommendations.</p></div></div>
-    <p>These constitutional bodies, parliamentary oversight, judicial review and elections provide different forms of accountability. Their effectiveness depends on how the rules are implemented.</p>
+    <p>The <strong>President</strong> is the head of state. The <strong>Prime Minister</strong> leads the government. They are not the same job.</p>
+    <p>The courts settle disputes and can strike down laws that violate the constitution.</p>
+
+    <hr class="section-divider">
+    <h2 id="how-elections-work-the-mixed-system">From votes to government</h2>
+    <p>Nepal has two houses of Parliament: the House of Representatives (275 members) and the National Assembly (59 members).</p>
+    <p>In elections to the House of Representatives, voters make two choices: a candidate and a political party.</p>
+    <div class="gov-seatbar" aria-label="165 constituency seats and 110 proportional representation seats"><div><b>165</b><span>Candidate votes · 60%</span></div><div><b>110</b><span>Party votes · 40%</span></div></div>
+    <p>The first elects a local representative. The second distributes seats according to the votes received by qualifying parties nationwide. Representation rules also help include women and different communities.</p>
+    <p>The Prime Minister needs the support of the House of Representatives. When no party has enough seats to govern alone, parties may join together. This is called a <strong>coalition</strong>.</p>
+    <p>Governments change. The constitution sets the rules they govern by.</p>
+
+    <hr class="section-divider">
     <h2 id="key-governance-terms-in-nepali">Nepali words you'll hear in the news</h2>
     <div class="table-responsive"><table class="gov-table"><thead><tr><th>Nepali</th><th>Pronunciation</th><th>English</th></tr></thead><tbody>
-    <tr><td>संविधान</td><td>samvidhān</td><td>Constitution</td></tr><tr><td>संघीयता</td><td>saṅghīyatā</td><td>Federalism</td></tr><tr><td>गणतन्त्र</td><td>gaṇatantra</td><td>Republic</td></tr><tr><td>राष्ट्रपति</td><td>rāṣṭrapati</td><td>President</td></tr><tr><td>प्रधानमन्त्री</td><td>pradhānmantrī</td><td>Prime Minister</td></tr><tr><td>मुख्यमन्त्री</td><td>mukhyamantrī</td><td>Chief Minister</td></tr><tr><td>संसद</td><td>sansad</td><td>Parliament</td></tr><tr><td>निर्वाचन</td><td>nirvāchan</td><td>Election</td></tr><tr><td>मतदाता</td><td>matadātā</td><td>Voter</td></tr><tr><td>बहुमत</td><td>bahumat</td><td>Majority</td></tr><tr><td>गठबन्धन</td><td>gaṭhabandhan</td><td>Coalition</td></tr><tr><td>विश्वासको मत</td><td>viśvāsko mat</td><td>Vote of confidence</td></tr><tr><td>स्थानीय तह</td><td>sthānīya taha</td><td>Local level</td></tr><tr><td>वडा कार्यालय</td><td>vaḍā kāryālaya</td><td>Ward office</td></tr></tbody></table></div>
-    <h2>Check your understanding</h2>
-    <div class="gov-quiz"><details><summary>Who runs the federal government: the President or the Prime Minister?</summary><p>The Prime Minister leads the Council of Ministers; the President is the head of state.</p></details><details><summary>Where would you usually register a child's birth?</summary><p>At the relevant local ward office, following registration procedures.</p></details><details><summary>What is the difference between federalism and separation of powers?</summary><p>Federalism distributes power across levels of government; separation of powers divides responsibilities among state branches.</p></details><details><summary>Can one party govern without forming a coalition?</summary><p>Yes, if it has sufficient parliamentary support to maintain confidence.</p></details></div>
-    <details class="pc-source-details"><summary>Sources & further reading</summary><ul><li><a href="https://www.wipo.int/wipolex/en/legislation/details/16153" target="_blank" rel="noopener">Constitution of Nepal, English text (WIPO Lex)</a> — Articles 1–4, 56–57, 61–76, 83–86, 100, 110–113, 127, 133, 168, 176, 217, 234 and Schedules 5–9.</li><li><a href="https://president.gov.np/functions-duties-and-powers-of-the-president-as-per-the-constitution-of-nepal/" target="_blank" rel="noopener">Office of the President: constitutional duties</a>.</li><li><a href="https://hr.parliament.gov.np/" target="_blank" rel="noopener">Federal Parliament: House of Representatives</a>.</li><li><a href="https://election.gov.np/" target="_blank" rel="noopener">Election Commission of Nepal</a>.</li><li><a href="https://mofaga.gov.np/" target="_blank" rel="noopener">Ministry of Federal Affairs and General Administration</a>.</li><li><a href="https://tourismnpl.gov.np/" target="_blank" rel="noopener">Government of Nepal: provincial profiles</a>.</li><li><a href="https://censusnepal.cbs.gov.np/" target="_blank" rel="noopener">National Population and Housing Census 2021</a> — administrative counts.</li></ul><p class="gov-small">Structural overview; not a live list of officeholders. Legal details may change through amendments or electoral legislation.</p></details>
+        <tr><td>संविधान</td><td>samvidhān</td><td>Constitution</td></tr>
+        <tr><td>सरकार</td><td>sarkār</td><td>Government</td></tr>
+        <tr><td>संघीयता</td><td>saṅghīyatā</td><td>Federalism</td></tr>
+        <tr><td>लोकतन्त्र</td><td>lokatantra</td><td>Democracy</td></tr>
+        <tr><td>गणतन्त्र</td><td>gaṇatantra</td><td>Republic</td></tr>
+        <tr><td>राष्ट्रपति</td><td>rāṣṭrapati</td><td>President</td></tr>
+        <tr><td>प्रधानमन्त्री</td><td>pradhānmantrī</td><td>Prime Minister</td></tr>
+        <tr><td>मुख्यमन्त्री</td><td>mukhyamantrī</td><td>Chief Minister</td></tr>
+        <tr><td>संसद</td><td>sansad</td><td>Parliament</td></tr>
+        <tr><td>प्रतिनिधि सभा</td><td>pratinidhi sabhā</td><td>House of Representatives</td></tr>
+        <tr><td>राष्ट्रिय सभा</td><td>rāṣṭriya sabhā</td><td>National Assembly</td></tr>
+        <tr><td>अदालत</td><td>adālat</td><td>Court</td></tr>
+        <tr><td>निर्वाचन / चुनाव</td><td>nirvāchan / chunāv</td><td>Election</td></tr>
+        <tr><td>मतदाता</td><td>matadātā</td><td>Voter</td></tr>
+        <tr><td>बहुमत</td><td>bahumat</td><td>Majority</td></tr>
+        <tr><td>गठबन्धन</td><td>gaṭhabandhan</td><td>Coalition</td></tr>
+        <tr><td>प्रदेश</td><td>pradesh</td><td>Province</td></tr>
+        <tr><td>वडा कार्यालय</td><td>vaḍā kāryālaya</td><td>Ward office</td></tr>
+    </tbody></table></div>
+    <details class="pc-source-details"><summary>Sources</summary><ul><li><a href="https://www.lawcommission.gov.np/content/13437/the-constitution-of-nepal/" target="_blank" rel="noopener">Constitution of Nepal — Nepal Law Commission</a> (Articles 2, 4, 56–57, 61–76, 83–86, 100, 127, 133 and Schedules 5–9).</li><li><a href="https://hr.parliament.gov.np/" target="_blank" rel="noopener">Federal Parliament</a></li><li><a href="https://mofaga.gov.np/" target="_blank" rel="noopener">Ministry of Federal Affairs and General Administration</a></li><li><a href="https://election.gov.np/" target="_blank" rel="noopener">Election Commission of Nepal</a></li></ul></details>
 </div>`
                     },
                     {
