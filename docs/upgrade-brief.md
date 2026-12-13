@@ -8,7 +8,7 @@ An authored, culturally grounded Nepali course that a learner can understand thr
 
 The target language stays Nepali. The learner chooses the language of explanations and assistance. That distinction must hold in lessons, vocabulary, reading, writing, audio, and progress. A language picker is useful only when it describes content that actually exists.
 
-This first change is a foundation, not a claim that the entire multilingual product has shipped. See the pull request and [validation record](validation.md) for the implemented scope; the future work below is explicitly a build brief.
+This branch now contains the first interface improvements and a complete five-unit starter preview in Japanese and Arabic. It does not claim that the entire multilingual product has shipped. The two teaching editions remain marked as drafts. See the pull request and [validation record](validation.md) for the implemented scope; the future work below is a build brief.
 
 ## What the current project actually contains
 
@@ -51,9 +51,9 @@ Keep four layers separate:
 3. **Interface language:** navigation, buttons, filters, dates, counts, and accessibility labels.
 4. **Learner state:** progress, saved words, drafts, bookmarks, and preferences, keyed independently of translated wording.
 
-Do not duplicate 106 HTML pages per language or translate rendered markup blindly. Migrate one coherent path into semantic content blocks, preserving the English text and HTML behavior first. Give each block an explicit, language-independent ID. The first navigation fix uses lesson-based section IDs instead of stripping non-Latin headings into empty anchors; explicit semantic block IDs are the next migration step.
+The five-unit pilot now uses 223 explicit, language-independent teaching-block IDs. A generated source manifest records each block's original prose and protected inline elements, while Japanese and Arabic edition files supply plain-text explanations around those elements. The canonical English lesson HTML remains the source; Nepali examples, tables, videos, and illustration geometry are not duplicated into independent translated pages. The existing lesson-section URLs are preserved in every edition. Adding or removing whole sections in a future curriculum edit will need an intentional route-compatibility review.
 
-A translation record needs at least `lessonId`, `blockId`, `locale`, `sourceRevision`, `reviewStatus`, and its actual content. Shared example/asset references should not be copied into independent locale files. When an English source block changes, flag dependent translations for review. Fallback must be visible: a missing Japanese lesson must not silently present itself as a completed Japanese edition.
+Each implemented translation records its lesson and block IDs, locale, source revision, review status, and actual content. The renderer verifies the current English lesson's SHA-256 revision, complete block coverage, every protected slot, and original embedded elements before displaying an edition. A stale, incomplete, or unavailable edition falls back to the complete English lesson with a localized explanation. See [the teaching-edition implementation guide](teaching-editions.md) for the update workflow.
 
 Translation is also a teaching task. An English spelling comparison may be unhelpful in Japanese or Chinese. A Hindi reader may need different script scaffolding. Japanese/Korean honorific familiarity can be useful, but their systems are not identical to Nepali. Arabic interface text can run right to left while Nepali examples remain explicitly left to right with `lang="ne"` and isolated direction. Romanization is a pronunciation aid, not a substitute for the Nepali text.
 
@@ -61,7 +61,9 @@ Translation is also a teaching task. An English spelling comparison may be unhel
 
 The requested coverage includes English, Chinese, Japanese, Korean, Spanish, French, Arabic, German, and Italian. A broader candidate list adds Portuguese, Russian, Hindi, Bengali, Urdu, Indonesian, Vietnamese, Thai, and Turkish. This is a coverage proposal, not evidence of user demand or a promise of current availability. Chinese needs a deliberate Simplified/Traditional choice, and Portuguese needs a documented variant.
 
-Begin with the four introductory/script units and greetings in English, Japanese, and Arabic. This is a small complete learning path that exercises an East Asian teaching edition and right-to-left layout. Review each edition for naturalness, sound distinctions, cultural explanation, and consistency. Then expand by demand and available bilingual reviewers. Keep unavailable editions out of the public language selector.
+The branch implements the four introductory/script units and greetings in English, Japanese, and Arabic: introduction, script basics, Barakhari matrix, checkpoint, and greetings. Both new editions contain all 223 teaching blocks and 37 shared interface strings. Japanese explains sound distinctions without implying that katakana or Japanese vowel length supplies an exact model. Arabic distinguishes Devanagari vowel signs from commonly omitted Arabic diacritics and isolates Nepali examples left to right. Both remain draft previews; independent language review and visual verification are pending. Only these three real choices appear in the selector. Other lessons explicitly retain English.
+
+After that review, expand by demand and available bilingual reviewers. The broader language list remains planned coverage, not currently available teaching editions.
 
 AI can draft and compare translations, extract terminology, detect missing blocks, and flag inconsistencies. Publication requires a reviewed glossary, preserved source examples, and a fluent human check of the selected language pair. Do not treat a second AI's approval as proof of linguistic accuracy.
 
@@ -95,9 +97,9 @@ Start with a selected shelf, then integrate 12–20 suitable short texts with ve
 
 Every integrated text needs a source URL, named creator/publisher, original language, exact license, edition, adaptation status, and review record. Label independently written learner retellings as retellings. Keep originals intact and identify any simplification. A children's grade is not a foreign-language proficiency level: a Nepali child already speaks the language.
 
-## Completion criteria for the next milestone
+## Next milestone after the implemented draft
 
-- One complete starter path works in the three pilot teaching languages, with explicit coverage and review state.
+- Independently review the complete starter path in the three pilot teaching languages, including naturalness, sound descriptions, and the author's intended voice.
 - A reader can find, resume, and complete a lesson on a narrow screen using keyboard or touch.
 - One Artico topic runs with checked Nepali mappings, real replay behavior, and no broken image/audio lookup.
 - Reading offers clear originals versus adaptations, optional assistance, and persistent reading progress.

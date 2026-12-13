@@ -8,6 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=6">
+    <link rel="stylesheet" href="css/course-language.css?v=1">
     <link rel="stylesheet" href="css/nepal-relief.css?v=3">
     <style>
         .people-cultures-page {
@@ -493,14 +494,15 @@
     <script>
         // Load theme before render to prevent flash
         (function () {
-            var t = localStorage.getItem('nepali-theme') || 'light';
-            document.documentElement.setAttribute('data-theme', t);
+            var t = 'light';
+            try { t = localStorage.getItem('nepali-theme'); } catch (_) {}
+            document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
         })();
     </script>
 </head>
 
 <body>
-    <a class="skip-link" href="#main-content-inner">Skip to lesson</a>
+    <a class="skip-link" href="#main-content-inner" data-course-ui="skipLesson">Skip to lesson</a>
     <!-- Top Navigation Bar -->
     <header class="topbar">
         <div class="topbar-left">
@@ -515,11 +517,11 @@
             <a href="#" class="logo" aria-label="Learn Nepali home"><img class="brand-logo-image brand-logo-base" src="assets/learn-nepali-logo.png?v=3" alt="Learn Nepali"><img class="brand-logo-image brand-logo-contrast" src="assets/learn-nepali-logo.png?v=3" alt="" aria-hidden="true"></a>
         </div>
         <div class="topbar-right">
-            <a href="practice.html" class="icon-link"
+            <a href="practice.html" class="icon-link" data-course-ui="writing"
                 style="font-size:0.8125rem; text-decoration:none; color:white; opacity:0.85; margin-right:8px;">Writing</a>
-            <a href="reading.html" class="icon-link"
+            <a href="reading.html" class="icon-link" data-course-ui="reading"
                 style="font-size:0.8125rem; text-decoration:none; color:white; opacity:0.85; margin-right:8px;">Reading</a>
-            <a href="vocabulary.html" class="icon-link"
+            <a href="vocabulary.html" class="icon-link" data-course-ui="vocabulary"
                 style="font-size:0.8125rem; text-decoration:none; color:white; opacity:0.85; margin-right:8px;">Vocabulary</a>
             <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
                 <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -561,11 +563,11 @@
 
         <aside class="sidebar-left" id="sidebar-left">
             <div class="sidebar-mobile-links">
-                <a href="practice.html">✏️ Writing</a>
-                <a href="reading.html">📖 Reading</a>
+                <a href="practice.html" data-course-ui="writing">Writing</a>
+                <a href="reading.html" data-course-ui="reading">Reading</a>
             </div>
             <div class="lesson-search">
-                <label for="lesson-search">Find a lesson</label>
+                <label for="lesson-search" data-course-ui="findLesson">Find a lesson</label>
                 <input type="search" id="lesson-search" placeholder="Topic or lesson number" autocomplete="off" aria-controls="nav-left-container" aria-describedby="lesson-search-status">
                 <p id="lesson-search-status" class="lesson-search-status" role="status" aria-live="polite"></p>
             </div>
@@ -573,27 +575,31 @@
         </aside>
 
         <main class="content">
-            <div class="content-inner" id="main-content-inner" tabindex="-1"></div>
+            <div class="course-language-bar">
+                <div id="course-language-controls"></div>
+                <div id="course-language-status" role="status" aria-live="polite" hidden></div>
+            </div>
+            <div class="content-inner course-language-content" id="main-content-inner" tabindex="-1" lang="en" dir="ltr"></div>
             <div class="page-navigation" id="page-navigation"></div>
         </main>
 
         <aside class="sidebar-right">
             <div class="toc">
-                <div class="toc-header">On this page</div>
+                <div class="toc-header" data-course-ui="onThisPage">On this page</div>
                 <ul class="toc-links" id="toc-links"></ul>
                 <div class="toc-footer">
                     <a href="https://github.com/thisizkavi-lab/learn-nepalilanguage/issues" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
                         </svg>
-                        Report an issue
+                        <span data-course-ui="reportIssue">Report an issue</span>
                     </a>
                 </div>
             </div>
         </aside>
     </div>
 
-    <script src="js/data.js?v=10"></script>
+    <script src="js/data.js?v=11"></script>
     <script>
         // Part 1: About Nepal navigation structure
         (function () {
@@ -818,7 +824,8 @@
             });
         })();
     </script>
-    <script src="js/script.js?v=6"></script>
+    <script src="js/course-language.js?v=1"></script>
+    <script src="js/script.js?v=7"></script>
     <script type="module" src="js/nepal-relief-3d.js?v=3"></script>
 </body>
 

@@ -1685,28 +1685,28 @@ const courseData = [
                             <p>Nepali is the official language of Nepal.</p>
                             <p>Nepal is a small country between India and China.<br>Geographically small. Culturally huge.</p>
                             <p>It’s multilingual.<br>Dozens of languages are spoken across the country.<br>But Nepali works as the bridge language.</p>
-                            <p>Around 30 million people speak it.<br>Some natively.<br>Some as a second language.</p>
+                            <p>People speak it as a first language.<br>Others learn it as a second language.<br>It connects communities across Nepal and beyond.</p>
                             <p>There’s also a big Nepali diaspora around the world.</p>
                             <p>If you reconnect with Nepali, you reconnect with people.</p>
                             
                             <hr class="section-divider">
                             
                             <h3>Nepali and Hindi</h3>
-                            <p>Nepali comes from Sanskrit roots.<br>It’s structurally close to Hindi.</p>
-                            <p>If you learn Nepali, Hindi becomes much easier.<br>And Hindi opens access to over a billion people.</p>
+                            <p>Nepali and Hindi are related Indo-Aryan languages.<br>They share vocabulary and some grammatical patterns.</p>
+                            <p>Learning Nepali can give you a head start with Hindi.<br>But they are different languages. One does not automatically unlock the other.</p>
                             <p>So this isn’t just cultural.<br>It’s strategic.</p>
                             
                             <hr class="section-divider">
                             
-                            <h3>Formal Nepali vs Real Nepali</h3>
+                            <h3>Formal Nepali and Everyday Speech</h3>
                             <p>Let me be honest.</p>
-                            <p>I don’t speak “pure formal Nepali.”<br>Most people don’t.</p>
-                            <p>In daily life, people mix Nepali and English.<br>We call it Nepanglish.</p>
+                            <p>I don’t speak “pure formal Nepali” all day.<br>My speech changes with the situation.</p>
+                            <p>In my everyday conversations, people often mix Nepali and English.<br>We call it Nepanglish.</p>
                             <p>English words inside Nepali grammar.</p>
-                            <p>That’s how people actually talk now.</p>
-                            <p>Language evolves.<br>English dominates globally.<br>Technology, science, AI — most vocabulary comes from English.</p>
-                            <p>So instead of pretending Nepali is frozen in time,<br>we’ll learn it how it’s actually spoken.</p>
-                            <p>Kathmandu-centered.<br>Neutral accent.<br>Real conversations.</p>
+                            <p>That’s one way people talk. It isn’t everyone’s everyday Nepali.</p>
+                            <p>Language evolves.<br>You’ll hear English words in conversations about technology, science, and AI.<br>How much people mix depends on the person and the setting.</p>
+                            <p>We’ll learn the Nepali I use in conversation,<br>and notice when a more formal expression fits.</p>
+                            <p>Kathmandu-centered.<br>One starting point among Nepal’s many ways of speaking.<br>Real conversations.</p>
                             
                             <hr class="section-divider">
                             
@@ -1743,9 +1743,9 @@ const courseData = [
                                 <li>Understand everyday conversations.</li>
                                 <li>Feel less like an outsider.</li>
                             </ul>
-                            <p>And if you want, you’ll also unlock Hindi faster.</p>
+                            <p>And if you want, you’ll have a starting point for exploring Hindi too.</p>
                             <p>But most importantly:</p>
-                            <p>You’ll understand how Nepali people actually think and speak.</p>
+                            <p>You’ll get a closer look at how people around me speak.</p>
                             <p>Unfiltered.</p>
                             <p>No academic distance.</p>
                             <p>Just real language.</p>
@@ -1756,12 +1756,12 @@ const courseData = [
                         title: "0.1 script basics",
                         content: `
                             <h2>0.1 script basics</h2>
-                            <p>Listen, every language on earth boils down to vowels and consonants. But the way Nepali puts them together is totally different—and honestly, way more efficient once you see the matrix.</p>
+                            <p>Listen, start with vowels and consonants. The way Nepali puts them together may look unfamiliar—but the pattern gets much easier once you see the matrix.</p>
                             <p>Nepali uses the Devanagari script. It hangs from a top line, like laundry on a clothesline, and you read left to right. The letters give you a strong guide to the sounds, but spelling and speech do not match perfectly. A consonant usually carries a built-in "a" sound; in a word, that sound can disappear. Look at <span class="nepali-font" lang="ne">नेपाल</span>: we say "nepāl," not "nepāla." Learn the pattern, then listen to the word.</p>
                             <p>Here is the 10,000-foot view of how the system works.</p>
 
                             <div class="callout" style="background-color: var(--callout-bg); border-left: 4px solid var(--callout-border); padding: 1rem; margin: 1.5rem 0; border-radius: 4px;">
-                                <p style="margin-bottom: 0; color: var(--callout-text);"><strong>Learning the Script:</strong> You need to be able to recognize the scripts. There are vowels and consonants. Your goal is to understand and recognize them. It might take you weeks. You may have to write them down, hum along, or say them out loud. Kids learn these for 2 to 3 years. An adult can learn them within 1 to 2 days, but up to 1 week or so of repeated exposure is necessary for it to stick in your brain.</p>
+                                <p style="margin-bottom: 0; color: var(--callout-text);"><strong>Learning the Script:</strong> Your first goal is to recognize the letters and understand how they fit together. Write them down, hum along, or say them out loud. Some shapes may stick quickly; others need repeated practice. There is no deadline. Come back to the chart as you read real words.</p>
                             </div>
 
                             <hr class="section-divider">
@@ -1770,8 +1770,8 @@ const courseData = [
                             <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin-bottom: 1.5rem; border-radius: 8px;">
                                 <iframe src="https://www.youtube.com/embed/7rGeVE9SxwY?autoplay=1&mute=1" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                             </div>
-                            <p>Just like A, E, I, O, U. These are the pure sounds that come out of your throat.</p>
-                            <p><strong>The Standalones:</strong> When a vowel starts a word, it looks like this:</p>
+                            <p>Vowels can stand on their own, without a consonant. The chart below also includes two traditional entries, अं and अः, made with added signs; they are not two extra pure vowels.</p>
+                            <p><strong>The Standalones:</strong> An independent vowel has its own letter, as at the start of a word:</p>
                             
                             <div class="alphabet-grid">
                                 <div class="alphabet-cell"><span class="nepali-char">अ</span><span class="roman-char">a</span></div>
@@ -1789,6 +1789,7 @@ const courseData = [
                                 <div class="alphabet-cell"><span class="nepali-char">अः</span><span class="roman-char">ah</span></div>
                             </div>
 
+                            <p>Written इ/ई and उ/ऊ usually do not signal a short-versus-long vowel contrast in ordinary Nepali. The i/ee and u/oo labels help you track spellings; copy the pronunciation of the word.</p>
                             <p><strong>The Golden Rule:</strong> If a vowel attaches to a consonant, it transforms into a "marker" (a Matra). It stops being a full letter and becomes a little symbol that hangs off the consonant.</p>
 
                             <hr class="section-divider">
@@ -1798,7 +1799,7 @@ const courseData = [
                                 <iframe src="https://www.youtube.com/embed/zDDRgtC2TF0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                             </div>
                             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;"><em>Video credit: <a href="https://youtu.be/zDDRgtC2TF0" target="_blank" style="color: inherit; text-decoration: underline;">Original YouTube Owner</a></em></p>
-                            <p>There are 36 main consonants. Here’s the trick: every single consonant in Nepali has a built-in "a" sound.</p>
+                            <p>There are 33 basic consonant letters. This familiar 36-entry chart adds three common conjuncts: क्ष, त्र, and ज्ञ. Here’s the trick: a consonant letter normally carries a built-in "a" sound unless a vowel sign or halant changes it.</p>
                             
                             <div class="alphabet-grid">
                                 <div class="alphabet-cell"><span class="nepali-char">क</span><span class="roman-char">ka</span></div>
@@ -1848,37 +1849,37 @@ const courseData = [
                                 <div class="alphabet-cell"><span class="nepali-char">ज्ञ</span><span class="roman-char">gya</span></div>
                             </div>
 
-                            <p>They are organized logically by how your mouth moves. The alphabet literally starts from the back of your throat (ka, kha) and moves forward to the roof of your mouth, to your teeth, and finally to your lips (pa, pha, ba).</p>
+                            <p>The first five rows are organized by how your mouth moves: from the back of the mouth (ka, kha), through the tongue and teeth, to your lips (pa, pha, ba). In pairs like ka/kha, the "h" means an extra puff of breath—not an extra syllable.</p>
 
                             <hr class="section-divider">
 
                             <h3>3. The Barakhari (The Matrix)</h3>
                             <p>This is where the magic happens. The Barakhari is the multiplication table for the language. It’s how you mix the consonants and the vowels.</p>
-                            <p>Remember those vowel markers? You take one consonant base, let’s say <span class="nepali-font">क</span> (Ka), and you snap the 12 different vowel markers onto it.</p>
+                            <p>Remember those vowel markers? Take one consonant base, let’s say <span class="nepali-font">क</span> (Ka), and work through the 12 forms in this chart: the bare letter, vowel signs, and the final two signs.</p>
                             <p>It looks like this: <span class="nepali-font">क</span> (Ka), <span class="nepali-font">का</span> (Kaa), <span class="nepali-font">कि</span> (Ki), <span class="nepali-font">की</span> (Kee), <span class="nepali-font">कु</span> (Ku), <span class="nepali-font">कू</span> (Koo), <span class="nepali-font">के</span> (Ke), <span class="nepali-font">कै</span> (Kai), <span class="nepali-font">को</span> (Ko), <span class="nepali-font">कौ</span> (Kau), <span class="nepali-font">कं</span> (Kan), <span class="nepali-font">कः</span> (Kah).</p>
-                            <p><strong>Minimalist Hack:</strong> You do not need to memorize 432 different random combinations. Learn the 36 consonants, learn the 12 vowel markers, and snap them together like Legos. You can now read 90% of the language.</p>
+                            <p><strong>Minimalist Hack:</strong> You do not need to memorize 432 unrelated shapes. Learn the base letters and the repeating signs, then snap them together like Legos. That gives you a way into the script. Real words will teach you the rest.</p>
 
                             <hr class="section-divider">
 
                             <h3>4. Half Characters (The Speed Bumps)</h3>
-                            <p>When you speak fast, you don't enunciate every single syllable perfectly. You blend them.</p>
-                            <p>If you want to say "Kya" (like the start of the English word "Camera"), you don't say "Ka-Ya". You drop the built-in "a" from the "Ka".</p>
-                            <p>In writing, we literally chop off the right side of the letter. The <span class="nepali-font">क</span> (Ka) loses its leg and leans onto the <span class="nepali-font">य</span> (Ya) to become <span class="nepali-font">क्य</span> (Kya). That’s how you get blended, fast-spoken sounds.</p>
+                            <p>Sometimes two consonants belong together with no vowel between them. That is part of the word, even when you speak slowly.</p>
+                            <p>To say "Kya," move straight from "k" into "ya." You don't say "Ka-Ya": there is no built-in "a" between those consonants.</p>
+                            <p>In writing, a halant removes that vowel, and the letters may join into a conjunct. The <span class="nepali-font">क</span> (Ka) changes shape and leans onto the <span class="nepali-font">य</span> (Ya) to become <span class="nepali-font">क्य</span> (Kya). Some letters lose a vertical stroke; others change shape differently. These are consonant clusters, not a shortcut caused by fast speech.</p>
 
                             <hr class="section-divider">
 
                             <h3>5. The Extras (The Nasal Drops & Modifiers)</h3>
                             <p>You can't ignore these tiny symbols floating above words because they change the meaning entirely.</p>
-                            <p><strong>Chandra Bindu (The Moon Dot - <span class="nepali-font">अँ</span>):</strong> It looks like a little crescent moon with a dot inside. It means you push the sound through your nose. Instead of saying "Ha", you say "Hã"—like a nasal hum.</p>
-                            <p><strong>Shirbindu (The Top Dot - <span class="nepali-font">अं</span>):</strong> Just a single dot above the line. It adds an "n" or "m" sound right in the middle of a word to bridge two letters together quickly.</p>
+                            <p><strong>Chandra Bindu (The Moon Dot - <span class="nepali-font">अँ</span>):</strong> It looks like a little crescent moon with a dot. It means you push the sound through your nose. Instead of saying "Ha", you say "Hã"—like a nasal hum.</p>
+                            <p><strong>Shirbindu (The Top Dot - <span class="nepali-font">अं</span>):</strong> A single dot above the line. It can mark nasalization or a nasal consonant; the word and the following sound help determine how it is pronounced.</p>
 
                             <hr class="section-divider">
 
                             <h3>6. The Street-Level Pronunciation Hacks (Cut the Academic Crap)</h3>
-                            <p>Okay, if you look at a textbook, they will tell you there are distinct ways to pronounce certain letters. On the actual streets of Kathmandu? Nobody cares. We take shortcuts. Here are the survival hacks:</p>
-                            <p><strong>The Three S’s:</strong> The script has three different letters for S/Sh sounds: <span class="nepali-font">श</span>, <span class="nepali-font">ष</span>, and <span class="nepali-font">स</span>. Academics will fight over the tongue placement for each. In real life? Everyone basically pronounces all three like a simple "Sa" or a very soft "Sha" depending on how fast they are talking. Don't stress the difference.</p>
-                            <p><strong>B vs. V/W:</strong> The script has <span class="nepali-font">ब</span> (Ba) and <span class="nepali-font">व</span> (Wa/Va). In spoken Nepali, these bleed together constantly. A guy named "Vikas" will be called "Bikas". "Bishwo" and "Vishwa" are the same thing.</p>
-                            <p><strong>The Double R/D:</strong> There are weird flapped letters like <span class="nepali-font">ड</span> (Da) and <span class="nepali-font">ड़</span> (Rda). Unless you're reciting classic poetry, don't get hung up on the throat gymnastics. Just roll with a soft 'D' or a slight rolled 'R' and people will know exactly what you mean.</p>
+                            <p>A spelling chart cannot tell you everything about speech. Some written distinctions are less clear in everyday pronunciation, and speakers vary. Here are a few things to listen for:</p>
+                            <p><strong>The Three S’s:</strong> The script has three different letters for S/Sh sounds: <span class="nepali-font">श</span>, <span class="nepali-font">ष</span>, and <span class="nepali-font">स</span>. You will hear these distinctions merge in some words and speakers. Keep the spellings separate, and copy the pronunciation of the word instead of forcing three different sounds from the chart.</p>
+                            <p><strong>B vs. V/W:</strong> The script has <span class="nepali-font">ब</span> (Ba) and <span class="nepali-font">व</span> (Wa/Va). You may see Roman spellings such as "Vikas"/"Bikas" and "Bishwo"/"Vishwa." Roman spellings vary; that does not mean you can swap these Nepali letters everywhere. Follow the word and its pronunciation.</p>
+                            <p><strong>The D/R Sounds:</strong> You may encounter forms such as <span class="nepali-font">ड</span> (Da) and <span class="nepali-font">ड़</span> (Rda). A retroflex D can become a quick tongue tap between vowels. That does not make every D and R interchangeable. Listen to the whole word, and practise the sound you hear.</p>
                         `
                     },
                     {
@@ -1890,15 +1891,15 @@ const courseData = [
                                 <iframe src="https://www.youtube.com/embed/vQSvsW4rTb8?autoplay=1&mute=1" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                             </div>
                             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;"><em>Video credit: <a href="https://youtu.be/vQSvsW4rTb8" target="_blank" style="color: inherit; text-decoration: underline;">Original YouTube Owner</a></em></p>
-                            <p>Forget everything you know about spelling in English. In Nepali, we don't just awkwardly jam letters together and hope they make sense. We use a highly logical system called Barakhari.</p>
+                            <p>Set English spelling aside for a moment. Nepali builds written syllables in a different way. Barakhari makes the pattern visible.</p>
                             <p>Barakhari literally translates to "twelve letters." It’s basically a math formula for syllables:</p>
-                            <p><strong>One Consonant + One Vowel Marker (Matra) = One Sound.</strong></p>
-                            <p>Once you understand the pattern for just one consonant, you automatically know it for every single consonant in the language. You just swap out the base letter. It’s like clicking Legos together.</p>
+                            <p><strong>One Consonant + One Vowel Marker (Matra) = One Written Syllable.</strong></p>
+                            <p>Once you understand the pattern for one consonant, you can reuse it with the others. Swap out the base letter, and watch for a few shape changes. It’s like clicking Legos together.</p>
 
                             <hr class="section-divider">
 
-                            <h3>Step 1: The Only 12 Patterns You Need to Know</h3>
-                            <p>In everyday Nepali, we only deal with 12 of these vowel patterns (Matras). Do not think of this as "adding vowels." Think of it as adding a modifier to the base letter.</p>
+                            <h3>Step 1: The 12 Patterns in This Chart</h3>
+                            <p>This traditional chart has 12 columns, not 12 pure vowels or 12 attached vowel signs. The first keeps the built-in vowel. The last two add anusvara and visarga; the columns in between use vowel signs. Think of the chart as a set of modifiers for the base letter.</p>
                             <p>Here is the master key:</p>
 
                             <div class="table-responsive">
@@ -1932,16 +1933,16 @@ const courseData = [
                             <hr class="section-divider">
 
                             <h3>Step 2: The Visual Trap (Don't Get Played)</h3>
-                            <p>There is one massive trick in this system, and it catches everyone. Look closely at the short "i" sound:</p>
+                            <p>There is one visual trick worth catching early. Look closely at the letter we label "i":</p>
                             <p><span class="nepali-font" style="font-size: 2rem;">कि</span> (Ki)</p>
-                            <p>The symbol for the short "i" (<span class="nepali-font">ि</span>) is physically drawn <em>before</em> the consonant, but it is pronounced <em>after</em> it.</p>
+                            <p>The symbol for "i" (<span class="nepali-font">ि</span>) is physically drawn <em>before</em> the consonant, but it is pronounced <em>after</em> it.</p>
                             <p><strong>Writing position ≠ Speaking order.</strong></p>
                             <p>Just remember: Small "i" sits in the front, but speaks in the back.</p>
 
                             <hr class="section-divider">
 
                             <h3>Step 3: The Ultimate Shortcut</h3>
-                            <p>Once you know the 12 patterns for <span class="nepali-font">क</span>, you never have to memorize the Barakhari again. The markers never change. You just swap the base consonant.</p>
+                            <p>Once you know the 12 patterns for <span class="nepali-font">क</span>, you can reuse them instead of starting from scratch. Swap the base consonant and watch how the signs fit.</p>
                             <p>Take <span class="nepali-font">ग</span> (Ga): <span class="nepali-font">गा, गि, गी, गु, गू, गे, गै, गो, गौ, गं, गः</span></p>
                             <p>Take <span class="nepali-font">न</span> (Na): <span class="nepali-font">ना, नि, नी, नु, नू, ने, नै, नो, नौ, नं, नः</span></p>
                             <p>See? It’s just plug-and-play.</p>
@@ -1950,14 +1951,14 @@ const courseData = [
 
                             <h3>Clearing Up the Academic Bullshit</h3>
                             <p>If you look at old charts or street signs, you’re going to see some weird shapes that don't fit the 12 patterns above. Let’s clear those up right now so you don't panic.</p>
-                            <p><strong>1. The "Ri" Exception (<span class="nepali-font">ऋ / ृ</span>)</strong><br>You might see words like Krishi (<span class="nepali-font">कृषि</span> - agriculture) with a little hook at the bottom. That hook is the "Ri" sound. Academics love to debate where this belongs. For our purposes: It is not part of the 12 Barakhari. You will see it, it exists, but we treat it as a separate, standalone rule. Don't jam it into your matrix. (And honestly, the long version of it—<span class="nepali-font">ॠ</span>—is practically dead. Ignore it completely).</p>
+                            <p><strong>1. The "Ri" Exception (<span class="nepali-font">ऋ / ृ</span>)</strong><br>You might see words like Krishi (<span class="nepali-font">कृषि</span> - agriculture) with a little hook at the bottom. That hook is the "Ri" sound. This vowel sign is outside our 12-column chart, but it is useful to recognize. The chart is a starting pattern, not the whole script. (The long version—<span class="nepali-font">ॠ</span>—is rare; you can leave it for later).</p>
                             <p><strong>2. The "Kra" Confusion (<span class="nepali-font">क्र, क्रि, क्री</span>)</strong><br>You are going to see symbols stacked on top of each other, or lines slashing through them, like <span class="nepali-font">क्र</span> (Kra).</p>
-                            <p>These are not vowel combinations. These are two consonants physically crashing into each other (<span class="nepali-font">क्</span> + <span class="nepali-font">र</span> = Kra). These are called "joint letters." They are a completely different lesson. Keep your Barakhari clean.</p>
+                            <p>The base is a consonant cluster: two consonants joined together (<span class="nepali-font">क्</span> + <span class="nepali-font">र</span> = Kra). These are called "joint letters." The cluster can then take vowel signs, just as in क्रि and क्री. First recognize the joined consonants; then read the vowel.</p>
 
                             <hr class="section-divider">
 
-                            <h3>The Complete Barakhari Matrix (All 432 Combinations)</h3>
-                            <p>Here is the full matrix of all 36 consonants combined with the 12 vowel markers. You don't need to memorize this—just use it to see the pattern in action.</p>
+                            <h3>The Barakhari Matrix (36 Rows × 12 Forms)</h3>
+                            <p>Here are 33 basic consonants and three common conjuncts, each shown in the chart’s 12 forms: 432 cells altogether. This is a practice chart, not every possible written syllable. Use it to see the pattern in action.</p>
                             ${generateBarakhariTable()}
                         `
                     },
@@ -1968,8 +1969,8 @@ const courseData = [
                             <h2>0.3 Checkpoint</h2>
                             <p>Alright, here is where the rubber meets the road. By now, you’ve seen the engine. You know the vowels, the consonants, and how the Barakhari matrix snaps them together.</p>
                             <p>Let’s get one thing straight: the goal here is not to make you a speed reader. You do not need to be fast. The only goal is that when you look at a sign, a menu, or a text message, it isn’t just a bunch of random squiggly lines anymore. If you encounter these letters, you should be able to slowly sound them out and interpret what they mean.</p>
-                            <p>Realistically, it’s going to take you about a week to lock this into your brain. Maybe more, maybe less, depending on how intentional you are about practicing. And that's fine.</p>
-                            <p>Like I said on Day 1, reading and writing are not our main goals—speaking is. We aren't going to test you like you're in a high school exam. But we are going to use the Nepali script in the upcoming lessons so you can get used to it. If some weird, complex new character pops up later on, don't stress. I will explain it to you right then and there.</p>
+                            <p>Give yourself repeated practice. Recognition and fluent reading are different skills, and neither has a fixed deadline. Come back to the chart whenever you need it.</p>
+                            <p>Like I said in the introduction, reading and writing are not our main goals—speaking is. We aren't going to test you like you're in a high school exam. But we are going to use the Nepali script in the upcoming lessons so you can get used to it. If some weird, complex new character pops up later on, don't stress. I will explain it to you right then and there.</p>
                             <p>But before we move on to actual conversations, we need a basic reality check to make sure the foundation is there.</p>
                             <p>Here is your test. It’s only two steps.</p>
 
@@ -1979,7 +1980,7 @@ const courseData = [
                             <p>You need to be able to write, read, and say your own name using the Nepali script. Say your name out loud, then find the closest Nepali Lego blocks to build it. Some sounds will only be an approximation, and that’s fine.</p>
                             
                             <h4>Own Your Name (The Translation Hack)</h4>
-                            <p>Here is the golden rule for writing a foreign name in Nepali: English spelling is absolute garbage. Ignore it completely. In English, you have silent letters, weird combinations, and letters that change their sound depending on their mood. Nepali doesn't play that game. We only care about how the name sounds coming out of your mouth.</p>
+                            <p>Here is the golden rule for writing a foreign name in Nepali: start with the sound, not the English spelling. A silent letter does not need a Nepali letter of its own. We want the closest useful match to the name coming out of your mouth.</p>
                             <p>To write your name in Nepali, you sound it out like a caveman and just find the matching Lego blocks.</p>
                             
                             <p><strong>Step 1: Say it out loud and drop the silent bullshit.</strong><br>
@@ -1987,7 +1988,7 @@ const courseData = [
                             If your name is "John," drop the 'H'. It's just "Jo-n".</p>
                             
                             <p><strong>Step 2: Break it into syllables and find the blocks.</strong><br>
-                            Let’s look at a few examples of how we hack Western names into Devanagari:</p>
+                            Let’s look at a few examples of how we hack Western names into Devanagari. These are approximations; use the person’s own pronunciation, which may differ from the examples:</p>
 
                             <div class="table-responsive">
                                 <table class="nepali-table">
@@ -2003,7 +2004,7 @@ const courseData = [
                                         <tr>
                                             <td>David</td>
                                             <td>"Day - vid"</td>
-                                            <td><span class="nepali-font">ड</span> + <span class="nepali-font">े</span> (De) | <span class="nepali-font">भ</span> + <span class="nepali-font">ि</span> (bhi - remember, 'v' and 'b' bleed together in Nepali) | <span class="nepali-font">ड</span> (d)</td>
+                                            <td><span class="nepali-font">ड</span> + <span class="nepali-font">े</span> (De) | <span class="nepali-font">भ</span> + <span class="nepali-font">ि</span> (bhi - this spelling uses भ as an approximation in this borrowed name) | <span class="nepali-font">ड</span> (d)</td>
                                             <td><span class="nepali-font">डेभिड</span></td>
                                         </tr>
                                         <tr>
@@ -2015,13 +2016,13 @@ const courseData = [
                                         <tr>
                                             <td>Michael</td>
                                             <td>"Mai - kal"</td>
-                                            <td><span class="nepali-font">म</span> + <span class="nepali-font">ा</span> (Maa) + <span class="nepali-font">इ</span> (i) = <span class="nepali-font">माई</span> (Mai) | <span class="nepali-font">क</span> (ka) | <span class="nepali-font">ल</span> (l)</td>
+                                            <td><span class="nepali-font">म</span> + <span class="nepali-font">ा</span> (Maa) + <span class="nepali-font">इ</span> (i) = <span class="nepali-font">माइ</span> (Mai) | <span class="nepali-font">क</span> (ka) | <span class="nepali-font">ल</span> (l)</td>
                                             <td><span class="nepali-font">माइकल</span></td>
                                         </tr>
                                         <tr>
                                             <td>Chloe</td>
                                             <td>"Klo - ee"</td>
-                                            <td><span class="nepali-font">क</span> + <span class="nepali-font">ल</span> + <span class="nepali-font">ो</span> (Klo - this is a joint letter, remember those?) | <span class="nepali-font">ई</span> (ee)</td>
+                                            <td><span class="nepali-font">क्</span> + <span class="nepali-font">ल</span> + <span class="nepali-font">ो</span> (Klo - the first consonant has no vowel; this is a joint letter) | <span class="nepali-font">ई</span> (ee)</td>
                                             <td><span class="nepali-font">क्लोई</span></td>
                                         </tr>
                                     </tbody>
@@ -2076,7 +2077,7 @@ const courseData = [
                             </div>
 
                             <p>If you can slowly sound those out and understand the mechanics of why they sound that way, you pass. You have the basic idea of how the text is written and read.</p>
-                            <p>Once you’ve got this down, the hard part of the script is over. Everything else gets easier once you actually start reading real sentences.</p>
+                            <p>Once you’ve got this down, you have a starting point. Keep meeting these shapes in real words and sentences. That is how recognition turns into reading.</p>
                         `
                     }
                 ]
@@ -2089,8 +2090,8 @@ const courseData = [
                         title: "01 Greetings",
                         content: `
                             <h2>01 Greetings</h2>
-                            <p>If you can greet someone properly, you already sound 50% local.</p>
-                            <p>In English, you can throw a "Hey" at your boss, your little brother, and the guy making your coffee, and nobody cares. Nepali doesn't work like that. Here, your greeting depends entirely on formality, relationship, and age. Respect is literally baked into the grammar.</p>
+                            <p>A good greeting helps you start on the right foot.</p>
+                            <p>English changes with the situation too: a "Hey" that works with your little brother may not fit every boss. In Nepali, relationship and respect also show up in the grammar. Notice who you are talking to, then choose your greeting.</p>
 
                             <div style="margin: 2rem 0; display: flex; flex-direction: column; align-items: center; font-family: var(--font-sans);">
                                 <div style="width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 4px;">
@@ -2106,7 +2107,7 @@ const courseData = [
                             <hr class="section-divider">
 
                             <h3>1. Informal Greetings (Friends, Same Age, Casual)</h3>
-                            <p>This is the street-level stuff. You use these with friends, people your own age, or younger kids. Do not use these with your grandma.</p>
+                            <p>This is the street-level stuff. Use these with friends and people you already speak to casually. Age matters, but so does the relationship. With elders or someone you don't know well, start respectfully.</p>
 
                             <ul style="list-style-type: none; padding: 0;">
                                 <li style="margin-bottom: 1rem;">
@@ -2123,7 +2124,7 @@ const courseData = [
                                 </li>
                                 <li style="margin-bottom: 1rem;">
                                     <strong>Hey / Hello</strong><br>
-                                    <em>Yes, we use English directly. In Kathmandu, people naturally mix the two. Saying "Hello, ke cha bro?" is 100% authentic everyday street talk.</em>
+                                    <em>Yes, you may hear English mixed in, especially in some Kathmandu conversations. "Hello, ke cha bro?" is one casual example. It depends on your company.</em>
                                 </li>
                             </ul>
 
@@ -2144,8 +2145,8 @@ const courseData = [
                                     </div>
                                     <div>
                                         <strong><span class="nepali-font">नमस्ते</span> (Namaste)</strong><br>
-                                        <em>Meaning: "I bow to the divine in you."</em><br>
-                                        The Reality: This is the standard, bulletproof respectful greeting. Put your hands together, say this, and you can't go wrong.
+                                        <em>Meaning in everyday use: Hello; a respectful greeting.</em><br>
+                                        The Reality: This is a reliable starting point in many situations. You can put your hands together as you say it.
                                     </div>
                                 </li>
                                 <li style="margin-bottom: 1rem;">
@@ -2156,14 +2157,14 @@ const courseData = [
                                 <li style="margin-bottom: 1rem;">
                                     <strong><span class="nepali-font">शुभ प्रभात</span> (Subha Prabhat) / <span class="nepali-font">शुभ बिहानी</span> (Subha Bihani)</strong><br>
                                     <em>Meaning: Good morning.</em><br>
-                                    The Reality Check: Cut this from your vocabulary right now. It is incredibly stiff. Unless you are reading the morning news on a radio broadcast, do not say this to a human being. Just say "Good morning" in English.
+                                    The Reality Check: These greetings exist, but they can sound more formal than everyday Namaste. You may hear them in broadcasts or formal settings. Learn to recognize them; Namaste is a useful everyday choice at any time of day.
                                 </li>
                             </ul>
 
                             <hr class="section-divider">
 
                             <h3>3. Extending the Greeting (The Follow-Up)</h3>
-                            <p>In Nepal, greeting is not just a polite checkbox; it’s social glue. You don’t just say hi and walk away. You check in. But notice how the verb changes based on who you are talking to:</p>
+                            <p>A greeting can be social glue: a chance to check in, not just say hi. Notice how the verb changes based on who you are talking to:</p>
 
                             <div style="margin: 2rem 0; padding: 1.5rem; background: #f8f9fa; border-radius: 8px; border: 1px solid var(--border-color);">
                                 <div style="display: flex; flex-direction: column; gap: 1.5rem;">
@@ -2186,7 +2187,7 @@ const courseData = [
                             <hr class="section-divider">
 
                             <h3>4. The Cultural Insight: The Ultimate Nepali Greeting</h3>
-                            <p>If you want to know the absolute most authentic way Nepali people check on each other, it isn't "How are you?"</p>
+                            <p>Here is another warm way to check on someone, especially around mealtimes.</p>
                             <p>It’s this:</p>
 
                             <div style="display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; padding: 1rem; background: #fff3e0; border-left: 4px solid #ff9800; border-radius: 4px;">
@@ -2210,7 +2211,7 @@ const courseData = [
                                 </div>
                             </div>
 
-                            <p>In Nepal, asking if someone has eaten is the highest form of showing warmth and care. If it's 10:30 AM or 8:00 PM, people won't ask how your day is going—they will ask if you've sat down for a massive plate of Dal Bhat yet. If you use this phrase with a local, you will instantly win them over.</p>
+                            <p>Asking if someone has eaten can show warmth and care. Around a meal—say 10:30 AM or 8:00 PM—you might hear this instead of a general "How are you?" The time and habit vary by household. Think of it as an invitation to check in, not a phrase that guarantees a reaction.</p>
                         `
                     },
                     {
