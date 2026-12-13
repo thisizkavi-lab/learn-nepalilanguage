@@ -22,6 +22,13 @@
   ],
   "type": "module",
   "scripts": {
+    "test:flows": "node scripts/test_learning_flows.mjs",
+    "test:reading": "node --test scripts/test_reading_library.mjs scripts/test_reading_vocabulary.mjs",
+    "test:body": "node --test scripts/test_artico_body_motion.mjs",
+    "build:body": "node scripts/build_artico_body_motion.mjs",
+    "build:teaching": "node scripts/build_teaching_source.mjs",
+    "check:teaching": "node scripts/build_teaching_source.mjs --check",
+    "test:teaching": "node --test scripts/test_teaching_runtime.mjs scripts/test_teaching_editions.mjs",
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
@@ -30,6 +37,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.12.4",
+    "jsdom": "31.2.0",
     "typescript": "~6.0.3",
     "vite": "^8.0.14"
   }

@@ -80,6 +80,83 @@ a {
     color: var(--link-color);
 }
 
+.skip-link {
+    position: fixed;
+    inset-block-start: -80px;
+    inset-inline-start: 16px;
+    z-index: 10000;
+    padding: 10px 16px;
+    background: var(--bg-color);
+    border: 2px solid var(--link-color);
+    border-radius: 4px;
+}
+
+.skip-link:focus {
+    inset-block-start: 8px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 3px;
+}
+
+.lesson-search-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    padding: 7px;
+}
+
+.lesson-search {
+    margin-block-end: 24px;
+}
+
+.lesson-search label {
+    display: block;
+    margin-block-end: 6px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.lesson-search input {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.8125rem;
+}
+
+.lesson-search-status {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    margin-block-start: 6px;
+}
+
+.lesson-search-status:empty {
+    display: none;
+}
+
+button.nav-category {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 4px 0;
+    font-family: inherit;
+    text-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .nav-category svg { transition: none; }
+}
+
 /* Alphabet Grid Styles */
 .alphabet-grid {
     display: grid;

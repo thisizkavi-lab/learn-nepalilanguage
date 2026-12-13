@@ -1,3 +1,5 @@
+@import url('../assets/artico-body-motion/source/vocabulary-body-motion.css');
+
 /* ══════════════════════════════════════════════════════════════════════
    Zenith / Artico Vocabulary System Styles
    Theme-aware (Light & Dark), Academic, Calm, Sage-accented
@@ -2396,5 +2398,192 @@
 .vocab-family-card-eng {
     font-size: 0.8125rem;
     color: var(--text-muted);
+}
+
+/* Original Artico demonstrations, with the existing Nepali entries as labels. */
+.vocab-motion-section { margin: 0 0 32px; }
+.vocab-motion-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-bottom: 22px;
+}
+.vocab-motion-heading h2 {
+    margin: 0 0 5px;
+    color: var(--text-main);
+    font-size: 1.6rem;
+    line-height: 1.3;
+    letter-spacing: -.025em;
+}
+.vocab-motion-heading p {
+    margin: 0;
+    max-width: 52ch;
+    color: var(--text-muted);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+.vocab-motion-english-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    color: var(--text-main);
+    font-size: .85rem;
+    cursor: pointer;
+}
+.vocab-motion-english-toggle input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--vocab-sage-primary);
+}
+.vocab-motion-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    align-items: stretch;
+    gap: 18px;
+}
+.vocab-motion-card {
+    min-width: 0;
+    padding: 16px 16px 12px;
+    box-shadow: none;
+}
+.vocab-motion-card:hover { transform: none; }
+.vocab-motion-card:focus-visible {
+    outline: 3px solid var(--vocab-sage-primary);
+    outline-offset: 3px;
+}
+.vocab-motion-card .vocab-card-header { margin-bottom: 10px; }
+.vocab-motion-card .vocab-item-audio-btn { width: 44px; height: 44px; }
+.vocab-motion-card .vocab-item-audio-btn svg { width: 17px; height: 17px; }
+.vocab-motion-frame {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 320 / 212;
+    margin: 0 0 16px;
+    background: #fff;
+    border-radius: 6px;
+    isolation: isolate;
+}
+.vocab-motion-frame .bm-scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.vocab-motion-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    color: #596675;
+    font-size: .78rem;
+    text-align: center;
+}
+.vocab-motion-frame .vocab-motion-replay {
+    width: 44px;
+    height: 44px;
+    right: 5px;
+    bottom: 5px;
+    font-size: 25px;
+}
+.vocab-motion-replay:disabled { visibility: hidden; }
+.vocab-motion-card .vocab-nepali-anchor { font-size: 1.28rem; line-height: 1.6; }
+.vocab-motion-card .vocab-romanization { line-height: 1.5; }
+.vocab-motion-card .vocab-english-meaning { font-size: .9rem; font-weight: 500; }
+.vocab-motion-card .vocab-status-pill { min-height: 36px; }
+.vocab-motion-section.is-english-hidden .vocab-english-meaning,
+.vocab-motion-section.is-english-hidden .vocab-context-chip,
+.vocab-motion-section.is-english-hidden .vocab-variant-note,
+.vocab-motion-section.is-english-hidden .vocab-idiom-bracketed { display: none; }
+.vocab-body-overview {
+    margin: 28px 0;
+    border-block: 1px solid var(--border-color);
+}
+.vocab-body-overview > summary {
+    min-height: 48px;
+    padding: 14px 2px;
+    color: var(--text-main);
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.vocab-body-overview .vocab-body-diagram-wrap { margin-top: 8px; }
+.vocab-motion-empty { padding: 24px 0; color: var(--text-muted); }
+.vocab-reduced-motion-note { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    .vocab-reduced-motion-note {
+        display: block;
+        margin: 0 0 18px;
+        color: var(--text-muted);
+        font-size: .82rem;
+    }
+    .vocab-motion-card { transition: none; }
+}
+
+/* Contextual vocabulary from the reading library. */
+.vocab-saved-reading-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 10px 2px 2px;
+    color: var(--text-main);
+    font-size: .88rem;
+    font-weight: 600;
+}
+.vocab-saved-reading-link[aria-current="page"] { color: var(--vocab-sage-primary); }
+#vocab-saved-reading-count { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.vocab-search-wrap[hidden],
+#vocab-data-mgmt-btn[hidden],
+.vocab-reading-message[hidden] { display: none !important; }
+.vocab-reading-back { display: inline-block; margin-bottom: 16px; font-size: .85rem; }
+.vocab-reading-intro { margin: 8px 0 20px; color: var(--text-muted); line-height: 1.6; }
+.vocab-reading-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 22px; }
+.vocab-reading-search-label { display: grid; flex: 1 1 260px; gap: 6px; font-size: .78rem; font-weight: 600; }
+.vocab-reading-search {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--bg-color);
+    color: var(--text-main);
+    font: inherit;
+    font-size: .9rem;
+}
+.vocab-reading-roman-toggle { display: flex; align-items: center; gap: 7px; min-height: 42px; font-size: .85rem; }
+.vocab-reading-message { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-top: 18px; color: var(--text-muted); font-size: .85rem; line-height: 1.6; }
+.vocab-reading-undo,
+.vocab-reading-remove { min-height: 40px; border: 0; background: transparent; color: var(--vocab-sage-primary); font: inherit; font-size: .83rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.vocab-reading-count { margin: 0 0 10px; color: var(--text-muted); font-size: .83rem; }
+.vocab-reading-list { padding: 0; margin: 0; list-style: none; }
+.vocab-reading-word { min-width: 0; padding: 24px 0; border-bottom: 1px solid var(--border-color); overflow-wrap: anywhere; }
+.vocab-reading-word-heading { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.vocab-reading-word-heading h3 { margin: 0; font-size: 1.45rem; line-height: 1.6; font-weight: 600; }
+.vocab-reading-roman { margin: 2px 0 8px; color: var(--text-muted); font-size: .88rem; }
+.vocab-reading-meaning { margin: 4px 0 12px; font-size: 1rem; line-height: 1.6; }
+.vocab-reading-context { margin: 14px 0; padding: 0 0 0 14px; border-left: 2px solid var(--border-color); color: var(--text-content); font-size: 1.05rem; line-height: 1.9; white-space: pre-wrap; }
+.vocab-reading-story { font-size: .88rem; }
+.vocab-reading-credits { margin-top: 10px; color: var(--text-muted); font-size: .78rem; line-height: 1.6; }
+.vocab-reading-credits summary { cursor: pointer; }
+.vocab-reading-credits p { margin: 8px 0; }
+.vocab-reading-credits > a,
+.vocab-reading-credits > span { display: inline-block; margin-inline-end: 16px; }
+.vocab-reading-empty { padding: 25px 0; color: var(--text-muted); line-height: 1.7; }
+.vocab-reading-empty p { margin-bottom: 12px; }
+.vocab-reading-pagination { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; }
+.vocab-reading-search:focus-visible,
+.vocab-reading-remove:focus-visible,
+.vocab-reading-undo:focus-visible,
+.vocab-saved-reading-link:focus-visible { outline: 2px solid var(--vocab-sage-primary); outline-offset: 3px; }
+@media (max-width: 600px) {
+    .vocab-reading-controls { gap: 10px 16px; }
+    .vocab-reading-search-label { flex-basis: 100%; }
+    .vocab-reading-word { padding: 20px 0; }
+    .vocab-reading-word-heading h3 { font-size: 1.3rem; }
 }
 

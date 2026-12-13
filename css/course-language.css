@@ -1,0 +1,174 @@
+/* Teaching language is independent of Nepali examples and chart direction. */
+.course-language-bar {
+    min-width: 0;
+}
+
+.course-language-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-block: 16px 20px;
+    color: var(--text-content);
+}
+
+.course-language-controls label {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.course-language-controls select {
+    width: auto;
+    min-width: 110px;
+    max-width: 100%;
+    min-height: 38px;
+    padding: 7px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--bg-color);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.course-language-controls select:focus-visible,
+.course-language-retry:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 3px;
+}
+
+.course-language-controls small {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+.course-language-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 9px;
+    margin-block-end: 24px;
+    padding: 12px 14px;
+    border-inline-start: 2px solid var(--link-color);
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.65;
+}
+
+.course-language-status[hidden] {
+    display: none !important;
+}
+
+.course-language-status strong {
+    color: var(--text-content);
+    font-weight: 600;
+}
+
+.course-language-status[data-state="loading"] {
+    color: var(--text-muted);
+}
+
+.course-language-retry {
+    display: inline;
+    padding: 2px 0;
+    border: 0;
+    background: transparent;
+    color: var(--link-color);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.course-localized-block[dir="rtl"],
+.course-localized-prose[dir="rtl"] {
+    direction: rtl;
+    text-align: start;
+}
+
+.course-language-content {
+    min-width: 0;
+}
+
+.course-language-content[lang="ar"] > h1 {
+    direction: rtl;
+    text-align: start;
+    font-family: 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+    letter-spacing: normal;
+}
+
+.course-language-content[lang="ar"] :is(table, svg, canvas, math, pre, code) {
+    direction: ltr;
+}
+
+/* RTL moves Previous to the right and Next to the left; their arrows follow. */
+.page-navigation[dir="rtl"] svg {
+    transform: scaleX(-1);
+}
+
+.page-navigation[dir="rtl"] .nav-next {
+    margin-left: 0;
+    margin-right: auto;
+    text-align: left;
+}
+
+.course-localized-prose {
+    unicode-bidi: isolate;
+}
+
+.course-nepali-token,
+.course-localized-block [lang="ne"][dir="ltr"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+/* Arabic font fallback must shape connected characters, without letter spacing. */
+.course-language-controls[lang="ar"],
+.course-language-status[lang="ar"],
+.course-localized-block[lang="ar"],
+.course-localized-prose[lang="ar"],
+#sidebar-left[lang="ar"],
+#page-navigation[lang="ar"],
+#toc-links[lang="ar"],
+[data-course-ui][lang="ar"] {
+    font-family: 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+    letter-spacing: normal;
+}
+
+#sidebar-left[lang="ar"] :is(.nav-category, .nav-subcategory) {
+    letter-spacing: normal;
+}
+
+.course-localized-block[lang="ar"] [lang="ne"],
+.course-localized-prose[lang="ar"] [lang="ne"] {
+    font-family: var(--font-sans);
+}
+
+@media (max-width: 600px) {
+    .page-navigation[dir="rtl"] .nav-next {
+        margin-right: 0;
+    }
+    .course-language-controls small {
+        flex-basis: 100%;
+    }
+    .course-language-status {
+        font-size: 0.78rem;
+        padding: 10px 12px;
+        margin-block-end: 20px;
+    }
+}
+
+@media print {
+    .course-language-controls,
+    .course-language-retry {
+        display: none !important;
+    }
+    .course-language-status {
+        background: transparent;
+        border-color: #777;
+        color: #333;
+    }
+}

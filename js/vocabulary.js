@@ -17,6 +17,7 @@
     const STORAGE_KEY = 'nepali_vocabulary_status_v1';
     const NOTES_KEY = 'nepali_vocabulary_notes_v1';
     const PREFS_KEY = 'nepali_vocabulary_prefs_v1';
+    const DEFAULT_PREFS = { viewMode: 'modules', speed: 1.0, activeTheme: 'all', spreadPage: 'p1', motionShowEnglish: true };
 
     const VocabularyStorage = {
         _cache: null,
@@ -56,9 +57,11 @@
         getPrefs() {
             try {
                 const data = localStorage.getItem(PREFS_KEY);
-                return data ? JSON.parse(data) : { viewMode: 'spread', speed: 1.0, activeTheme: 'all', spreadPage: 'p1' };
+                const saved = data ? JSON.parse(data) : null;
+                return saved && typeof saved === 'object' && !Array.isArray(saved)
+                    ? { ...DEFAULT_PREFS, ...saved } : { ...DEFAULT_PREFS };
             } catch (e) {
-                return { viewMode: 'spread', speed: 1.0, activeTheme: 'all', spreadPage: 'p1' };
+                return { ...DEFAULT_PREFS };
             }
         },
 
@@ -332,11 +335,13 @@
 
     // ── 3. Application State ──
     const State = {
+        activeCollection: 'catalog', // 'catalog' | 'reading'; independent of the saved lesson view.
         activeLessonNum: 1,
         activeThemeId: 'all',
         activeTab: 'all',          // 'all' | 'main' | 'practical' | 'variants'
         activeStatusFilter: 'all', // 'all' | 'unsorted' | 'difficult' | 'learning' | 'known'
-        viewMode: 'spread',        // 'spread' | 'modules' | 'practice' | 'rows'
+        viewMode: 'modules',       // 'spread' | 'modules' | 'practice' | 'rows'
+        motionShowEnglish: true,
         spreadPage: 'p1',          // 'p1' | 'p2' | 'dual'
         spreadZoom: 1.0,           // 1.0, 1.25, 1.5, etc.
         spreadModuleFilter: 'all', // filter companion deck by module
@@ -344,6 +349,11 @@
         showPairingView: false,    // Lesson 1 country ➔ nationality conversion view
         searchQuery: '',
         activeDetailId: null,
+        readingQuery: '',
+        readingPage: 0,
+        readingShowRoman: true,
+        readingUndo: null,
+        readingNotice: '',
 
         // Match-up game state
         matchState: {
@@ -422,6 +432,127 @@
             .replace(/'/g, '&#039;');
     }
 
+    // Exact existing entry IDs and senses; the original Artico scenes are built offline.
+    const BODY_MOTION_ENTRIES = {
+        'L14-M003': 'blink', 'L14-M004': 'blush (action)', 'L14-M006': 'bow (gesture)',
+        'L14-M007': 'breathe', 'L14-M011': 'clap', 'L14-M012': 'cough',
+        'L14-M013': 'cry', 'L14-M023': 'frown', 'L14-M024': 'grin',
+        'L14-M028': 'hold your breath', 'L14-M030': 'laugh', 'L14-M032': 'lick',
+        'L14-M036': 'nod', 'L14-M039': 'perspire', 'L14-M040': 'shake your head',
+        'L14-M042': 'shiver', 'L14-M044': 'shrug', 'L14-M045': 'sigh',
+        'L14-M046': 'smile', 'L14-M047': 'sneeze', 'L14-M048': 'snore',
+        'L14-M050': 'suck', 'L14-M051': 'sweat'
+    };
+
+    const BodyMotion = {
+        bundlePromise: null,
+        observer: null,
+        renderVersion: 0,
+
+        term(entry) {
+            const expected = BODY_MOTION_ENTRIES[entry.id];
+            if (!expected || entry.englishHeadword.toLowerCase().trim() !== expected) return null;
+            return expected === 'sweat' || expected === 'perspire'
+                ? 'sweat / perspire (formal verb)' : expected;
+        },
+
+        reducedMotion() {
+            return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        },
+
+        load() {
+            if (!this.bundlePromise) {
+                this.bundlePromise = fetch(new URL('assets/artico-body-motion/body-motion.json', document.baseURI))
+                    .then(response => {
+                        if (!response.ok) throw new Error('Body-action illustrations could not be loaded.');
+                        return response.json();
+                    })
+                    .then(bundle => {
+                        if (bundle.version !== 1 || !bundle.entries || !bundle.scenes) throw new Error('Invalid body-action bundle.');
+                        return bundle;
+                    })
+                    .catch(error => { this.bundlePromise = null; throw error; });
+            }
+            return this.bundlePromise;
+        },
+
+        play(frame) {
+            if (this.reducedMotion()) return;
+            const oldScene = frame.querySelector('.bm-scene');
+            if (!oldScene) return;
+            const scene = oldScene.cloneNode(true);
+            scene.classList.remove('is-playing');
+            oldScene.replaceWith(scene);
+            scene.addEventListener('animationend', event => {
+                if (event.animationName === 'bm-complete') scene.classList.remove('is-playing');
+            });
+            requestAnimationFrame(() => {
+                if (scene.isConnected && !this.reducedMotion()) scene.classList.add('is-playing');
+            });
+        },
+
+        disconnect() {
+            this.observer?.disconnect();
+            this.observer = null;
+            this.renderVersion++;
+        },
+
+        bind(container) {
+            this.disconnect();
+            const version = this.renderVersion;
+            const frames = Array.from(container.querySelectorAll('[data-body-motion-id]'));
+            if (!frames.length) return;
+            this.load().then(bundle => {
+                if (version !== this.renderVersion) return;
+                if ('IntersectionObserver' in window && !this.reducedMotion()) {
+                    this.observer = new IntersectionObserver(items => {
+                        items.forEach(item => {
+                            if (item.isIntersecting && item.intersectionRatio >= 0.35) {
+                                this.play(item.target);
+                                this.observer?.unobserve(item.target);
+                            }
+                        });
+                    }, { threshold: [0.35] });
+                }
+                frames.forEach(frame => {
+                    if (!frame.isConnected) return;
+                    const id = frame.getAttribute('data-body-motion-id');
+                    const entry = findEntryById(id);
+                    const mapping = bundle.entries[id];
+                    const term = entry && this.term(entry);
+                    if (!mapping || mapping.english !== entry?.englishHeadword || mapping.term !== term || !bundle.scenes[term]) {
+                        frame.querySelector('.vocab-motion-placeholder').textContent = 'Demonstration unavailable.';
+                        return;
+                    }
+                    // This checked-in bundle is produced from verified source by the SVG-only build script.
+                    const template = document.createElement('template');
+                    template.innerHTML = bundle.scenes[term];
+                    const scene = template.content.firstElementChild;
+                    if (!scene || scene.tagName.toLowerCase() !== 'svg' || scene.getAttribute('data-action') !== term) return;
+                    frame.prepend(scene);
+                    frame.querySelector('.vocab-motion-placeholder').remove();
+                    const replay = frame.querySelector('[data-motion-replay]');
+                    replay.disabled = false;
+                    replay.addEventListener('click', event => {
+                        event.stopPropagation();
+                        this.play(frame);
+                    });
+                    if (this.observer) this.observer.observe(frame);
+                    else if (!this.reducedMotion()) this.play(frame);
+                });
+            }).catch(error => {
+                if (version !== this.renderVersion) return;
+                console.warn(error.message);
+                frames.forEach(frame => {
+                    const placeholder = frame.querySelector('.vocab-motion-placeholder');
+                    if (placeholder) placeholder.textContent = 'Demonstration unavailable.';
+                    const replay = frame.querySelector('[data-motion-replay]');
+                    if (replay) replay.hidden = true;
+                });
+            });
+        }
+    };
+
     function getStatusLabel(status) {
         switch (status) {
             case 'difficult': return { text: 'Difficult', devanagari: 'अप्ठ्यारो', cls: 'difficult' };
@@ -439,6 +570,267 @@
     }
 
     // ── 5. Render Functions ──
+
+    const READING_PAGE_SIZE = 24;
+    let readingMutation = false;
+    let focusWorkspaceAfterRoute = false;
+
+    function readingElement(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+    }
+
+    function readingRecords() {
+        return window.ReadingVocabulary?.list() || [];
+    }
+
+    function updateReadingLink() {
+        const link = document.getElementById('vocab-saved-reading-link');
+        const count = document.getElementById('vocab-saved-reading-count');
+        if (count) count.textContent = String(readingRecords().length);
+        if (!link) return;
+        if (State.activeCollection === 'reading') link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+    }
+
+    function readingResultMessage(result, action) {
+        if (!result.ok) return result.reason === 'corrupt'
+            ? 'Your saved word data could not be read. Nothing was overwritten.'
+            : 'This word could not be updated.';
+        if (!result.persisted) return `${action} for this page only. Browser storage is unavailable; this change will not survive a reload.`;
+        return `${action}.`;
+    }
+
+    function renderReadingNotice() {
+        const host = document.getElementById('vocab-reading-message');
+        if (!host) return;
+        host.replaceChildren();
+        const status = window.ReadingVocabulary?.getPersistenceStatus();
+        let message = State.readingNotice;
+        if (status?.reason === 'corrupt') message = 'Your saved word data could not be read. The original data has been left unchanged.';
+        else if (status?.reason === 'blocked' && !message.includes('this page only')) {
+            message = `${message ? message + ' ' : ''}Browser storage is unavailable. Changes are kept for this page only.`;
+        }
+        if (message) host.appendChild(readingElement('span', '', message));
+        if (State.readingUndo) {
+            const undo = readingElement('button', 'vocab-reading-undo', 'Undo removal');
+            undo.type = 'button';
+            undo.addEventListener('click', () => {
+                const record = State.readingUndo;
+                readingMutation = true;
+                let result;
+                try { result = window.ReadingVocabulary.save(record); }
+                finally { readingMutation = false; }
+                State.readingNotice = readingResultMessage(result, 'Word restored');
+                if (result.ok) State.readingUndo = null;
+                updateReadingLink();
+                renderReadingCollection();
+                const restored = Array.from(document.querySelectorAll('[data-reading-remove]'))
+                    .find(button => button.dataset.readingRemove === record.id);
+                (restored || document.getElementById('vocab-reading-message'))?.focus({ preventScroll: true });
+            });
+            host.appendChild(undo);
+        }
+        host.hidden = !host.childNodes.length;
+    }
+
+    function exportReadingWords() {
+        if (!window.ReadingVocabulary) return;
+        try {
+            const blob = new Blob([window.ReadingVocabulary.exportJSON()], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const download = readingElement('a');
+            download.href = url;
+            download.download = 'nepali-reading-words.json';
+            document.body.appendChild(download);
+            download.click();
+            download.remove();
+            window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+            State.readingNotice = 'Your saved-word export download has started.';
+        } catch (_) {
+            State.readingNotice = 'The saved-word export could not be downloaded in this browser. Your saved words have not changed.';
+        }
+        renderReadingNotice();
+    }
+
+    function renderReadingHeader(header) {
+        header.replaceChildren();
+        const back = readingElement('a', 'vocab-reading-back', '← Back to lessons');
+        back.href = `#lesson-${State.activeLessonNum}`;
+        const title = readingElement('h2', 'vocab-lesson-main-title', 'Saved from reading');
+        title.id = 'saved-reading-title';
+        title.tabIndex = -1;
+        header.append(back, title, readingElement('p', 'vocab-reading-intro', 'Words you chose while reading, with their meaning and original context.'));
+        const controls = readingElement('div', 'vocab-reading-controls');
+        const label = readingElement('label', 'vocab-reading-search-label', 'Search saved words');
+        const search = readingElement('input', 'vocab-reading-search');
+        search.id = 'vocab-reading-search';
+        search.type = 'search';
+        search.value = State.readingQuery;
+        search.placeholder = 'Nepali, meaning, or story title';
+        search.setAttribute('aria-controls', 'vocab-reading-list');
+        search.addEventListener('input', () => {
+            State.readingQuery = search.value;
+            State.readingPage = 0;
+            renderReadingCollection();
+        });
+        label.appendChild(search);
+        const romanLabel = readingElement('label', 'vocab-reading-roman-toggle');
+        const roman = readingElement('input');
+        roman.type = 'checkbox';
+        roman.id = 'vocab-reading-roman';
+        roman.checked = State.readingShowRoman;
+        roman.addEventListener('change', () => {
+            State.readingShowRoman = roman.checked;
+            renderReadingCollection();
+        });
+        romanLabel.append(roman, document.createTextNode('Romanization'));
+        const exportButton = readingElement('button', 'vocab-btn', 'Export saved words');
+        exportButton.id = 'vocab-reading-export';
+        exportButton.type = 'button';
+        exportButton.addEventListener('click', exportReadingWords);
+        controls.append(label, romanLabel, exportButton);
+        const message = readingElement('div', 'vocab-reading-message');
+        message.id = 'vocab-reading-message';
+        message.tabIndex = -1;
+        message.setAttribute('role', 'status');
+        message.setAttribute('aria-live', 'polite');
+        header.append(controls, message);
+        document.title = 'Saved from reading — Nepali Vocabulary';
+        renderReadingNotice();
+    }
+
+    function removeReadingWord(record, position) {
+        readingMutation = true;
+        let result;
+        try { result = window.ReadingVocabulary.remove(record.id); }
+        finally { readingMutation = false; }
+        State.readingNotice = readingResultMessage(result, 'Word removed');
+        if (result.ok && result.record) State.readingUndo = result.record;
+        updateReadingLink();
+        renderReadingCollection();
+        const buttons = document.querySelectorAll('[data-reading-remove]');
+        (buttons[Math.min(position, buttons.length - 1)] || document.getElementById('vocab-reading-message'))?.focus({ preventScroll: true });
+    }
+
+    function renderReadingCollection() {
+        const container = document.getElementById('vocab-content-container');
+        if (!container) return;
+        const records = readingRecords();
+        const persistence = window.ReadingVocabulary?.getPersistenceStatus();
+        const query = State.readingQuery.normalize('NFC').trim().toLocaleLowerCase();
+        const filtered = query ? records.filter(record => [record.word, record.meaning, record.roman, record.storyTitle, record.context]
+            .some(value => value.normalize('NFC').toLocaleLowerCase().includes(query))) : records;
+        const pages = Math.max(1, Math.ceil(filtered.length / READING_PAGE_SIZE));
+        State.readingPage = Math.max(0, Math.min(State.readingPage, pages - 1));
+        const start = State.readingPage * READING_PAGE_SIZE;
+        container.replaceChildren();
+        const count = readingElement('p', 'vocab-reading-count', !records.length && persistence?.reason === 'corrupt'
+            ? 'Saved words unavailable'
+            : filtered.length
+            ? `${start + 1}–${Math.min(start + READING_PAGE_SIZE, filtered.length)} of ${filtered.length} saved ${filtered.length === 1 ? 'word' : 'words'}`
+            : query ? 'No matching saved words' : 'No saved words yet');
+        count.id = 'vocab-reading-count';
+        count.tabIndex = -1;
+        container.appendChild(count);
+        const list = readingElement('ul', 'vocab-reading-list');
+        list.id = 'vocab-reading-list';
+        filtered.slice(start, start + READING_PAGE_SIZE).forEach((record, position) => {
+            const item = readingElement('li', 'vocab-reading-word');
+            item.dataset.readingId = record.id;
+            const heading = readingElement('div', 'vocab-reading-word-heading');
+            const word = readingElement('h3', '', record.word);
+            word.lang = 'ne'; word.dir = 'ltr';
+            const remove = readingElement('button', 'vocab-reading-remove', 'Remove');
+            remove.type = 'button';
+            remove.dataset.readingRemove = record.id;
+            remove.setAttribute('aria-label', `Remove ${record.word} from saved reading words`);
+            remove.addEventListener('click', () => removeReadingWord(record, position));
+            heading.append(word, remove);
+            item.appendChild(heading);
+            if (record.roman && State.readingShowRoman) {
+                const roman = readingElement('p', 'vocab-reading-roman', record.roman);
+                roman.lang = 'ne-Latn'; roman.dir = 'ltr'; item.appendChild(roman);
+            }
+            item.appendChild(readingElement('p', 'vocab-reading-meaning', record.meaning));
+            if (record.context) {
+                const context = readingElement('blockquote', 'vocab-reading-context', record.context);
+                context.lang = 'ne'; context.dir = 'ltr'; item.appendChild(context);
+            }
+            const story = readingElement('a', 'vocab-reading-story', `Read again: ${record.storyTitle}`);
+            story.href = `reading.html${record.storyRoute}`;
+            item.appendChild(story);
+            if (record.sourceUrl || record.sourceAttribution || record.sourceLicense) {
+                const credits = readingElement('details', 'vocab-reading-credits');
+                credits.appendChild(readingElement('summary', '', 'Source and credits'));
+                if (record.sourceAttribution) credits.appendChild(readingElement('p', '', record.sourceAttribution));
+                if (record.sourceUrl) {
+                    const source = readingElement('a', '', 'Published source ↗');
+                    source.href = record.sourceUrl; source.target = '_blank'; source.rel = 'noopener noreferrer';
+                    credits.appendChild(source);
+                }
+                if (record.sourceLicense) {
+                    const license = readingElement(record.sourceLicenseUrl ? 'a' : 'span', '', record.sourceLicense);
+                    if (record.sourceLicenseUrl) { license.href = record.sourceLicenseUrl; license.target = '_blank'; license.rel = 'noopener noreferrer'; }
+                    credits.appendChild(license);
+                }
+                item.appendChild(credits);
+            }
+            list.appendChild(item);
+        });
+        container.appendChild(list);
+        if (!filtered.length) {
+            const empty = readingElement('div', 'vocab-reading-empty');
+            empty.appendChild(readingElement('p', '', query ? 'Try another word, meaning, or story title.'
+                : persistence?.reason === 'corrupt' ? 'Saved words are unavailable until the stored data can be read.'
+                : 'Open a story and choose Save on a word you want to revisit.'));
+            const library = readingElement('a', '', 'Go to the reading library →');
+            library.href = 'reading.html#library'; empty.appendChild(library); container.appendChild(empty);
+        }
+        if (pages > 1) {
+            const pagination = readingElement('nav', 'vocab-reading-pagination');
+            pagination.setAttribute('aria-label', 'Saved words pages');
+            for (const [label, offset, disabled] of [['Previous', -1, State.readingPage === 0], ['Next', 1, State.readingPage === pages - 1]]) {
+                const button = readingElement('button', 'vocab-btn', label);
+                button.type = 'button'; button.disabled = disabled;
+                button.addEventListener('click', () => {
+                    State.readingPage += offset;
+                    renderReadingCollection();
+                    document.getElementById('vocab-reading-count')?.focus({ preventScroll: true });
+                });
+                pagination.appendChild(button);
+            }
+            container.appendChild(pagination);
+        }
+        const exportButton = document.getElementById('vocab-reading-export');
+        if (exportButton) exportButton.disabled = !records.length;
+        renderReadingNotice();
+    }
+
+    function setupReadingCollection() {
+        updateReadingLink();
+        window.ReadingVocabulary?.subscribe(() => {
+            if (readingMutation) return;
+            updateReadingLink();
+            if (State.activeCollection !== 'reading') return;
+            const focused = document.activeElement;
+            const focusedId = focused?.dataset.readingRemove;
+            const focusedUndo = focused?.classList.contains('vocab-reading-undo');
+            renderReadingCollection();
+            if (focusedId) {
+                const replacement = Array.from(document.querySelectorAll('[data-reading-remove]'))
+                    .find(button => button.dataset.readingRemove === focusedId);
+                (replacement || document.getElementById('vocab-reading-count'))?.focus({ preventScroll: true });
+            } else if (focusedUndo) document.querySelector('.vocab-reading-undo')?.focus({ preventScroll: true });
+        });
+        document.getElementById('vocab-saved-reading-link')?.addEventListener('click', () => {
+            document.getElementById('vocab-sidebar')?.classList.remove('mobile-open');
+            document.getElementById('vocab-sidebar-backdrop')?.classList.remove('active');
+            if (location.hash === '#saved-reading') document.getElementById('saved-reading-title')?.focus({ preventScroll: true });
+        });
+    }
 
     function renderThematicPills() {
         const container = document.getElementById('vocab-themes-scroller');
@@ -475,7 +867,7 @@
         const allStatuses = VocabularyStorage.getAll();
         let html = '';
         lessons.forEach(l => {
-            const isAct = l.number === State.activeLessonNum;
+            const isAct = State.activeCollection === 'catalog' && l.number === State.activeLessonNum;
             let knownCount = 0;
             l.entries.forEach(e => {
                 if (allStatuses[e.id] === 'known') knownCount++;
@@ -520,6 +912,14 @@
         const lesson = State.getLesson(State.activeLessonNum);
         const headerEl = document.getElementById('vocab-header-panel');
         if (!headerEl) return;
+        const reading = State.activeCollection === 'reading';
+        const catalogSearch = document.querySelector('.vocab-search-wrap');
+        if (catalogSearch) catalogSearch.hidden = reading;
+        const dataManagement = document.getElementById('vocab-data-mgmt-btn');
+        if (dataManagement) dataManagement.hidden = reading;
+        updateReadingLink();
+        if (reading) { renderReadingHeader(headerEl); return; }
+        document.title = 'Nepali Vocabulary Builder — Everyday Spoken Nepali';
 
         const grp = VOCABULARY_DATA.thematicGroups.find(g => g.lessons.includes(lesson.number));
         const themeLabel = grp ? grp.name : 'Vocabulary';
@@ -556,18 +956,18 @@
 
             <div class="vocab-control-bar">
                 <!-- 4 Core View Modes -->
-                <div class="vocab-rhythm-switcher" role="group" aria-label="Book rhythm mode">
-                    <button class="vocab-rhythm-btn ${State.viewMode === 'spread' ? 'active' : ''}" id="mode-spread-btn" title="Authentic illustrated book spreads with interactive Devanagari companion">
-                        🎨 Visual Book Spread
+                <div class="vocab-rhythm-switcher" role="group" aria-label="Vocabulary view">
+                    <button class="vocab-rhythm-btn ${State.viewMode === 'modules' ? 'active' : ''}" id="mode-modules-btn" title="Study Nepali words with illustrations and demonstrations">
+                        Study Nepali
                     </button>
-                    <button class="vocab-rhythm-btn ${State.viewMode === 'modules' ? 'active' : ''}" id="mode-modules-btn" title="Visual modules, interactive maps & structured diagram components">
-                        📦 Visual Modules
+                    <button class="vocab-rhythm-btn ${State.viewMode === 'spread' ? 'active' : ''}" id="mode-spread-btn" title="View reference pages and companion vocabulary">
+                        Book pages
                     </button>
                     <button class="vocab-rhythm-btn ${State.viewMode === 'practice' ? 'active' : ''}" id="mode-practice-btn" title="Interactive match-up, listening quiz & flashcard recall">
-                        ✍️ Practice Arena
+                        Practice
                     </button>
                     <button class="vocab-rhythm-btn ${State.viewMode === 'rows' ? 'active' : ''}" id="mode-rows-btn" title="Compact searchable table view">
-                        📋 Word List
+                        Word list
                     </button>
                 </div>
 
@@ -657,6 +1057,14 @@
     function renderVocabularyContent() {
         const container = document.getElementById('vocab-content-container');
         if (!container) return;
+        BodyMotion.disconnect();
+        if (State.activeCollection === 'reading') {
+            VocabularyAudio.pauseSequence();
+            VocabularyAudio.sequenceQueue = [];
+            document.getElementById('vocab-audio-player-bar').style.display = 'none';
+            renderReadingCollection();
+            return;
+        }
 
         // 1. If actively searching (2+ chars), display instant search results
         if (State.searchQuery.trim().length >= 2) {
@@ -1493,7 +1901,35 @@
     ];
 
     function renderSpecializedLesson14(container, lesson) {
+        const visibleEntries = State.getFilteredEntries();
+        const motionEntries = visibleEntries.filter(entry => BodyMotion.term(entry));
+        const remainingEntries = visibleEntries.filter(entry => !BodyMotion.term(entry));
+        const remainingLesson = {
+            ...lesson,
+            entries: remainingEntries,
+            modules: lesson.modules.map(module => ({ ...module, count: remainingEntries.filter(entry => entry.moduleId === module.id).length }))
+        };
         let html = `
+            ${motionEntries.length ? `
+                <section class="vocab-motion-section ${State.motionShowEnglish ? '' : 'is-english-hidden'}" aria-labelledby="body-action-heading">
+                    <div class="vocab-motion-heading">
+                        <div>
+                            <h2 id="body-action-heading">Body actions</h2>
+                            <p>Watch the action, then say the Nepali word. Replay whenever you need.</p>
+                        </div>
+                        <label class="vocab-motion-english-toggle">
+                            <input type="checkbox" id="body-motion-english" ${State.motionShowEnglish ? 'checked' : ''}>
+                            Show English
+                        </label>
+                    </div>
+                    <p class="vocab-reduced-motion-note">Demonstrations stay still because your device has reduced motion enabled.</p>
+                    <div class="vocab-cards-grid vocab-motion-grid">
+                        ${motionEntries.map(entry => renderCardHtml(entry)).join('')}
+                    </div>
+                </section>
+            ` : ''}
+            <details class="vocab-body-overview">
+                <summary>Body parts overview</summary>
             <div class="vocab-body-diagram-wrap">
                 <div class="vocab-body-silhouette-box">
                     <svg class="vocab-body-silhouette-svg" viewBox="0 0 200 400" fill="none" stroke="currentColor">
@@ -1534,12 +1970,30 @@
                     </div>
                 </div>
             </div>
+            </details>
 
-            ${renderStandardModulesHtml(lesson)}
+            ${renderStandardModulesHtml(remainingLesson)}
+            ${visibleEntries.length ? '' : '<p class="vocab-motion-empty">No words match this filter yet.</p>'}
         `;
 
         container.innerHTML = html;
         bindCardEvents(container);
+
+        container.querySelector('#body-motion-english')?.addEventListener('change', event => {
+            State.motionShowEnglish = event.target.checked;
+            VocabularyStorage.savePrefs({ motionShowEnglish: State.motionShowEnglish });
+            container.querySelector('.vocab-motion-section')?.classList.toggle('is-english-hidden', !State.motionShowEnglish);
+        });
+
+        container.querySelectorAll('[data-play-module]').forEach(button => {
+            button.addEventListener('click', () => {
+                VocabularyAudio.pauseSequence();
+                VocabularyAudio.sequenceQueue = remainingEntries.filter(entry => entry.moduleId === button.getAttribute('data-play-module'));
+                VocabularyAudio.currentIndex = -1;
+                VocabularyAudio.isPlayingSequence = true;
+                VocabularyAudio.playNextInSequence();
+            });
+        });
 
         container.querySelectorAll('[data-speak]').forEach(el => {
             el.addEventListener('click', () => {
@@ -1684,7 +2138,9 @@
     function renderCardHtml(entry) {
         const status = VocabularyStorage.getStatus(entry.id);
         const statusInfo = getStatusLabel(status);
-        const typeIcon = Icons[entry.illustrationType] || Icons.concrete;
+        const motionTerm = BodyMotion.term(entry);
+        const illustrationType = motionTerm ? 'action' : entry.illustrationType;
+        const typeIcon = Icons[illustrationType] || Icons.concrete;
         const note = VocabularyNotes.get(entry.id);
 
         let visualBadge = '';
@@ -1697,12 +2153,12 @@
         }
 
         return `
-            <div class="vocab-card" data-entry-id="${entry.id}" tabindex="0" role="article" aria-label="${escapeHtml(entry.nepaliText)} - ${escapeHtml(entry.englishHeadword)}">
+            <div class="vocab-card ${motionTerm ? 'vocab-motion-card' : ''}" data-entry-id="${entry.id}" tabindex="0" role="article" aria-label="${escapeHtml(entry.nepaliText)}${motionTerm ? '' : ` - ${escapeHtml(entry.englishHeadword)}`}">
                 <div>
                     <div class="vocab-card-header">
-                        <span class="vocab-type-tag vocab-type-${entry.illustrationType}">
+                        <span class="vocab-type-tag vocab-type-${illustrationType}">
                             ${typeIcon}
-                            <span>${entry.moduleId ? `Mod ${entry.moduleId}` : entry.illustrationType}</span>
+                            <span>${motionTerm ? 'Body action' : entry.moduleId ? `Mod ${entry.moduleId}` : entry.illustrationType}</span>
                         </span>
                         <div class="vocab-card-actions">
                             <button class="vocab-item-audio-btn" data-audio-id="${entry.id}" title="Pronounce (नेपाली)" aria-label="Pronounce ${escapeHtml(entry.nepaliText)}">
@@ -1712,8 +2168,17 @@
                     </div>
 
                     <div class="vocab-card-body">
+                        ${motionTerm ? `
+                            <div class="bm-motion-frame vocab-motion-frame" data-body-motion-id="${entry.id}">
+                                <span class="vocab-motion-placeholder">Loading demonstration…</span>
+                                <button class="bm-replay vocab-motion-replay" type="button" data-motion-replay disabled
+                                    aria-label="Replay demonstration: ${escapeHtml(entry.nepaliText)}" title="Replay demonstration">
+                                    <span aria-hidden="true">↻</span>
+                                </button>
+                            </div>
+                        ` : ''}
                         ${visualBadge}
-                        <div class="vocab-nepali-anchor">${escapeHtml(entry.nepaliText)}</div>
+                        <div class="vocab-nepali-anchor" lang="ne" dir="ltr">${escapeHtml(entry.nepaliText)}</div>
                         ${entry.romanization ? `<div class="vocab-romanization">${escapeHtml(entry.romanization)}</div>` : ''}
                         <div class="vocab-english-meaning">${escapeHtml(entry.englishHeadword)}</div>
                         ${entry.visualMeta && entry.visualMeta.bracketedMeaning ? `<div class="vocab-idiom-bracketed">${escapeHtml(entry.visualMeta.bracketedMeaning)}</div>` : ''}
@@ -2294,19 +2759,21 @@
         // Card / Row click opens Detail Drawer
         container.querySelectorAll('[data-entry-id]').forEach(el => {
             el.addEventListener('click', (e) => {
-                if (e.target.closest('[data-writeon-id]') || e.target.closest('[data-audio-id]') || e.target.closest('[data-status-btn]')) {
+                if (e.target.closest('[data-writeon-id]') || e.target.closest('[data-audio-id]') || e.target.closest('[data-status-btn]') || e.target.closest('[data-motion-replay]')) {
                     return;
                 }
                 const id = el.getAttribute('data-entry-id');
                 openDetailDrawer(id);
             });
             el.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
+                if (e.key === 'Enter' && e.target === el) {
                     const id = el.getAttribute('data-entry-id');
                     openDetailDrawer(id);
                 }
             });
         });
+
+        BodyMotion.bind(container);
     }
 
     function findEntryById(id) {
@@ -2521,6 +2988,9 @@
     function setupKeyboardShortcuts() {
         document.addEventListener('keydown', (e) => {
             if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            // Saved reading words use native controls. Catalog shortcuts must
+            // not start unrelated audio or change the hidden lesson here.
+            if (State.activeCollection === 'reading') return;
 
             // Space toggles audio player
             if (e.code === 'Space') {
@@ -2588,6 +3058,8 @@
     // ── 8. Navigation & Routing ──
     function selectActiveLesson(num) {
         if (num < 1 || num > VOCABULARY_DATA.lessons.length) return;
+        if (State.activeCollection === 'reading') focusWorkspaceAfterRoute = true;
+        State.activeCollection = 'catalog';
         State.activeLessonNum = num;
         State.activeTab = 'all';
         State.activeStatusFilter = 'all';
@@ -2603,6 +3075,8 @@
 
     function parseHashRoute() {
         const hash = window.location.hash;
+        State.activeCollection = hash === '#saved-reading' ? 'reading' : 'catalog';
+        if (State.activeCollection === 'reading') return;
         if (!hash) return;
         const match = hash.match(/^#lesson-(\d+)$/);
         if (match) {
@@ -2615,8 +3089,9 @@
 
     // ── 9. Setup Search & Toolbar ──
     function setupThemeToggle() {
-        const savedTheme = localStorage.getItem('nepali-theme');
-        if (savedTheme) {
+        let savedTheme;
+        try { savedTheme = localStorage.getItem('nepali-theme'); } catch (_) { /* Optional preference. */ }
+        if (savedTheme === 'light' || savedTheme === 'dark') {
             document.documentElement.setAttribute('data-theme', savedTheme);
         }
         const themeToggle = document.getElementById('theme-toggle');
@@ -2625,7 +3100,7 @@
                 const current = document.documentElement.getAttribute('data-theme');
                 const next = current === 'dark' ? 'light' : 'dark';
                 document.documentElement.setAttribute('data-theme', next);
-                localStorage.setItem('nepali-theme', next);
+                try { localStorage.setItem('nepali-theme', next); } catch (_) { /* The current theme still works. */ }
             });
         }
     }
@@ -2807,16 +3282,24 @@
         }
 
         const prefs = VocabularyStorage.getPrefs();
-        State.viewMode = prefs.viewMode || 'spread';
+        State.viewMode = ['spread', 'modules', 'practice', 'rows'].includes(prefs.viewMode) ? prefs.viewMode : 'modules';
+        State.motionShowEnglish = prefs.motionShowEnglish !== false;
         State.spreadPage = prefs.spreadPage || 'p1';
         VocabularyAudio.playbackSpeed = prefs.speed || 1.0;
 
         parseHashRoute();
         window.addEventListener('hashchange', () => {
+            const wasReading = State.activeCollection === 'reading';
             parseHashRoute();
+            if (State.activeCollection === 'reading') closeDetailDrawer();
             renderSidebarLessonList();
             renderWorkspaceHeader();
             renderVocabularyContent();
+            if (focusWorkspaceAfterRoute || wasReading || State.activeCollection === 'reading') {
+                focusWorkspaceAfterRoute = false;
+                const title = document.querySelector('#vocab-header-panel h2');
+                if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+            }
         });
 
         VocabularyAudio.init();
@@ -2831,6 +3314,7 @@
         setupDataManagementModal();
         setupMobileNavigation();
         setupKeyboardShortcuts();
+        setupReadingCollection();
     }
 
     if (document.readyState === 'loading') {

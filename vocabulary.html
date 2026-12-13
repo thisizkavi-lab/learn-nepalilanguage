@@ -8,12 +8,14 @@
     <meta name="description" content="A comprehensive, data-driven vocabulary library for English-speaking learners studying everyday spoken Nepali across 78 lessons with Devanagari, practical additions, and learning tracking.">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=5">
-    <link rel="stylesheet" href="css/vocabulary.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=6">
+    <link rel="stylesheet" href="css/vocabulary.css?v=4">
     <script>
         (function () {
-            var t = localStorage.getItem('nepali-theme') || 'light';
-            document.documentElement.setAttribute('data-theme', t);
+            try {
+                var t = localStorage.getItem('nepali-theme') || 'light';
+                document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+            } catch (_) { /* The default theme remains usable without storage. */ }
         })();
     </script>
 </head>
@@ -89,6 +91,9 @@
 
                 <!-- Thematic domain filter pills -->
                 <div class="vocab-themes-scroller" id="vocab-themes-scroller" aria-label="Browse by theme"></div>
+                <a href="#saved-reading" class="vocab-saved-reading-link" id="vocab-saved-reading-link">
+                    <span>Saved from reading</span><span id="vocab-saved-reading-count">0</span>
+                </a>
             </div>
 
             <!-- Lessons List -->
@@ -145,7 +150,8 @@
 
     <!-- App Scripts -->
     <script src="js/vocabulary-data.js?v=2"></script>
-    <script src="js/vocabulary.js?v=2"></script>
+    <script src="js/reading-vocabulary.js?v=1"></script>
+    <script src="js/vocabulary.js?v=4"></script>
 </body>
 
 </html>
