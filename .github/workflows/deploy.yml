@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +33,11 @@ jobs:
       - name: Browser smoke test dependencies
         run: |
           npm install --no-save --ignore-scripts --prefix .artico-upstream playwright@1.56.1
-          node .artico-upstream/node_modules/playwright/cli.js install chromium
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            node .artico-upstream/node_modules/playwright/cli.js install --with-deps chromium
+          fi
       - name: Verify integrated vocabulary in a real browser
         run: node artico-port/smoke.mjs _site
       - uses: actions/upload-artifact@v4
