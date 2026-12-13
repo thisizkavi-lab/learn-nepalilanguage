@@ -70,7 +70,7 @@ try{
   await check('Language changes reuse the same frame',async()=>{
     const oldFrame=await page.locator('#embedded-vocabulary').elementHandle()
     await page.locator('#course-language-select').selectOption('ja')
-    await frame.locator('.nepali-support[lang="ja"]').first().waitFor({timeout:30000})
+    await frame.locator('.nepali-support[lang="ja"]:visible').first().waitFor({timeout:30000})
     assert(await oldFrame.evaluate(node=>node===document.getElementById('embedded-vocabulary')))
   })
   await check('Returning to course removes the vocabulary frame',async()=>{
@@ -80,8 +80,9 @@ try{
     assert.equal(await sidebar.getAttribute('aria-current'),null)
   })
   await check('Old direct link redirects to integrated topic',async()=>{
-    await page.goto(base+'vocab/index.html#/lesson/146/study/01',{waitUntil:'domcontentloaded'})
-    await page.waitForURL('**/index.html#vocabulary/01',{timeout:30000})
+    const redirected=page.waitForURL(url=>url.pathname===prefix+'index.html'&&url.hash==='#vocabulary/01',{timeout:30000})
+    await page.goto(base+'vocab/index.html#/lesson/146/study/01',{waitUntil:'commit'}).catch(error=>{if(!String(error).includes('ERR_ABORTED'))throw error})
+    await redirected
     await page.frameLocator('#embedded-vocabulary').locator('.vl01-country-card').first().waitFor({timeout:30000})
   })
   await check('Mobile keeps one navigation shell',async()=>{

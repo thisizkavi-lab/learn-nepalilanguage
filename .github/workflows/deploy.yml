@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -22,7 +23,23 @@ jobs:
           node-version: '22'
       - run: npm ci --ignore-scripts --prefix .artico-upstream
       - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - name: Reuse verified audio from the previous release
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: github-pages
+          run-id: 49064821428
+          github-token: ${{ github.token }}
+          path: .previous-artifact
+      - name: Extract prior audio
+        run: |
+          mkdir -p .previous-pages
+          if [ -f .previous-artifact/artifact.tar ]; then
+            tar -xf .previous-artifact/artifact.tar -C .previous-pages || true
+          fi
       - name: Stage and build
+        env:
+          NEPALI_AUDIO_REUSE_DIR: ${{ github.workspace }}/.previous-pages/vocab/nepali-audio
         run: |
           mkdir -p _site
           git archive HEAD | tar -x -C _site

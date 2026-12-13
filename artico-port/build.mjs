@@ -168,8 +168,21 @@ await Promise.all(Array.from({length:Math.min(6,jobs.length)},async()=>{
     const {ne,spoken:sentence}=jobs[index]
     const filename=digest('espeak-ng-ne-140-v1:'+sentence)+'.mp3'
     const dest=path.join(audioDir,filename),tmp=path.join(audioDir,filename+'.'+index+'.mp3')
-    const {stdout:wav}=await run('espeak-ng',['-v','ne','-s','140','--stdout',sentence],{encoding:'buffer',maxBuffer:16*1024*1024})
-    await encode(wav,tmp)
+    let reused=false
+    if(process.env.NEPALI_AUDIO_REUSE_DIR){
+      const previous=path.join(process.env.NEPALI_AUDIO_REUSE_DIR,filename)
+      try{
+        const stat=await fs.stat(previous)
+        if(stat.isFile()&&stat.size>250){
+          await fs.copyFile(previous,tmp)
+          reused=true
+        }
+      }catch{}
+    }
+    if(!reused){
+      const {stdout:wav}=await run('espeak-ng',['-v','ne','-s','140','--stdout',sentence],{encoding:'buffer',maxBuffer:16*1024*1024})
+      await encode(wav,tmp)
+    }
     assert((await fs.stat(tmp)).size>250,'Empty Nepali audio')
     await fs.rename(tmp,dest)
     audio[ne]=filename
