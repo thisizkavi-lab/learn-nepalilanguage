@@ -74,7 +74,7 @@ function VocabularyIndex({ japanese }) {
       </section>
       <nav className="vl-bottom-nav" aria-label={japanese ? '学習ナビゲーション' : 'Learning navigation'}>
         <a href="../index.html">← {japanese ? 'コースへ' : 'Course lessons'}</a>
-        <a href="../vocabulary-archive.html#saved-reading">{japanese ? '読書から保存した語彙' : 'Saved from reading'} →</a>
+        <a href="../vocabulary-archive.html#saved-reading" target="_top">{japanese ? '読書から保存した語彙' : 'Saved from reading'} →</a>
       </nav>
     </div>
   )

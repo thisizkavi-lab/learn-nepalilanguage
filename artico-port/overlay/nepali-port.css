@@ -19,3 +19,21 @@
 .nepali-extras .vlt-grid {margin-top:12px}
 .nepali-artico .artico-speak:disabled {opacity:.35;cursor:default}
 @media(max-width:760px){.nepali-settings{width:100%;margin-left:0;gap:8px}.nepali-settings select{max-width:140px}.nepali-settings label{font-size:11px}.nepali-artico .aw-mobile-nav{gap:2px;overflow:auto}.nepali-artico .aw-mobile-nav a{min-width:0;flex:1;padding:5px 3px;font-size:10px}.nepali-audio-notice{padding:6px 16px}.nepali-artico .nepali-topbar{min-height:0}}
+
+/* Keep Artico's study components; the host course owns all site navigation. */
+.nepali-artico.is-nepali-embedded {height:100vh;height:100dvh;background:#fff}
+.nepali-artico.is-nepali-embedded > .aw-sidebar,.nepali-artico.is-nepali-embedded .aw-mobile-nav {display:none!important}
+.nepali-artico.is-nepali-embedded .aw-main {width:100%;min-width:0}
+.nepali-artico.is-nepali-embedded .nepali-topbar {min-height:44px;padding:6px 24px;background:#fff}
+.nepali-artico.is-nepali-embedded .nepali-settings {width:auto;margin-left:auto}
+.nepali-artico.is-nepali-embedded .aw-viewport {min-height:0}
+.nepali-artico.is-nepali-embedded .vl-page {padding-top:20px}
+.nepali-artico.is-nepali-embedded .vl-page:not(.vl-detail-page) > .vl-back {display:none}
+.nepali-artico.is-nepali-embedded .vl-bottom-nav {margin-bottom:12px}
+html[data-nepali-embedded-theme="dark"] .is-nepali-embedded {color-scheme:dark;--paper:#313338;--surface:#363940;--ink:#e1e4e9;--muted:#b5bac1;--line:#50535b}
+html[data-nepali-embedded-theme="dark"] .is-nepali-embedded .nepali-topbar {background:#2b2d31;color:#e1e4e9}
+html[data-nepali-embedded-theme="dark"] .is-nepali-embedded .aw-viewport {background:#313338}
+html[data-nepali-embedded-theme="dark"] .is-nepali-embedded :is(.vl-heading h1,.vl-directory-heading h2,.vl-lesson-titles strong,.vl-back,.vl-heading p,.vl-lesson-titles small,.vl-section-label,.vl-bottom-nav a,.nepali-audio-notice,.nepali-language-notice) {color:#e1e4e9}
+html[data-nepali-embedded-theme="dark"] .is-nepali-embedded .vl-lesson-link:hover {background:#41434a}
+html[data-nepali-embedded-theme="dark"] .is-nepali-embedded .nepali-settings select {color:#e1e4e9;background:#313338;border-color:#50535b}
+@media(max-width:600px){.nepali-artico.is-nepali-embedded .nepali-topbar{padding:6px 14px;gap:6px}.nepali-artico.is-nepali-embedded .nepali-settings{width:100%;margin:0}.nepali-artico.is-nepali-embedded .vl-page{padding-top:16px}}

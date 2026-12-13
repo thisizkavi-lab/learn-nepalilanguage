@@ -23,3 +23,9 @@ for(const name of ['index.html','reading.html','practice.html','vocabulary-archi
 console.log('All 78 source topics, English clip files, and generated Nepali audio files accounted for.')
 console.log(JSON.stringify(report.totals,null,2))
 console.log('All Artico vocabulary source terms are mapped. This check is not a language-quality or visual audit.')
+
+const index=await fs.readFile(path.join(site,'index.html'),'utf8')
+assert(!/data-course-ui="vocabulary"/.test(index),'Duplicate topbar vocabulary link')
+const script=await fs.readFile(path.join(site,'js/script.js'),'utf8')
+assert(script.includes('id="vocabulary-library-link"')&&script.includes('href="#vocabulary"'),'Missing integrated sidebar route')
+assert(script.includes('nepali-vocab:ready')&&script.includes('nepali-vocab:navigate'),'Missing integrated navigation bridge')

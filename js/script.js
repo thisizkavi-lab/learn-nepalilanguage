@@ -11,6 +11,115 @@ document.addEventListener('DOMContentLoaded', () => {
     const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let focusLessonAfterRoute = false;
     let lessonRenderVersion = 0;
+    const courseLayout = mainContentInner.closest('.layout');
+    const VOCAB_ROUTE = /^vocabulary(?:\/(0?[1-9]|[1-6][0-9]|7[0-8]))?$/;
+    let vocabFrame = null;
+    let vocabTopic = null;
+    let vocabStatus = null;
+    let vocabTimer = null;
+    const vocabularyRoute = topic => '#vocabulary' + (topic ? '/' + String(topic).padStart(2, '0') : '');
+    function sendVocabularyState() {
+        if (!vocabFrame?.contentWindow) return;
+        vocabFrame.contentWindow.postMessage({
+            type: 'nepali-vocab:set',
+            topic: vocabTopic,
+            locale: locale(),
+            theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+        }, window.location.origin);
+    }
+    function closeVocabulary() {
+        if (!vocabFrame) return;
+        window.clearTimeout(vocabTimer);
+        vocabFrame.remove();
+        const link = document.getElementById('vocabulary-library-link');
+        link?.classList.remove('active');
+        link?.removeAttribute('aria-current');
+        vocabFrame = null;
+        vocabTopic = null;
+        vocabStatus = null;
+        courseLayout.classList.remove('is-vocabulary-view');
+        document.body.classList.remove('has-vocabulary-view');
+    }
+    function renderVocabulary(topic = null) {
+        ++lessonRenderVersion; // Cancel any pending lesson-language rendering.
+        vocabTopic = topic;
+        document.querySelectorAll('#nav-left-container a').forEach(link => {
+            const active = link.id === 'vocabulary-library-link';
+            link.classList.toggle('active', active);
+            if (active) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+        });
+        courseLayout.classList.add('is-vocabulary-view');
+        document.body.classList.add('has-vocabulary-view');
+        mainContentInner.dataset.lessonId = 'vocabulary';
+        mainContentInner.dataset.teachingLocale = locale();
+        mainContentInner.lang = locale();
+        mainContentInner.dir = 'ltr';
+        document.title = ui('vocabularyLibrary', 'Vocabulary Library') + ' — Learn Nepali';
+        tocLinksContainer.replaceChildren();
+        pageNavigation.replaceChildren();
+        if (window._scrollSpyListener) {
+            window.removeEventListener('scroll', window._scrollSpyListener);
+            window._scrollSpyListener = null;
+        }
+        if (vocabFrame?.isConnected) {
+            sendVocabularyState();
+            return;
+        }
+        mainContentInner.replaceChildren();
+        mainContentInner.setAttribute('aria-busy', 'true');
+        vocabStatus = document.createElement('div');
+        vocabStatus.className = 'embedded-vocabulary-status';
+        vocabStatus.setAttribute('role', 'status');
+        vocabStatus.textContent = 'Loading vocabulary…';
+        vocabFrame = document.createElement('iframe');
+        vocabFrame.id = 'embedded-vocabulary';
+        vocabFrame.className = 'embedded-vocabulary-frame';
+        vocabFrame.title = ui('vocabularyLibrary', 'Vocabulary Library');
+        const source = new URL('vocab/index.html', window.location.href);
+        source.searchParams.set('embedded', '1');
+        source.searchParams.set('v', 'integrated-1');
+        source.searchParams.set('learn', locale());
+        source.searchParams.set('theme', document.documentElement.dataset.theme || 'light');
+        source.hash = '/lesson/146/study' + (topic ? '/' + String(topic).padStart(2, '0') : '');
+        vocabFrame.src = source.href;
+        vocabFrame.addEventListener('load', sendVocabularyState);
+        mainContentInner.append(vocabFrame, vocabStatus);
+        window.scrollTo(0, 0);
+        vocabTimer = window.setTimeout(() => {
+            if (!vocabStatus || vocabStatus.hidden) return;
+            mainContentInner.setAttribute('aria-busy', 'false');
+            vocabStatus.textContent = 'Vocabulary could not finish loading.';
+            const retry = document.createElement('button');
+            retry.type = 'button';
+            retry.textContent = 'Retry';
+            retry.addEventListener('click', () => {
+                const current = vocabTopic;
+                closeVocabulary();
+                renderVocabulary(current);
+            });
+            vocabStatus.append(retry);
+        }, 18000);
+    }
+    window.addEventListener('message', event => {
+        if (event.origin !== window.location.origin || !vocabFrame || event.source !== vocabFrame.contentWindow) return;
+        const message = event.data;
+        if (!message || typeof message !== 'object') return;
+        if (message.type === 'nepali-vocab:ready') {
+            window.clearTimeout(vocabTimer);
+            vocabStatus.hidden = true;
+            mainContentInner.setAttribute('aria-busy', 'false');
+            sendVocabularyState();
+        } else if (message.type === 'nepali-vocab:navigate') {
+            const topic = message.topic;
+            if (topic !== null && (!Number.isInteger(topic) || topic < 1 || topic > 78)) return;
+            const route = vocabularyRoute(topic);
+            if (window.location.hash !== route) window.location.hash = route;
+            else sendVocabularyState();
+        } else if (message.type === 'nepali-vocab:exit') {
+            window.location.hash = '#' + (locale() === 'en' ? allLessons[0].id : 'intro');
+        }
+    });
     const duplicateTitles = new Map();
     const language = window.CourseLanguage;
     const locale = () => language?.getLocale() || 'en';
@@ -76,6 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const next = current === 'dark' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-theme', next);
             try { localStorage.setItem('nepali-theme', next); } catch (_) { /* The visible preference still works for this visit. */ }
+            sendVocabularyState();
         });
     }
 
@@ -115,21 +225,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         html += `
-            <div class="nav-group" style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-color);">
-                <div class="nav-category" style="cursor: default;">
-                    <span style="display: flex; align-items: center; gap: 6px;">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <div class="nav-group vocabulary-library-group">
+                <a id="vocabulary-library-link" class="vocabulary-library-link" href="#vocabulary" data-id="vocabulary">
+                    <span class="vocabulary-library-title">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                         ${escape(ui('vocabularyLibrary', 'Vocabulary library'))}
                     </span>
-                </div>
-                <ul class="nav-links">
-                    <li>
-                        <a href="vocabulary.html" style="font-weight: 600; color: #3d6a54; display: flex; align-items: center; justify-content: space-between;">
-                            <span>${escape(ui('vocabularyBuilder', '78-lesson vocabulary'))}</span>
-                            <span style="font-size: 0.7rem; background: rgba(61,106,84,0.14); color: #3d6a54; padding: 1px 7px; border-radius: 10px;">${escape(ui('vocabularyCount', '4,210 entries'))}</span>
-                        </a>
-                    </li>
-                </ul>
+                    <span class="vocabulary-library-meta">
+                        <span>${escape(ui('vocabularyBuilder', '78-lesson vocabulary'))}</span>
+                        <span class="vocabulary-library-count">${escape(ui('vocabularyCount', '4,210 entries'))}</span>
+                    </span>
+                </a>
             </div>
         `;
 
@@ -190,6 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Render Main Content
     function renderContent(lessonId) {
+        closeVocabulary();
         const lessonIndex = allLessons.findIndex(l => l.id === lessonId);
         const lesson = lessonIndex !== -1 ? allLessons[lessonIndex] : allLessons[0];
         const version = ++lessonRenderVersion;
@@ -451,6 +558,15 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch {
             hash = '';
         }
+        const vocabMatch = VOCAB_ROUTE.exec(hash);
+        if (vocabMatch) {
+            renderVocabulary(vocabMatch[1] ? Number(vocabMatch[1]) : null);
+            if (focusLessonAfterRoute) {
+                focusLessonAfterRoute = false;
+                mainContentInner.focus({ preventScroll: true });
+            }
+            return;
+        }
         const lessonExists = allLessons.some(l => l.id === hash);
         const sectionLesson = allLessons.find(l => hash.startsWith(`${l.id}--`));
 
@@ -528,7 +644,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Close sidebar when a navigation link is clicked (mobile)
         sidebarLeft.addEventListener('click', (e) => {
-            const link = e.target.closest('.nav-links a');
+            const link = e.target.closest('.nav-links a, #vocabulary-library-link');
             if (link && window.innerWidth <= 800 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
                 const lessonId = link.dataset.id;
                 if (lessonId) focusLessonAfterRoute = true;
