@@ -10,7 +10,7 @@ A free, open-source tool for learning spoken Nepali — the way people actually 
 
 Learn Nepali is an early public project maintained as a free resource for learners, Nepali speakers, teachers, and contributors who want better open materials for everyday spoken Nepali.
 
-The project is open source under the MIT License. Contributions are welcome through issues and pull requests, especially corrections from native/fluent speakers and practical examples from real conversations.
+The project code is open source under the MIT License. Published reading materials retain their own credited licences. Contributions are welcome through issues and pull requests, especially corrections from native/fluent speakers and practical examples from real conversations.
 
 ## Why This Exists
 
@@ -24,14 +24,15 @@ I'm one person starting this. I won't capture everything or get everything right
 
 | Section | What It Does |
 |---------|-------------|
-| **Home** | Reference docs — alphabet, vowels, consonants, script basics |
-| **Writing Practice** | Trace and practice Devanagari characters |
-| **Reading Practice** | 100 common words → phrases → sentences → paragraphs → essays |
+| **Home** | Course lessons, script reference, and Japanese/Arabic draft teaching editions for five starter units |
+| **Writing Practice** | Devanagari practice and 215 searchable writing prompts with saved drafts |
+| **Reading Library** | 17 guided stories and four credited published Nepali readers, with selected word meanings and reading progress |
+| **Vocabulary** | 4,210 catalog entries, visual study modes, and contextual words saved from reading |
 | **Quiz** | Flashcards with flip + multiple choice, test both directions |
 
 ### Features
 
-- 🔊 **Audio pronunciation** — click any word or phrase to hear it (Web Speech API)
+- 🔊 **Reading audio** — listen with a Nepali browser voice when one is available
 - **Aa** **Romanization toggle** — show/hide transliteration under each word
 - ✓ **Progress tracking** — mark words as learned, progress bar per level
 - 🃏 **Flashcard quiz** — 3D flip cards with self-grading
@@ -48,6 +49,8 @@ npm run dev
 ```
 
 Open `http://localhost:3000` in your browser.
+
+Run the behavior checks with `npm run test:flows`, `npm run test:body`, `npm run test:teaching`, and `npm run test:reading`. These tests do not replace visual or native-speaker review. See [validation notes](docs/validation.md) for the current scope and deployment limitations.
 
 ## Contributing
 
@@ -78,4 +81,6 @@ Plain HTML, CSS, JavaScript. Vite for dev server. No frameworks. Deployed on Git
 
 ## License
 
-MIT License. Use it, fork it, make it better.
+Project code is under the MIT License. Use it, fork it, make it better.
+
+The four published Nepali readers in `js/reading-open-stories.js` are reproduced under **CC BY 4.0**, with each edition's authors, source, licence, and transcription changes recorded in [reading provenance](docs/reading-provenance.md) and displayed in the reader. Their text is not relicensed under MIT. Third-party illustrations and other source materials retain the terms recorded with their provenance; links to external books do not grant reuse rights.

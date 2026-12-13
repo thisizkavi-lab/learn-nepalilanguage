@@ -83,12 +83,16 @@ Audio is a separate asset. An English recording cannot be relabeled as Nepali. P
 
 ## Authentic reading program
 
-Start with a selected shelf, then integrate 12–20 suitable short texts with verified item-level rights. Free access alone does not authorize reproducing or adapting a book. The shelf can link to useful originals while transcription and permissions are being checked.
+The first four published readers are now integrated: **जुनु र चुनु**, **नानी उठी**, **नैनाका बाजे बजै**, and **मुना र मिलनको खेल**. These Nepal-authored Room to Read / Curriculum Development Centre editions have their own CC BY 4.0 notices. Their 33 main-story paragraphs were checked against the published pages, with original spellings retained and transcription changes documented. Added English titles, notes, and 26 word glosses remain clearly separate draft study help. See the [edition and transcription record](reading-provenance.md).
+
+The reading library keeps these editions separate from the 17 existing guided stories. Search covers titles, creators, and topics; readings retain stable routes, completion, and last-opened state. A selected word can be saved with its exact source paragraph, meaning, reading link, and credits, then revisited in Vocabulary’s **Saved from reading** collection. Contextual forms have their own IDs; they are not guessed into the 4,210-entry catalog or its learning status.
+
+Expand toward 12–20 suitable short texts with verified item-level rights and a wider range of difficulty. Free access alone does not authorize reproducing or adapting a book. The external shelf still links to useful originals whose exact reuse terms have not been established.
 
 | Source | Useful role | Reuse decision |
 | --- | --- | --- |
 | [RTI: Muna and Milan](https://shared.rti.org/content/nepal-big-book-muna-and-milan) | Short illustrated Nepali school reader | The linked PDF identifies CC BY 4.0. Preserve author, illustrator, publisher, and adaptation attribution. |
-| [RTI: Naina's Grandparents](https://shared.rti.org/content/nepal-decodable-book-nainas-grandparents) | Early reader with ordinary family language | Verify the selected edition's notice before importing. |
+| [RTI: Naina's Grandparents](https://shared.rti.org/content/nepal-decodable-book-nainas-grandparents) | Early reader with ordinary family language | Imported main story text; the exact PDF confirms CC BY 4.0. Credits and source spelling are retained. |
 | [StoryWeaver](https://storyweaver.org.in/) | Many illustrated books available in Nepali | [Pratham's publishing page](https://prathambooks.org/our-work/) describes CC BY 4.0; check book and media-specific notices. |
 | [Let's Read](https://www.letsreadasia.org/) | Nepali folktales and locally created books | Check each edition's exact license. Nepali availability and Nepali origin are separate facts. |
 | [E-Pustakalaya: कति वटा रोटी?](https://pustakalaya.org/documents/detail/3a0954ed-3e9a-4c3e-83cc-74c2b3093ed3/) | Discovery of Nepali authors and early readers | Library and item-page license statements differ. Link first; obtain unambiguous item-level terms. |

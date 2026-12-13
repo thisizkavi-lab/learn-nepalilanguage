@@ -4,23 +4,26 @@ window.READING_SOURCES = [
   {
     id: 'muna-milan',
     title: 'Muna and Milan',
+    subtitle: 'मुना र मिलनको खेल',
     publisher: 'Room to Read · Nepal Curriculum Development Centre · RTI',
     kind: 'Illustrated reader',
     description: 'A short Nepali picture book about two children acting out the animals they have seen. A useful first step into school reading.',
     url: 'https://shared.rti.org/content/nepal-big-book-muna-and-milan',
-    authors: 'Anuradha; illustrations by Bandana Tulachan. Adapted for Nepal’s early grade reading programme.',
-    rights: 'The PDF identifies the original Room to Read work as CC BY 4.0. Check the edition’s full credits before adapting it.',
+    authors: 'Anuradha; illustrations by Bandana Tulachan; edited by Shashwat Parajuli. Government of Nepal / Curriculum Development Centre edition with RTI support.',
+    rights: 'CC BY 4.0, stated on the edition’s credit page. The main story text is also available in this site’s Published Nepali readers collection.',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/'
   },
   {
     id: 'naina-grandparents',
     title: 'Naina’s Grandparents',
+    subtitle: 'नैनाका बाजे बजै',
     publisher: 'Room to Read · Nepal Curriculum Development Centre · RTI',
     kind: 'Early reader',
     description: 'A Nepali decodable book made for the early school years. Try a short passage at a time after learning the script.',
     url: 'https://shared.rti.org/content/nepal-decodable-book-nainas-grandparents',
-    authors: 'Room to Read material adapted by the Government of Nepal with RTI International.',
-    rights: 'The publisher names Creative Commons Attribution. Confirm the exact license and credits in the downloaded edition before reuse.'
+    authors: 'Dhruva Ghimire; illustrations by Samit Shrestha. Room to Read original, adapted by the Government of Nepal / Curriculum Development Centre with RTI International.',
+    rights: 'CC BY 4.0, stated on the edition’s credit page. The main story text is also available in this site’s Published Nepali readers collection.',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/'
   },
   {
     id: 'lets-read',

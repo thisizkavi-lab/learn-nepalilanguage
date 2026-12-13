@@ -23,6 +23,7 @@
   "type": "module",
   "scripts": {
     "test:flows": "node scripts/test_learning_flows.mjs",
+    "test:reading": "node --test scripts/test_reading_library.mjs scripts/test_reading_vocabulary.mjs",
     "test:body": "node --test scripts/test_artico_body_motion.mjs",
     "build:body": "node scripts/build_artico_body_motion.mjs",
     "build:teaching": "node scripts/build_teaching_source.mjs",

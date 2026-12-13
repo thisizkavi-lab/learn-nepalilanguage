@@ -874,3 +874,98 @@
     .reading-content,.reading-content.is-library {max-width:none;padding:0}
     .library-source {break-inside:avoid}
 }
+
+/* Published reading and contextual vocabulary. Source text keeps its own language and spacing. */
+#published-navigation {margin-top:24px}
+#published-navigation[hidden],.library-reading-row[hidden],.library-collection[hidden],.reading-export-words[hidden],.paragraph-audio[hidden],#vocab-save-word[hidden] {display:none}
+.reading-content {max-width:820px}
+.reading-content:not(.is-library) .content-header {margin-bottom:12px}
+.reading-content:not(.is-library) .reading-back {margin-bottom:18px}
+.story-reading {padding:0}
+.story-reading .reading-title {font-size:clamp(1.5rem,2.8vw,2rem);font-weight:500;line-height:1.65;margin:0 0 8px;padding:0;border:0}
+.story-english-title {font-size:.92rem;line-height:1.65;color:var(--text-muted);margin-bottom:12px}
+.story-meta {margin-bottom:12px}
+.story-byline {font-size:.82rem;color:var(--text-content);line-height:1.7;margin:0 0 14px}
+.story-provenance {margin:0 0 22px;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color);padding:12px 0;font:400 .78rem/1.8 'Inter',sans-serif;color:var(--text-content);overflow-wrap:anywhere}
+.story-provenance summary,.story-switcher>summary {cursor:pointer;width:fit-content;color:var(--text-main);font-weight:500}
+.story-provenance dl {display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,3fr);gap:6px 20px;margin:14px 0}
+.story-provenance dt {color:var(--text-muted)}
+.story-provenance dd {margin:0}
+.story-provenance p {margin:12px 0}
+.story-provenance [lang="ne"] {font-family:var(--font-sans);font-size:.95rem}
+.story-provenance a {color:var(--link-color);text-decoration:underline;text-underline-offset:3px}
+.story-support-note,.story-reading-note {font-size:.76rem;line-height:1.8;color:var(--text-muted);margin:0 0 12px;max-width:65ch}
+.story-reading-note {margin-bottom:28px}
+.story-reading .reading-text {font-size:1.45rem;line-height:2.05;margin-top:26px;overflow-wrap:break-word}
+.story-paragraph-group {display:flex;flex-direction:column;align-items:stretch;margin:0 0 1.4em}
+.story-reading .reading-paragraph {margin:0;white-space:pre-wrap}
+.story-reading button.hoverable-word {appearance:none;display:inline;border:0;border-bottom:1px dotted var(--text-muted);border-radius:2px;padding:0;margin:0;background:transparent;color:inherit;font:inherit;line-height:inherit;vertical-align:baseline;text-align:inherit;white-space:normal;cursor:pointer}
+.story-reading button.hoverable-word:hover,.story-reading button.hoverable-word.word-active {background:var(--bg-surface-hover);color:var(--link-color);border-bottom-color:currentColor}
+.story-reading button.hoverable-word:focus-visible {outline:2px solid var(--link-color);outline-offset:2px}
+.story-reading .paragraph-audio {align-self:flex-end;appearance:none;display:inline-flex;align-items:center;width:auto;height:auto;border:1px solid var(--border-color);border-radius:4px;background:transparent;color:var(--text-muted);font:500 .72rem/1.4 'Inter',sans-serif;padding:5px 9px;margin:7px 0 0;opacity:1;animation:none}
+.story-reading .paragraph-audio:hover,.story-reading .paragraph-audio.speak-active {color:var(--link-color);border-color:currentColor;animation:none}
+.story-reading .paragraph-audio[hidden] {display:none}
+.reading-audio-status {font-size:.73rem;line-height:1.7;color:var(--text-muted);margin:8px 0 20px;min-height:1.7em}
+.translation-text p+p {margin-top:1em}
+.story-switcher {font-size:.82rem;line-height:1.6;border-top:1px solid var(--border-color);padding-top:20px;margin-top:28px}
+.story-switcher .item-tabs {margin:16px 0 0}
+.story-switcher .item-tab {font-family:var(--font-sans);font-size:.92rem}
+.story-glossary {grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+.story-gloss-item {background:transparent;min-width:0;padding:12px}
+.story-gloss-item .roman-sub {margin-top:2px;overflow-wrap:anywhere}
+.story-gloss-en {line-height:1.65}
+.story-word-save,.vocab-selected-actions button {font:500 .72rem/1.5 'Inter',sans-serif;cursor:pointer;border:1px solid var(--border-color);border-radius:4px;background:transparent;color:var(--text-main);padding:6px 10px;width:fit-content}
+.story-word-save {margin-top:10px}
+.story-word-save:hover,.vocab-selected-actions button:hover {border-color:var(--link-color);color:var(--link-color)}
+.story-word-save.is-saved,#vocab-save-word.is-saved {color:var(--text-muted);border-color:transparent}
+.story-word-save[aria-disabled="true"],#vocab-save-word[aria-disabled="true"] {cursor:default}
+.story-word-save-status,#vocab-save-status,.reading-export-status {font:400 .72rem/1.7 'Inter',sans-serif;color:var(--text-muted);overflow-wrap:anywhere}
+.story-word-save-status:empty,#vocab-save-status:empty,.reading-export-status:empty {display:none}
+.story-word-save-status {margin-top:7px}
+.vocab-bar {align-items:flex-start;justify-content:space-between;gap:12px 22px}
+.vocab-selection {min-width:0;flex:1}
+#vocab-display {min-height:25px}
+.vocab-selected-actions {display:flex;align-items:center;gap:7px 14px;flex-wrap:wrap;margin-top:5px}
+.vocab-selected-actions a {font-size:.72rem;color:var(--link-color);text-decoration:underline;text-underline-offset:3px}
+.vocab-controls {padding-top:4px}
+.vocab-controls .toggle-text {font-size:.75rem}
+#vocab-save-status {margin-top:7px;max-width:68ch}
+.vocab-roman[hidden],.roman-sub[hidden] {display:none}
+.vocab-bar button:focus-visible,.vocab-bar a:focus-visible,.vocab-bar input:focus-visible,.reading-search:focus-visible {outline:2px solid var(--link-color);outline-offset:3px}
+.library-search {margin:28px 0 32px}
+.library-search label {display:block;font-size:.8rem;font-weight:500;margin-bottom:9px;color:var(--text-main)}
+#reading-search {display:block;width:100%;max-width:580px;border:1px solid var(--border-color);border-radius:5px;background:var(--bg-color);color:var(--text-main);font:400 .9rem/1.5 'Inter',sans-serif;padding:11px 13px;appearance:auto}
+#reading-search:focus-visible {outline:2px solid var(--link-color);outline-offset:3px}
+.reading-search-status,.reading-search-empty {font-size:.75rem;line-height:1.7;color:var(--text-muted);margin-top:8px}
+.reading-search-empty[hidden] {display:none}
+.published-story-link {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 10px;color:var(--text-main);border-radius:4px;text-decoration:none}
+.published-story-link:hover {background:var(--bg-surface);color:var(--link-color)}
+.library-story-text {display:flex;flex-direction:column;gap:3px;min-width:0}
+.library-story-title {font-family:var(--font-sans);font-size:1.05rem;line-height:1.6}
+.library-story-subtitle {font-size:.78rem;line-height:1.6;color:var(--text-content)}
+.library-story-author {font-size:.71rem;line-height:1.6;color:var(--text-muted)}
+.library-story-author[lang="ne"] {font-family:var(--font-sans);font-size:.86rem}
+.reading-saved-link {font-size:.8rem;color:var(--link-color);padding:3px 0}
+.library-jumps .reading-export-words {font-size:.76rem}
+.resume-label,.resume-arrow {font-size:.75rem}
+@media(max-width:600px) {
+    .story-reading .reading-text {font-size:1.28rem;line-height:2.1}
+    .story-provenance dl {grid-template-columns:1fr;gap:2px}
+    .story-provenance dd+dt {margin-top:9px}
+    .story-glossary {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .vocab-bar {padding:10px 16px;gap:7px;flex-wrap:wrap}
+    .vocab-selection {flex-basis:100%}
+    .vocab-controls {padding-top:0}
+    .vocab-controls .toggle-text {font-size:.72rem}
+    .published-story-link {padding:12px 4px}
+    .story-support-note,.story-reading-note {font-size:.74rem}
+}
+@media(prefers-reduced-motion:reduce) {
+    .hoverable-word,.paragraph-audio,.story-word-save,.vocab-selected-actions button {transition:none}
+}
+@media print {
+    .paragraph-audio,.reading-audio-status,.story-actions,.story-word-save,.story-word-save-status,.story-switcher,.library-search,.reading-export-status {display:none!important}
+    .story-reading button.hoverable-word {border:0;color:inherit;background:transparent}
+    .story-provenance {break-inside:avoid}
+    .story-provenance>* {display:block}
+}
