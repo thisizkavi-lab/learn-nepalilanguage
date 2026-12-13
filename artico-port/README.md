@@ -1,0 +1,8 @@
+# Artico vocabulary port
+This uses the original Artico vocabulary React components and all 78 topic groups at source commit 0eefeb5fdcaadcdb4df4ae3dcdc99ba0b2823d36. The overlays adapt the visible language hierarchy and playback; vector artwork, motion, raster artwork and English recordings continue to use original concept keys. No unrelated Artico courses are copied into the deployed site.
+
+The build maps the existing 4,210 Nepali records to Artico terms within each topic. It preserves source IDs and exposes unmatched original records as additional Nepali vocabulary. Ambiguous or absent matches are explicitly marked pending rather than silently substituted. See the generated vocabulary-coverage.json for exact counts and missing terms. Country names, selected numerals, action terms and local calendar additions are editorial draft adaptations.
+
+Nepali clips are generated with eSpeak NG's Nepali voice; they are provisional synthetic speech, not native recordings. English reference audio reuses Artico's actual MP3s. The teaching-language switch currently uses the English/Japanese support available in Artico; other language preferences explicitly fall back to English. Full multilingual glosses and native review remain separate content work.
+
+The build stages the existing site, retains the original vocabulary page as vocabulary-archive.html, and redirects ordinary vocabulary links into the new app. Saved-reading and legacy progress remain available. No original corpus files are overwritten. The branch workflow produces a preview artifact and deploys only on main after build validation; visual and linguistic QA are still required before production merge.
