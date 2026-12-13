@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learn Nepali · Vocabulary</title></head><body><script>
+(function(){
+  var hash=location.hash||'',m=/^#lesson-(\d{1,2})$/.exec(hash),n=m?Number(m[1]):0;
+  if(hash==='#saved-reading'){location.replace('vocabulary-archive.html'+location.search+hash);return}
+  if(hash&&!m&&!/^#\/lesson\/146\/study(?:\/\d{1,2})?$/.test(hash)){location.replace('vocabulary-archive.html'+location.search+hash);return}
+  var route=/^#\/lesson\/146\/study/.test(hash)?hash:'#/lesson/146/study'+(n>=1&&n<=78?'/'+String(n).padStart(2,'0'):'');
+  location.replace('vocab/index.html'+location.search+route);
+})();
+</script><p>Open the <a href="vocab/index.html#/lesson/146/study">Nepali vocabulary library</a> or the <a href="vocabulary-archive.html">previous vocabulary and progress</a>.</p></body></html>

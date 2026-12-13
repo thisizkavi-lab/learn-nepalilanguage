@@ -1,37 +1,58 @@
-name: Deploy to GitHub Pages
-
+name: Build and deploy Nepali learning
 on:
   push:
-    branches: ['main']
+    branches: [main, feature/artico-nepali-vocabulary]
   workflow_dispatch:
-
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: 'pages'
-  cancel-in-progress: false
-
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: thisizkavi-lab/artico-web
+          ref: 0eefeb5fdcaadcdb4df4ae3dcdc99ba0b2823d36
+          path: .artico-upstream
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --prefix .artico-upstream
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - name: Stage and build
+        run: |
+          mkdir -p _site
+          git archive HEAD | tar -x -C _site
+          node --check artico-port/build.mjs
+          node artico-port/build.mjs .artico-upstream _site
+      - name: Validate deployment files
+        run: node artico-port/verify.mjs _site
+      - uses: actions/upload-artifact@v4
+        if: github.ref != 'refs/heads/main'
+        with:
+          name: nepali-vocabulary-preview
+          path: _site
+          retention-days: 3
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _site
   deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-
-      - name: Deploy to GitHub Pages
+      - uses: actions/deploy-pages@v4
         id: deployment
-        uses: actions/deploy-pages@v4
