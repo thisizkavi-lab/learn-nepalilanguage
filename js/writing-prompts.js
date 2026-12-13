@@ -1,719 +1,472 @@
-/**
- * Nepali Writing Prompts (नेपाली लेखन विषयहरू)
- * Handles bilingual prompt browsing (215 canonical prompts across 14 categories),
- * multi-lingual search, category filtering, random prompt picker, and interactive writing notebook.
- * Strict language format: FIRST Nepali (Devanagari), THEN English.
- */
-
+/** Browse the original writing prompts and keep responses under their existing IDs. */
 (function () {
     'use strict';
 
-    // State
+    const STORAGE_KEY = 'nepali_writing_prompts_drafts_v1';
+    const PAGE_SIZE = 20;
     const state = {
-        activeMode: 'characters', // 'characters' | 'prompts'
-        activeCategory: 'all',    // 'all' | category id (1..14)
+        activeMode: 'characters',
+        activeCategory: 'all',
         searchQuery: '',
-        activePrompt: null,       // current prompt in writing notebook
-        drafts: {}                // { promptNum: text }
+        draftsOnly: false,
+        showEnglish: true,
+        page: 1,
+        activePrompt: null,
+        drafts: {},
+        pendingDrafts: new Map(),
+        storageReadFailed: false,
+        returnFocus: null,
+        navigation: []
     };
-
-    // Load drafts from localStorage
-    function loadSavedDrafts() {
-        try {
-            const raw = localStorage.getItem('nepali_writing_prompts_drafts_v1');
-            if (raw) {
-                state.drafts = JSON.parse(raw);
-            }
-        } catch (e) {
-            console.warn('Could not load saved drafts from localStorage:', e);
-            state.drafts = {};
-        }
-    }
-
-    function saveDraft(promptNum, text) {
-        if (!promptNum) return;
-        if (text && text.trim().length > 0) {
-            state.drafts[promptNum] = text;
-        } else {
-            delete state.drafts[promptNum];
-        }
-        try {
-            localStorage.setItem('nepali_writing_prompts_drafts_v1', JSON.stringify(state.drafts));
-        } catch (e) {
-            console.warn('Could not save draft to localStorage:', e);
-        }
-        updateDraftBadge(promptNum);
-    }
+    const byId = id => document.getElementById(id);
+    const wordCount = text => String(text || '').trim().split(/\s+/).filter(Boolean).length;
 
     function getPromptsData() {
-        if (typeof window !== 'undefined' && window.WRITING_PROMPTS_DATA) {
-            return window.WRITING_PROMPTS_DATA;
-        }
-        if (typeof WRITING_PROMPTS_DATA !== 'undefined') {
-            return WRITING_PROMPTS_DATA;
-        }
-        return null;
+        return window.WRITING_PROMPTS_DATA || null;
     }
 
-    // Helper: Find prompt by global number (1..215)
+    function allPrompts() {
+        return (getPromptsData()?.categories || []).flatMap(category =>
+            category.prompts.map(prompt => ({ prompt, category })));
+    }
+
     function findPromptByNum(num) {
-        const data = getPromptsData();
-        if (!data || !data.categories) return null;
-        const targetNum = parseInt(num, 10);
-        for (const cat of data.categories) {
-            for (const p of cat.prompts) {
-                if (p.num === targetNum) {
-                    return { prompt: p, category: cat };
-                }
-            }
-        }
-        return null;
+        return allPrompts().find(item => item.prompt.num === Number(num));
     }
 
-    // Initialize UI
+    function readDrafts() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        const drafts = JSON.parse(raw);
+        if (!drafts || typeof drafts !== 'object' || Array.isArray(drafts) ||
+            Object.values(drafts).some(text => typeof text !== 'string')) {
+            throw new Error('The saved draft collection could not be read.');
+        }
+        return drafts;
+    }
+
+    function loadSavedDrafts() {
+        try {
+            state.drafts = readDrafts();
+        } catch (_) {
+            state.storageReadFailed = true;
+        }
+    }
+
+    function hasDraft(num) {
+        return typeof state.drafts[num] === 'string' && state.drafts[num].trim().length > 0;
+    }
+
+    function saveDraft(num, text) {
+        if (!num) return;
+        state.pendingDrafts.set(String(num), text);
+        if (text.trim()) state.drafts[num] = text;
+        else delete state.drafts[num];
+        try {
+            // Merge into the latest saved collection so another tab's drafts survive.
+            // An unreadable collection is left intact rather than silently replaced.
+            const latest = readDrafts();
+            state.pendingDrafts.forEach((value, id) => {
+                if (value.trim()) latest[id] = value;
+                else delete latest[id];
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(latest));
+            state.drafts = latest;
+            state.pendingDrafts.clear();
+            state.storageReadFailed = false;
+        } catch (_) {
+            // Keep the response in memory and offer download when storage fails.
+        }
+        updateDraftBadge(num);
+        updateDraftCount();
+        updateSaveStatus();
+    }
+
+    function normalize(text) {
+        return String(text).normalize('NFC').toLowerCase();
+    }
+
+    function filteredPrompts() {
+        const query = normalize(state.searchQuery.trim());
+        const numberQuery = query.replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit));
+        return allPrompts().filter(({ prompt, category }) => {
+            if (state.activeCategory !== 'all' && String(category.id) !== state.activeCategory) return false;
+            if (state.draftsOnly && !hasDraft(prompt.num)) return false;
+            return !query || String(prompt.num) === numberQuery.replace(/^#/, '') ||
+                [prompt.nepali, prompt.english, category.titleNep, category.titleEng]
+                    .some(text => normalize(text).includes(query));
+        });
+    }
+
     function init() {
         loadSavedDrafts();
         setupModeSwitching();
-        renderCategoryFilters();
-        renderPrompts();
+        renderCategoryOptions();
         setupSearchAndControls();
         setupWritingDrawer();
-        setupKeyboardShortcuts();
+        renderPrompts();
         handleHashRouting();
-
         window.addEventListener('hashchange', handleHashRouting);
+        window.addEventListener('beforeunload', event => {
+            if (state.pendingDrafts.size) {
+                event.preventDefault();
+                event.returnValue = '';
+            }
+        });
+        window.addEventListener('beforeprint', () => {
+            byId('drawer-print-response').textContent = byId('drawer-textarea').value;
+        });
     }
 
-    // Handle initial and hashchange routing
     function handleHashRouting() {
         const hash = window.location.hash || '';
-        if (hash.startsWith('#prompts') || hash.startsWith('#more')) {
+        if (/^#(prompts|more)(?:\?|$)/.test(hash)) {
             switchMode('prompts');
-            const cleanHash = hash.replace(/^#(prompts|more)\??/, '');
-            const params = new URLSearchParams(cleanHash);
-            const catId = params.get('cat');
-            const promptId = params.get('id');
-
-            if (catId) {
-                setCategory(catId);
-            }
-            if (promptId) {
-                const found = findPromptByNum(promptId);
-                if (found) {
-                    openWritingDrawer(found.prompt, found.category);
-                }
-            }
+            const params = new URLSearchParams(hash.replace(/^#(prompts|more)\??/, ''));
+            if (params.has('cat')) setCategory(params.get('cat'));
+            const found = findPromptByNum(params.get('id'));
+            if (found) openWritingDrawer(found.prompt, found.category);
         } else {
             switchMode('characters');
+            if (byId('prompt-drawer-modal').open) closeWritingDrawer();
         }
     }
 
-    // Mode Switching: 1. Practice Writing vs 2. More Writing
     function setupModeSwitching() {
-        const tabPractice = document.getElementById('tab-btn-practice') || document.getElementById('tab-btn-characters');
-        const tabMore = document.getElementById('tab-btn-more') || document.getElementById('tab-btn-prompts');
-
-        if (tabPractice) {
-            tabPractice.addEventListener('click', () => {
-                window.location.hash = '#practice';
-                switchMode('characters');
+        const tabs = [byId('tab-btn-practice'), byId('tab-btn-more')];
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+                window.location.hash = index ? '#more' : '#practice';
+                switchMode(index ? 'prompts' : 'characters');
             });
-        }
-        if (tabMore) {
-            tabMore.addEventListener('click', () => {
-                window.location.hash = '#more';
-                switchMode('prompts');
+            tab.addEventListener('keydown', event => {
+                if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+                event.preventDefault();
+                const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - index;
+                tabs[next].focus();
+                tabs[next].click();
             });
-        }
+        });
     }
 
     function switchMode(mode) {
         state.activeMode = mode;
-        const secChars = document.getElementById('section-characters');
-        const secPrompts = document.getElementById('section-prompts');
-        const tabPractice = document.getElementById('tab-btn-practice') || document.getElementById('tab-btn-characters');
-        const tabMore = document.getElementById('tab-btn-more') || document.getElementById('tab-btn-prompts');
-        const printBtn = document.getElementById('print-btn');
-        const printBtnText = document.getElementById('print-btn-text');
-        const subnavRandomBtn = document.getElementById('subnav-random-btn');
-        const sidebarToggle = document.getElementById('sidebar-toggle');
-
-        if (mode === 'prompts') {
-            if (secChars) secChars.style.display = 'none';
-            if (secPrompts) secPrompts.style.display = 'block';
-            if (tabPractice) {
-                tabPractice.classList.remove('active');
-                tabPractice.setAttribute('aria-selected', 'false');
-            }
-            if (tabMore) {
-                tabMore.classList.add('active');
-                tabMore.setAttribute('aria-selected', 'true');
-            }
-            if (sidebarToggle) sidebarToggle.style.display = 'none';
-            if (subnavRandomBtn) subnavRandomBtn.style.display = 'inline-flex';
-            if (printBtnText) printBtnText.textContent = 'Print Prompts';
-            if (printBtn) {
-                printBtn.setAttribute('title', 'लेखन विषयहरू प्रिन्ट गर्नुहोस् (Print Writing Prompts)');
-            }
-        } else {
-            if (secChars) secChars.style.display = 'flex';
-            if (secPrompts) secPrompts.style.display = 'none';
-            if (tabPractice) {
-                tabPractice.classList.add('active');
-                tabPractice.setAttribute('aria-selected', 'true');
-            }
-            if (tabMore) {
-                tabMore.classList.remove('active');
-                tabMore.setAttribute('aria-selected', 'false');
-            }
-            if (subnavRandomBtn) subnavRandomBtn.style.display = 'none';
-            if (printBtnText) printBtnText.textContent = 'Print Worksheet';
-            if (sidebarToggle && window.innerWidth <= 900) {
-                sidebarToggle.style.display = 'inline-flex';
-            }
-            if (printBtn) {
-                printBtn.setAttribute('title', 'अभ्यास पाना प्रिन्ट गर्नुहोस् (Print Practice Worksheet)');
-            }
-        }
+        const prompts = mode === 'prompts';
+        document.body.dataset.writingMode = mode;
+        byId('section-characters').style.display = prompts ? 'none' : 'flex';
+        byId('section-prompts').style.display = prompts ? 'block' : 'none';
+        [byId('tab-btn-practice'), byId('tab-btn-more')].forEach((tab, index) => {
+            const selected = index === (prompts ? 1 : 0);
+            tab.classList.toggle('active', selected);
+            tab.setAttribute('aria-selected', String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+        });
+        byId('print-btn-text').textContent = prompts ? 'Print this page' : 'Print Worksheet';
+        byId('print-btn').title = prompts ? 'Print the prompts on this page' : 'Print Practice Worksheet';
+        byId('print-btn').setAttribute('aria-label', byId('print-btn').title);
+        byId('sidebar-toggle').style.display = !prompts && window.innerWidth <= 900 ? 'inline-flex' : 'none';
     }
 
-    // Render Category Pills & Dropdown
-    function renderCategoryFilters() {
-        const container = document.getElementById('prompts-category-filters');
-        const dropdown = document.getElementById('prompts-category-dropdown');
+    function renderCategoryOptions() {
         const data = getPromptsData();
         if (!data) return;
-
-        // Render Pills
-        if (container) {
-            let html = `
-                <button type="button" class="category-pill active" data-category="all">
-                    <span class="pill-nep">सबै विषयहरू</span>
-                    <span class="pill-eng">All</span>
-                    <span class="pill-count">${data.meta.totalPrompts}</span>
-                </button>
-            `;
-
-            data.categories.forEach(cat => {
-                html += `
-                    <button type="button" class="category-pill" data-category="${cat.id}">
-                        <span class="pill-nep">${cat.id}. ${cat.titleNep}</span>
-                        <span class="pill-eng">${cat.titleEng}</span>
-                        <span class="pill-count">${cat.prompts.length}</span>
-                    </button>
-                `;
-            });
-
-            container.innerHTML = html;
-
-            container.addEventListener('click', (e) => {
-                const pill = e.target.closest('.category-pill');
-                if (!pill) return;
-                const catId = pill.dataset.category;
-                setCategory(catId);
-            });
-        }
-
-        // Render Dropdown options
-        if (dropdown) {
-            let optHtml = `<option value="all">सबै विषयहरू (All Topics • ${data.meta.totalPrompts})</option>`;
-            data.categories.forEach(cat => {
-                optHtml += `<option value="${cat.id}">${cat.id}. ${cat.titleNep} (${cat.titleEng} • ${cat.prompts.length})</option>`;
-            });
-            dropdown.innerHTML = optHtml;
-
-            dropdown.addEventListener('change', (e) => {
-                setCategory(e.target.value);
-            });
-        }
+        const dropdown = byId('prompts-category-dropdown');
+        dropdown.innerHTML = `<option value="all">All ${data.categories.length} themes</option>` +
+            data.categories.map(category => `<option value="${category.id}">${escapeHtml(category.titleNep)} · ${escapeHtml(category.titleEng)}</option>`).join('');
+        dropdown.addEventListener('change', () => setCategory(dropdown.value));
     }
 
-    function setCategory(catId) {
-        state.activeCategory = catId;
-
-        // Sync pills
-        const container = document.getElementById('prompts-category-filters');
-        if (container) {
-            container.querySelectorAll('.category-pill').forEach(btn => {
-                const isActive = btn.dataset.category === String(catId);
-                btn.classList.toggle('active', isActive);
-                if (isActive) {
-                    btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
-                }
-            });
-        }
-
-        // Sync dropdown
-        const dropdown = document.getElementById('prompts-category-dropdown');
-        if (dropdown && dropdown.value !== String(catId)) {
-            dropdown.value = String(catId);
-        }
-
+    function setCategory(id) {
+        state.activeCategory = (getPromptsData()?.categories || []).some(category => String(category.id) === String(id)) ? String(id) : 'all';
+        byId('prompts-category-dropdown').value = state.activeCategory;
+        state.page = 1;
         renderPrompts();
     }
 
-    // Filter and Render Prompts
     function renderPrompts() {
-        const container = document.getElementById('prompts-list-container');
-        const emptyState = document.getElementById('prompts-empty-search');
-        const countBadge = document.getElementById('prompts-matched-count');
-        const data = getPromptsData();
-        if (!container || !data) return;
-
-        const query = state.searchQuery.trim().toLowerCase();
-        let totalMatched = 0;
-        let html = '';
-
-        data.categories.forEach(cat => {
-            if (state.activeCategory !== 'all' && String(cat.id) !== String(state.activeCategory)) {
-                return;
-            }
-
-            // Filter prompts in this category
-            const matchedPrompts = cat.prompts.filter(p => {
-                if (!query) return true;
-                const inNep = p.nepali.toLowerCase().includes(query);
-                const inEng = p.english.toLowerCase().includes(query);
-                const inNum = String(p.num) === query || `#${p.num}` === query;
-                const inCatNep = cat.titleNep.toLowerCase().includes(query);
-                const inCatEng = cat.titleEng.toLowerCase().includes(query);
-                return inNep || inEng || inNum || inCatNep || inCatEng;
-            });
-
-            if (matchedPrompts.length === 0) return;
-            totalMatched += matchedPrompts.length;
-
-            html += `
-                <section class="prompt-category-group" id="category-group-${cat.id}">
-                    <div class="prompt-category-header">
-                        <div class="prompt-category-title-wrap">
-                            <span class="prompt-category-badge">${cat.id}</span>
-                            <div class="prompt-category-text">
-                                <h3 class="category-title-nep">${cat.titleNep}</h3>
-                                <p class="category-title-eng">${cat.titleEng}</p>
-                            </div>
-                        </div>
-                        <span class="category-count-badge">${matchedPrompts.length} विषयहरू (prompts)</span>
-                    </div>
-
-                    <div class="prompts-grid">
-            `;
-
-            matchedPrompts.forEach(p => {
-                const hasDraft = !!state.drafts[p.num];
-                const draftText = state.drafts[p.num] || '';
-                const wordCount = draftText ? draftText.trim().split(/\s+/).filter(Boolean).length : 0;
-
-                html += `
-                    <article class="prompt-card" id="prompt-card-${p.num}" data-num="${p.num}">
-                        <div class="prompt-card-top">
-                            <span class="prompt-num-badge">#${p.num}</span>
-                            <span class="prompt-category-tag">${cat.id}. ${cat.titleNep}</span>
-                            <span class="prompt-draft-indicator ${hasDraft ? 'visible' : ''}" id="draft-indicator-${p.num}" title="तपाईंको मस्यौदा सुरक्षित छ (Draft saved)">
-                                📝 मस्यौदा (${wordCount} शब्द)
-                            </span>
-                        </div>
-
-                        <!-- FIRST NEPALI (DEVANAGARI) -->
-                        <div class="prompt-body-nepali">
-                            <p class="prompt-text-nepali">${escapeHtml(p.nepali)}</p>
-                        </div>
-
-                        <!-- THEN ENGLISH -->
-                        <div class="prompt-body-english">
-                            <p class="prompt-text-english">${escapeHtml(p.english)}</p>
-                        </div>
-
-                        <div class="prompt-card-actions">
-                            <button type="button" class="prompt-btn-write" data-action="write" data-num="${p.num}">
-                                ✍️ यहाँ लेख्नुहोस् <span class="btn-subtext">(Write Response)</span>
-                            </button>
-                            <button type="button" class="prompt-btn-copy" data-action="copy" data-num="${p.num}" title="विषय प्रतिलिपि गर्नुहोस् (Copy Prompt)">
-                                📋 प्रतिलिपि
-                            </button>
-                        </div>
-                    </article>
-                `;
-            });
-
-            html += `
-                    </div>
-                </section>
-            `;
+        const container = byId('prompts-list-container');
+        const matches = filteredPrompts();
+        const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
+        state.page = Math.min(state.page, pages);
+        const start = (state.page - 1) * PAGE_SIZE;
+        const visible = matches.slice(start, start + PAGE_SIZE);
+        const groups = new Map();
+        visible.forEach(item => {
+            if (!groups.has(item.category.id)) groups.set(item.category.id, { category: item.category, prompts: [] });
+            groups.get(item.category.id).prompts.push(item.prompt);
         });
+        container.innerHTML = Array.from(groups.values()).map(({ category, prompts }) => `
+            <section class="prompt-category-group" aria-labelledby="category-title-${category.id}">
+                <header class="prompt-category-header">
+                    <h2 id="category-title-${category.id}" lang="ne">${escapeHtml(category.titleNep)}</h2>
+                    <p class="prompt-english-help" lang="en">${escapeHtml(category.titleEng)}</p>
+                </header>
+                <ol class="prompts-list" aria-label="${escapeHtml(category.titleEng)}">
+                    ${prompts.map(prompt => `
+                        <li class="prompt-card" id="prompt-card-${prompt.num}" value="${prompt.num}">
+                            <span class="prompt-num" aria-label="Prompt ${prompt.num}">${String(prompt.num).padStart(2, '0')}</span>
+                            <div class="prompt-copy">
+                                <p class="prompt-text-nepali" lang="ne">${escapeHtml(prompt.nepali)}</p>
+                                <p class="prompt-text-english prompt-english-help" lang="en">${escapeHtml(prompt.english)}</p>
+                                <span class="prompt-draft-indicator" id="draft-indicator-${prompt.num}"${hasDraft(prompt.num) ? '' : ' hidden'}>${draftLabel(prompt.num)}</span>
+                            </div>
+                            <button type="button" class="prompt-btn-write" data-action="write" data-num="${prompt.num}" aria-label="${hasDraft(prompt.num) ? 'Continue' : 'Write'} a response to prompt ${prompt.num}">${hasDraft(prompt.num) ? 'Continue' : 'Write'} <span aria-hidden="true">→</span></button>
+                        </li>`).join('')}
+                </ol>
+            </section>`).join('');
+        byId('prompts-empty-search').hidden = matches.length > 0;
+        const draftsUnavailable = state.draftsOnly && state.storageReadFailed;
+        byId('prompts-empty-title').textContent = draftsUnavailable ? 'Saved drafts could not be loaded'
+            : state.draftsOnly ? 'No drafts here yet' : 'No prompts found';
+        byId('prompts-empty-description').textContent = draftsUnavailable
+            ? 'Your existing data has not been changed. You can still write a response and download a copy.'
+            : state.draftsOnly ? 'Your writing appears here as you save it. Choose All prompts to start, or clear your filters.'
+                : 'Try another word, prompt number, or theme.';
+        byId('prompts-matched-count').textContent = matches.length
+            ? `${start + 1}–${Math.min(start + PAGE_SIZE, matches.length)} of ${matches.length} ${state.draftsOnly ? 'drafts' : 'prompts'}`
+            : `0 ${state.draftsOnly ? 'drafts' : 'prompts'}`;
+        byId('prompts-reset-filters').hidden = !state.searchQuery && state.activeCategory === 'all';
+        byId('prompts-pagination').hidden = pages <= 1;
+        byId('prompts-page-status').textContent = `Page ${state.page} of ${pages}`;
+        byId('prompts-page-prev').disabled = state.page === 1;
+        byId('prompts-page-next').disabled = state.page === pages;
+        byId('prompts-random-btn').disabled = !matches.length;
+        byId('prompts-view-all').setAttribute('aria-pressed', String(!state.draftsOnly));
+        byId('prompts-view-drafts').setAttribute('aria-pressed', String(state.draftsOnly));
+        updateDraftCount();
+    }
 
-        if (totalMatched === 0) {
-            container.innerHTML = '';
-            if (emptyState) emptyState.style.display = 'block';
-        } else {
-            container.innerHTML = html;
-            if (emptyState) emptyState.style.display = 'none';
-        }
-
-        if (countBadge) {
-            countBadge.textContent = `${totalMatched} / ${data.meta.totalPrompts}`;
-        }
-
-        // Delegate prompt card button clicks
-        container.onclick = function (e) {
-            const btn = e.target.closest('button[data-action]');
-            if (!btn) return;
-            const action = btn.dataset.action;
-            const num = parseInt(btn.dataset.num, 10);
-            const found = findPromptByNum(num);
-            if (!found) return;
-
-            if (action === 'write') {
-                openWritingDrawer(found.prompt, found.category);
-            } else if (action === 'copy') {
-                copyPromptToClipboard(found.prompt, btn);
-            }
-        };
+    function draftLabel(num) {
+        if (!hasDraft(num)) return '';
+        return `${state.pendingDrafts.has(String(num)) ? 'Not saved' : 'Draft'} · ${wordCount(state.drafts[num])} words`;
     }
 
     function updateDraftBadge(num) {
-        const badge = document.getElementById(`draft-indicator-${num}`);
-        if (!badge) return;
-        const text = state.drafts[num] || '';
-        if (text && text.trim().length > 0) {
-            const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
-            badge.textContent = `📝 मस्यौदा (${wordCount} शब्द)`;
-            badge.classList.add('visible');
-        } else {
-            badge.classList.remove('visible');
+        const badge = byId(`draft-indicator-${num}`);
+        if (badge) {
+            badge.hidden = !hasDraft(num);
+            badge.textContent = draftLabel(num);
+        }
+        const button = document.querySelector(`.prompt-btn-write[data-num="${num}"]`);
+        if (button) {
+            button.innerHTML = `${hasDraft(num) ? 'Continue' : 'Write'} <span aria-hidden="true">→</span>`;
+            button.setAttribute('aria-label', `${hasDraft(num) ? 'Continue' : 'Write'} a response to prompt ${num}`);
         }
     }
 
-    // Search and Header Controls
+    function updateDraftCount() {
+        byId('prompts-draft-count').textContent = allPrompts().filter(({ prompt }) => hasDraft(prompt.num)).length;
+    }
+
+    function setEnglishVisible(visible) {
+        state.showEnglish = visible;
+        document.body.classList.toggle('writing-hide-english', !visible);
+        byId('prompts-show-english').checked = visible;
+        byId('drawer-prompt-english').hidden = !visible;
+        byId('drawer-toggle-english').textContent = visible ? 'Hide English' : 'Show English';
+        byId('drawer-toggle-english').setAttribute('aria-expanded', String(visible));
+    }
+
     function setupSearchAndControls() {
-        const searchInput = document.getElementById('prompts-search-input');
-        const clearSearchBtn = document.getElementById('prompts-clear-search');
-        const randomBtn = document.getElementById('prompts-random-btn');
-        const subnavRandomBtn = document.getElementById('subnav-random-btn');
-
-        if (searchInput) {
-            searchInput.addEventListener('input', (e) => {
-                state.searchQuery = e.target.value;
-                if (clearSearchBtn) {
-                    clearSearchBtn.style.display = state.searchQuery ? 'block' : 'none';
-                }
-                renderPrompts();
-            });
-        }
-
-        if (clearSearchBtn) {
-            clearSearchBtn.addEventListener('click', () => {
-                if (searchInput) {
-                    searchInput.value = '';
-                    state.searchQuery = '';
-                    clearSearchBtn.style.display = 'none';
-                    searchInput.focus();
-                    renderPrompts();
-                }
-            });
-        }
-
-        if (randomBtn) {
-            randomBtn.addEventListener('click', () => {
-                pickRandomPrompt();
-            });
-        }
-        if (subnavRandomBtn) {
-            subnavRandomBtn.addEventListener('click', () => {
-                pickRandomPrompt();
-            });
-        }
-    }
-
-    // Pick Random Prompt
-    function pickRandomPrompt() {
-        const data = getPromptsData();
-        if (!data) return;
-        let pool = [];
-
-        if (state.activeCategory === 'all') {
-            data.categories.forEach(cat => {
-                cat.prompts.forEach(p => pool.push({ prompt: p, category: cat }));
-            });
-        } else {
-            const cat = data.categories.find(c => String(c.id) === String(state.activeCategory));
-            if (cat) {
-                cat.prompts.forEach(p => pool.push({ prompt: p, category: cat }));
-            }
-        }
-
-        if (pool.length === 0) return;
-        const randomIndex = Math.floor(Math.random() * pool.length);
-        const selected = pool[randomIndex];
-
-        // Highlight card or directly open writing drawer
-        openWritingDrawer(selected.prompt, selected.category);
-        showToast(`🎲 विषय #${selected.prompt.num} रोजियो (Prompt #${selected.prompt.num} Selected)`);
-    }
-
-    // Copy Prompt to Clipboard
-    function copyPromptToClipboard(prompt, triggerBtn) {
-        const formatted = `विषय #${prompt.num}:\n${prompt.nepali}\n\nPrompt #${prompt.num}:\n${prompt.english}`;
-        navigator.clipboard.writeText(formatted).then(() => {
-            showToast('✅ विषय क्लिपबोर्डमा प्रतिलिपि गरियो (Prompt copied to clipboard)');
-            if (triggerBtn) {
-                const orig = triggerBtn.innerHTML;
-                triggerBtn.innerHTML = '✓ प्रतिलिपि भयो!';
-                setTimeout(() => { triggerBtn.innerHTML = orig; }, 1500);
-            }
-        }).catch(err => {
-            console.error('Clipboard copy error:', err);
-            showToast('प्रतिलिपि गर्न सकिएन (Failed to copy)');
+        byId('prompts-search-input').addEventListener('input', event => {
+            state.searchQuery = event.target.value;
+            state.page = 1;
+            renderPrompts();
+        });
+        byId('prompts-reset-filters').addEventListener('click', () => {
+            state.searchQuery = '';
+            byId('prompts-search-input').value = '';
+            setCategory('all');
+            byId('prompts-search-input').focus();
+        });
+        ['all', 'drafts'].forEach(view => byId(`prompts-view-${view}`).addEventListener('click', () => {
+            state.draftsOnly = view === 'drafts';
+            state.page = 1;
+            renderPrompts();
+        }));
+        byId('prompts-show-english').addEventListener('change', event => setEnglishVisible(event.target.checked));
+        byId('prompts-random-btn').addEventListener('click', () => {
+            const pool = filteredPrompts();
+            if (!pool.length) return;
+            const item = pool[Math.floor(Math.random() * pool.length)];
+            openWritingDrawer(item.prompt, item.category);
+        });
+        ['prev', 'next'].forEach(direction => byId(`prompts-page-${direction}`).addEventListener('click', () => {
+            state.page += direction === 'next' ? 1 : -1;
+            renderPrompts();
+            byId('prompts-list-container').focus({ preventScroll: true });
+            byId('prompts-list-container').scrollIntoView({ block: 'start', behavior: 'instant' });
+        }));
+        byId('prompts-list-container').addEventListener('click', event => {
+            const button = event.target.closest('button[data-action="write"]');
+            if (!button) return;
+            const item = findPromptByNum(button.dataset.num);
+            if (item) openWritingDrawer(item.prompt, item.category);
         });
     }
 
-    // Writing Drawer / Modal
     function setupWritingDrawer() {
-        const modal = document.getElementById('prompt-drawer-modal');
-        const closeBtn = document.getElementById('drawer-close-btn');
-        const backdrop = document.getElementById('drawer-backdrop');
-        const textarea = document.getElementById('drawer-textarea');
-        const prevBtn = document.getElementById('drawer-prev-prompt');
-        const nextBtn = document.getElementById('drawer-next-prompt');
-        const copyTextBtn = document.getElementById('drawer-copy-text');
-        const downloadBtn = document.getElementById('drawer-download-text');
-        const clearTextBtn = document.getElementById('drawer-clear-text');
-        const printTextBtn = document.getElementById('drawer-print-text');
-        const helpersContainer = document.getElementById('devanagari-helpers');
-
-        if (closeBtn) closeBtn.addEventListener('click', closeWritingDrawer);
-        if (backdrop) backdrop.addEventListener('click', closeWritingDrawer);
-
-        // Auto-save on input and update stats
-        if (textarea) {
-            textarea.addEventListener('input', () => {
-                if (!state.activePrompt) return;
-                const text = textarea.value;
-                saveDraft(state.activePrompt.num, text);
-                updateDrawerStats(text);
-            });
-        }
-
-        // Previous and Next buttons
-        if (prevBtn) {
-            prevBtn.addEventListener('click', () => {
-                if (!state.activePrompt) return;
-                const prevNum = state.activePrompt.num > 1 ? state.activePrompt.num - 1 : 215;
-                const found = findPromptByNum(prevNum);
-                if (found) openWritingDrawer(found.prompt, found.category);
-            });
-        }
-
-        if (nextBtn) {
-            nextBtn.addEventListener('click', () => {
-                if (!state.activePrompt) return;
-                const nextNum = state.activePrompt.num < 215 ? state.activePrompt.num + 1 : 1;
-                const found = findPromptByNum(nextNum);
-                if (found) openWritingDrawer(found.prompt, found.category);
-            });
-        }
-
-        // Copy essay text
-        if (copyTextBtn) {
-            copyTextBtn.addEventListener('click', () => {
-                if (!textarea) return;
-                const text = textarea.value;
-                if (!text.trim()) {
-                    showToast('⚠️ प्रतिलिपि गर्न केही लेखिएको छैन (Nothing to copy)');
-                    return;
-                }
-                navigator.clipboard.writeText(text).then(() => {
-                    showToast('✅ रचना प्रतिलिपि गरियो (Your writing was copied)');
-                });
-            });
-        }
-
-        // Download essay text as .txt
-        if (downloadBtn) {
-            downloadBtn.addEventListener('click', () => {
-                if (!textarea || !state.activePrompt) return;
-                const text = textarea.value;
-                if (!text.trim()) {
-                    showToast('⚠️ डाउनलोड गर्न केही लेखिएको छैन (Nothing to download)');
-                    return;
-                }
-                const content = `नेपाली लेखन अभ्यास (Nepali Writing Practice)\nविषय #${state.activePrompt.num}:\n${state.activePrompt.nepali}\n\nPrompt #${state.activePrompt.num}:\n${state.activePrompt.english}\n\n----------------------------------------\nतपाईंको रचना (Your Response):\n----------------------------------------\n\n${text}\n`;
-                const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `nepali-writing-prompt-${state.activePrompt.num}.txt`;
-                a.click();
-                URL.revokeObjectURL(url);
-                showToast('📥 फाइल डाउनलोड भयो (Downloaded file)');
-            });
-        }
-
-        // Clear essay text
-        if (clearTextBtn) {
-            clearTextBtn.addEventListener('click', () => {
-                if (!textarea || !state.activePrompt) return;
-                if (textarea.value.trim().length === 0) return;
-                if (confirm('के तपाईं यो मस्यौदा खाली गर्न निश्चित हुनुहुन्छ? (Are you sure you want to clear this draft?)')) {
-                    textarea.value = '';
-                    saveDraft(state.activePrompt.num, '');
-                    updateDrawerStats('');
-                    showToast('🗑️ मस्यौदा खाली गरियो (Draft cleared)');
-                }
-            });
-        }
-
-        // Print response
-        if (printTextBtn) {
-            printTextBtn.addEventListener('click', () => {
-                window.print();
-            });
-        }
-
-        // Setup Devanagari Quick Helper Keys
-        if (helpersContainer) {
-            const helperChars = [
-                { char: '।', label: 'पूर्णविराम' },
-                { char: '॥', label: 'दीर्घविराम' },
-                { char: 'ँ', label: 'चन्द्रबिन्दु' },
-                { char: 'ं', label: 'अनुस्वार' },
-                { char: 'ः', label: 'विसर्ग' },
-                { char: '्', label: 'हलन्त' },
-                { char: '?', label: 'प्रश्नचिन्ह' },
-                { char: '!', label: 'उद्गारचिन्ह' },
-                { char: '०', label: '०' },
-                { char: '१', label: '१' },
-                { char: '२', label: '२' },
-                { char: '३', label: '३' },
-                { char: '४', label: '४' },
-                { char: '५', label: '५' },
-                { char: '६', label: '६' },
-                { char: '७', label: '७' },
-                { char: '८', label: '८' },
-                { char: '९', label: '९' }
-            ];
-
-            let helpersHtml = '<div class="devanagari-helper-label">द्रुत चिन्हहरू (Quick Symbols):</div><div class="helper-keys-row">';
-            helperChars.forEach(item => {
-                helpersHtml += `<button type="button" class="helper-char-btn" data-char="${item.char}" title="${item.label}">${item.char}</button>`;
-            });
-            helpersHtml += '</div>';
-            helpersContainer.innerHTML = helpersHtml;
-
-            helpersContainer.addEventListener('click', (e) => {
-                const btn = e.target.closest('.helper-char-btn');
-                if (!btn || !textarea) return;
-                const char = btn.dataset.char;
-                insertCharIntoTextarea(textarea, char);
-            });
-        }
-    }
-
-    function insertCharIntoTextarea(textarea, char) {
-        const start = textarea.selectionStart;
-        const end = textarea.selectionEnd;
-        const val = textarea.value;
-        textarea.value = val.substring(0, start) + char + val.substring(end);
-        textarea.selectionStart = textarea.selectionEnd = start + char.length;
-        textarea.focus();
-
-        if (state.activePrompt) {
+        const modal = byId('prompt-drawer-modal');
+        const textarea = byId('drawer-textarea');
+        byId('drawer-close-btn').addEventListener('click', closeWritingDrawer);
+        modal.addEventListener('cancel', event => {
+            event.preventDefault();
+            closeWritingDrawer();
+        });
+        modal.addEventListener('click', event => {
+            if (event.target !== modal) return;
+            const bounds = modal.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeWritingDrawer();
+        });
+        modal.addEventListener('close', () => {
+            document.body.classList.remove('modal-open');
+            const num = state.returnFocus?.dataset?.num || state.activePrompt?.num;
+            state.activePrompt = null;
+            renderPrompts();
+            const replacement = document.querySelector(`.prompt-btn-write[data-num="${num}"]`);
+            const target = state.activeMode === 'characters' ? byId('tab-btn-practice')
+                : state.returnFocus?.isConnected ? state.returnFocus : replacement || byId('prompts-view-all');
+            target?.focus({ preventScroll: true });
+            if (state.pendingDrafts.size) showToast('Saving failed. Your writing is still here for this session; download a copy before leaving.');
+        });
+        textarea.addEventListener('input', () => {
+            if (!state.activePrompt) return;
             saveDraft(state.activePrompt.num, textarea.value);
             updateDrawerStats(textarea.value);
-        }
+        });
+        byId('drawer-toggle-english').addEventListener('click', () => setEnglishVisible(!state.showEnglish));
+        ['prev', 'next'].forEach(direction => byId(`drawer-${direction}-prompt`).addEventListener('click', () => {
+            const index = state.navigation.findIndex(item => item.prompt.num === state.activePrompt?.num);
+            const item = state.navigation[index + (direction === 'next' ? 1 : -1)];
+            if (item) openWritingDrawer(item.prompt, item.category, true);
+        }));
+        byId('drawer-copy-text').addEventListener('click', async () => {
+            if (!textarea.value.trim()) return showToast('Write something before copying.');
+            try {
+                await navigator.clipboard.writeText(textarea.value);
+                showToast('Your writing was copied.');
+            } catch (_) {
+                showToast('Copy is unavailable. Select your response to copy it, or download a file.');
+            }
+        });
+        byId('drawer-download-text').addEventListener('click', () => {
+            if (!textarea.value.trim() || !state.activePrompt) return showToast('Write something before downloading.');
+            const prompt = state.activePrompt;
+            const content = `नेपाली लेखन अभ्यास\nविषय #${prompt.num}\n${prompt.nepali}\n\n${prompt.english}\n\nYour response\n\n${textarea.value}\n`;
+            const url = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `nepali-writing-prompt-${prompt.num}.txt`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+        byId('drawer-clear-text').addEventListener('click', () => {
+            if (!textarea.value || !state.activePrompt) return;
+            if (!window.confirm('Clear this response? This removes the saved draft for this prompt.')) return;
+            textarea.value = '';
+            saveDraft(state.activePrompt.num, '');
+            updateDrawerStats('');
+            textarea.focus();
+        });
+        byId('drawer-print-text').addEventListener('click', () => window.print());
+        const symbols = [
+            ['।', 'पूर्णविराम'], ['॥', 'दीर्घविराम'], ['ँ', 'चन्द्रबिन्दु'],
+            ['ं', 'अनुस्वार'], ['ः', 'विसर्ग'], ['्', 'हलन्त'],
+            ['?', 'प्रश्नचिन्ह'], ['!', 'उद्गारचिन्ह'],
+            ...Array.from('०१२३४५६७८९').map(char => [char, char])
+        ];
+        byId('devanagari-helpers').innerHTML = symbols.map(([char, label]) =>
+            `<button type="button" class="helper-char-btn" data-char="${char}" title="${label}" aria-label="Insert ${label}" lang="ne">${char}</button>`).join('');
+        byId('devanagari-helpers').addEventListener('click', event => {
+            const button = event.target.closest('button[data-char]');
+            if (!button || !state.activePrompt) return;
+            textarea.setRangeText(button.dataset.char, textarea.selectionStart, textarea.selectionEnd, 'end');
+            textarea.focus();
+            saveDraft(state.activePrompt.num, textarea.value);
+            updateDrawerStats(textarea.value);
+        });
     }
 
-    function openWritingDrawer(prompt, category) {
+    function openWritingDrawer(prompt, category, keepNavigation = false) {
+        const modal = byId('prompt-drawer-modal');
+        if (!modal.open) state.returnFocus = document.activeElement;
+        if (!keepNavigation) {
+            const filtered = filteredPrompts();
+            state.navigation = filtered.some(item => item.prompt.num === prompt.num) ? filtered : allPrompts();
+        }
         state.activePrompt = prompt;
-        const modal = document.getElementById('prompt-drawer-modal');
-        const numBadge = document.getElementById('drawer-prompt-num');
-        const catBadge = document.getElementById('drawer-prompt-category');
-        const nepaliText = document.getElementById('drawer-prompt-nepali');
-        const englishText = document.getElementById('drawer-prompt-english');
-        const textarea = document.getElementById('drawer-textarea');
-
-        if (numBadge) numBadge.textContent = `#${prompt.num}`;
-        if (catBadge) catBadge.textContent = `${category.id}. ${category.titleNep} (${category.titleEng})`;
-        if (nepaliText) nepaliText.textContent = prompt.nepali;
-        if (englishText) englishText.textContent = prompt.english;
-
-        const saved = state.drafts[prompt.num] || '';
-        if (textarea) {
-            textarea.value = saved;
-            updateDrawerStats(saved);
-        }
-
-        if (modal) {
-            modal.classList.add('open');
-            document.body.classList.add('modal-open');
-            setTimeout(() => {
-                if (textarea) textarea.focus();
-            }, 100);
-        }
+        byId('drawer-prompt-num').textContent = `#${prompt.num}`;
+        byId('drawer-prompt-category').textContent = category.titleNep;
+        byId('drawer-prompt-nepali').textContent = prompt.nepali;
+        byId('drawer-prompt-english').textContent = prompt.english;
+        byId('drawer-textarea').value = state.drafts[prompt.num] || '';
+        byId('drawer-print-response').textContent = byId('drawer-textarea').value;
+        updateDrawerStats(byId('drawer-textarea').value);
+        updateSaveStatus();
+        setEnglishVisible(state.showEnglish);
+        const index = state.navigation.findIndex(item => item.prompt.num === prompt.num);
+        byId('drawer-prev-prompt').disabled = index <= 0;
+        byId('drawer-next-prompt').disabled = index >= state.navigation.length - 1;
+        if (!modal.open) modal.showModal();
+        document.body.classList.add('modal-open');
+        byId('drawer-textarea').focus({ preventScroll: true });
+        modal.querySelector('.drawer-scroll-area').scrollTop = 0;
     }
 
     function closeWritingDrawer() {
-        const modal = document.getElementById('prompt-drawer-modal');
-        if (modal) {
-            modal.classList.remove('open');
-            document.body.classList.remove('modal-open');
+        const modal = byId('prompt-drawer-modal');
+        if (modal.open) modal.close();
+        // Closing a directly linked prompt should leave a normal collection URL.
+        if (/^#(more|prompts)\?/.test(window.location.hash)) {
+            const params = new URLSearchParams(window.location.hash.split('?')[1]);
+            if (params.has('id')) {
+                params.delete('id');
+                history.replaceState(null, '', '#more' + (params.size ? `?${params}` : ''));
+            }
         }
     }
 
     function updateDrawerStats(text) {
-        const wordBadge = document.getElementById('drawer-word-count');
-        const charBadge = document.getElementById('drawer-char-count');
-        const words = text ? text.trim().split(/\s+/).filter(Boolean).length : 0;
-        const chars = text ? text.length : 0;
-
-        if (wordBadge) wordBadge.textContent = `${words} शब्द (words)`;
-        if (charBadge) charBadge.textContent = `${chars} अक्षर (chars)`;
+        const count = wordCount(text);
+        byId('drawer-word-count').textContent = `${count} ${count === 1 ? 'word' : 'words'}`;
     }
 
-    // Keyboard shortcuts: Esc to close modal
-    function setupKeyboardShortcuts() {
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                const modal = document.getElementById('prompt-drawer-modal');
-                if (modal && modal.classList.contains('open')) {
-                    closeWritingDrawer();
-                }
-            }
-        });
+    function updateSaveStatus() {
+        if (!state.activePrompt) return;
+        const status = byId('drawer-save-status');
+        const failed = state.pendingDrafts.has(String(state.activePrompt.num));
+        status.dataset.state = failed || state.storageReadFailed ? 'error' : 'ready';
+        status.textContent = failed ? 'Not saved in this browser. Download a copy.'
+            : state.storageReadFailed ? 'Saved drafts could not be loaded. Download your writing to keep it.'
+                : hasDraft(state.activePrompt.num) ? 'Saved in this browser' : 'Your draft will save as you type.';
     }
 
-    // Utility: Toast notification
     function showToast(message) {
-        let toast = document.getElementById('writing-prompt-toast');
+        let toast = byId('writing-prompt-toast');
         if (!toast) {
             toast = document.createElement('div');
             toast.id = 'writing-prompt-toast';
             toast.className = 'prompt-toast';
+            toast.setAttribute('role', 'status');
             document.body.appendChild(toast);
         }
+        const modal = byId('prompt-drawer-modal');
+        const host = modal.open ? modal : document.body;
+        if (toast.parentElement !== host) host.appendChild(toast);
         toast.textContent = message;
         toast.classList.add('visible');
         clearTimeout(toast._timer);
-        toast._timer = setTimeout(() => {
-            toast.classList.remove('visible');
-        }, 2600);
+        toast._timer = setTimeout(() => toast.classList.remove('visible'), 4000);
     }
 
-    // Utility: Escape HTML
-    function escapeHtml(str) {
-        if (!str) return '';
-        return str
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#039;');
+    function escapeHtml(text) {
+        return String(text ?? '').replace(/[&<>"']/g, char => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+        })[char]);
     }
 
-    // Initialize on DOM ready
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
 })();

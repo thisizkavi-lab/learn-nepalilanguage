@@ -17,6 +17,7 @@
     const STORAGE_KEY = 'nepali_vocabulary_status_v1';
     const NOTES_KEY = 'nepali_vocabulary_notes_v1';
     const PREFS_KEY = 'nepali_vocabulary_prefs_v1';
+    const DEFAULT_PREFS = { viewMode: 'modules', speed: 1.0, activeTheme: 'all', spreadPage: 'p1', motionShowEnglish: true };
 
     const VocabularyStorage = {
         _cache: null,
@@ -56,9 +57,11 @@
         getPrefs() {
             try {
                 const data = localStorage.getItem(PREFS_KEY);
-                return data ? JSON.parse(data) : { viewMode: 'spread', speed: 1.0, activeTheme: 'all', spreadPage: 'p1' };
+                const saved = data ? JSON.parse(data) : null;
+                return saved && typeof saved === 'object' && !Array.isArray(saved)
+                    ? { ...DEFAULT_PREFS, ...saved } : { ...DEFAULT_PREFS };
             } catch (e) {
-                return { viewMode: 'spread', speed: 1.0, activeTheme: 'all', spreadPage: 'p1' };
+                return { ...DEFAULT_PREFS };
             }
         },
 
@@ -336,7 +339,8 @@
         activeThemeId: 'all',
         activeTab: 'all',          // 'all' | 'main' | 'practical' | 'variants'
         activeStatusFilter: 'all', // 'all' | 'unsorted' | 'difficult' | 'learning' | 'known'
-        viewMode: 'spread',        // 'spread' | 'modules' | 'practice' | 'rows'
+        viewMode: 'modules',       // 'spread' | 'modules' | 'practice' | 'rows'
+        motionShowEnglish: true,
         spreadPage: 'p1',          // 'p1' | 'p2' | 'dual'
         spreadZoom: 1.0,           // 1.0, 1.25, 1.5, etc.
         spreadModuleFilter: 'all', // filter companion deck by module
@@ -421,6 +425,127 @@
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#039;');
     }
+
+    // Exact existing entry IDs and senses; the original Artico scenes are built offline.
+    const BODY_MOTION_ENTRIES = {
+        'L14-M003': 'blink', 'L14-M004': 'blush (action)', 'L14-M006': 'bow (gesture)',
+        'L14-M007': 'breathe', 'L14-M011': 'clap', 'L14-M012': 'cough',
+        'L14-M013': 'cry', 'L14-M023': 'frown', 'L14-M024': 'grin',
+        'L14-M028': 'hold your breath', 'L14-M030': 'laugh', 'L14-M032': 'lick',
+        'L14-M036': 'nod', 'L14-M039': 'perspire', 'L14-M040': 'shake your head',
+        'L14-M042': 'shiver', 'L14-M044': 'shrug', 'L14-M045': 'sigh',
+        'L14-M046': 'smile', 'L14-M047': 'sneeze', 'L14-M048': 'snore',
+        'L14-M050': 'suck', 'L14-M051': 'sweat'
+    };
+
+    const BodyMotion = {
+        bundlePromise: null,
+        observer: null,
+        renderVersion: 0,
+
+        term(entry) {
+            const expected = BODY_MOTION_ENTRIES[entry.id];
+            if (!expected || entry.englishHeadword.toLowerCase().trim() !== expected) return null;
+            return expected === 'sweat' || expected === 'perspire'
+                ? 'sweat / perspire (formal verb)' : expected;
+        },
+
+        reducedMotion() {
+            return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        },
+
+        load() {
+            if (!this.bundlePromise) {
+                this.bundlePromise = fetch(new URL('assets/artico-body-motion/body-motion.json', document.baseURI))
+                    .then(response => {
+                        if (!response.ok) throw new Error('Body-action illustrations could not be loaded.');
+                        return response.json();
+                    })
+                    .then(bundle => {
+                        if (bundle.version !== 1 || !bundle.entries || !bundle.scenes) throw new Error('Invalid body-action bundle.');
+                        return bundle;
+                    })
+                    .catch(error => { this.bundlePromise = null; throw error; });
+            }
+            return this.bundlePromise;
+        },
+
+        play(frame) {
+            if (this.reducedMotion()) return;
+            const oldScene = frame.querySelector('.bm-scene');
+            if (!oldScene) return;
+            const scene = oldScene.cloneNode(true);
+            scene.classList.remove('is-playing');
+            oldScene.replaceWith(scene);
+            scene.addEventListener('animationend', event => {
+                if (event.animationName === 'bm-complete') scene.classList.remove('is-playing');
+            });
+            requestAnimationFrame(() => {
+                if (scene.isConnected && !this.reducedMotion()) scene.classList.add('is-playing');
+            });
+        },
+
+        disconnect() {
+            this.observer?.disconnect();
+            this.observer = null;
+            this.renderVersion++;
+        },
+
+        bind(container) {
+            this.disconnect();
+            const version = this.renderVersion;
+            const frames = Array.from(container.querySelectorAll('[data-body-motion-id]'));
+            if (!frames.length) return;
+            this.load().then(bundle => {
+                if (version !== this.renderVersion) return;
+                if ('IntersectionObserver' in window && !this.reducedMotion()) {
+                    this.observer = new IntersectionObserver(items => {
+                        items.forEach(item => {
+                            if (item.isIntersecting && item.intersectionRatio >= 0.35) {
+                                this.play(item.target);
+                                this.observer?.unobserve(item.target);
+                            }
+                        });
+                    }, { threshold: [0.35] });
+                }
+                frames.forEach(frame => {
+                    if (!frame.isConnected) return;
+                    const id = frame.getAttribute('data-body-motion-id');
+                    const entry = findEntryById(id);
+                    const mapping = bundle.entries[id];
+                    const term = entry && this.term(entry);
+                    if (!mapping || mapping.english !== entry?.englishHeadword || mapping.term !== term || !bundle.scenes[term]) {
+                        frame.querySelector('.vocab-motion-placeholder').textContent = 'Demonstration unavailable.';
+                        return;
+                    }
+                    // This checked-in bundle is produced from verified source by the SVG-only build script.
+                    const template = document.createElement('template');
+                    template.innerHTML = bundle.scenes[term];
+                    const scene = template.content.firstElementChild;
+                    if (!scene || scene.tagName.toLowerCase() !== 'svg' || scene.getAttribute('data-action') !== term) return;
+                    frame.prepend(scene);
+                    frame.querySelector('.vocab-motion-placeholder').remove();
+                    const replay = frame.querySelector('[data-motion-replay]');
+                    replay.disabled = false;
+                    replay.addEventListener('click', event => {
+                        event.stopPropagation();
+                        this.play(frame);
+                    });
+                    if (this.observer) this.observer.observe(frame);
+                    else if (!this.reducedMotion()) this.play(frame);
+                });
+            }).catch(error => {
+                if (version !== this.renderVersion) return;
+                console.warn(error.message);
+                frames.forEach(frame => {
+                    const placeholder = frame.querySelector('.vocab-motion-placeholder');
+                    if (placeholder) placeholder.textContent = 'Demonstration unavailable.';
+                    const replay = frame.querySelector('[data-motion-replay]');
+                    if (replay) replay.hidden = true;
+                });
+            });
+        }
+    };
 
     function getStatusLabel(status) {
         switch (status) {
@@ -556,18 +681,18 @@
 
             <div class="vocab-control-bar">
                 <!-- 4 Core View Modes -->
-                <div class="vocab-rhythm-switcher" role="group" aria-label="Book rhythm mode">
-                    <button class="vocab-rhythm-btn ${State.viewMode === 'spread' ? 'active' : ''}" id="mode-spread-btn" title="Authentic illustrated book spreads with interactive Devanagari companion">
-                        🎨 Visual Book Spread
+                <div class="vocab-rhythm-switcher" role="group" aria-label="Vocabulary view">
+                    <button class="vocab-rhythm-btn ${State.viewMode === 'modules' ? 'active' : ''}" id="mode-modules-btn" title="Study Nepali words with illustrations and demonstrations">
+                        Study Nepali
                     </button>
-                    <button class="vocab-rhythm-btn ${State.viewMode === 'modules' ? 'active' : ''}" id="mode-modules-btn" title="Visual modules, interactive maps & structured diagram components">
-                        📦 Visual Modules
+                    <button class="vocab-rhythm-btn ${State.viewMode === 'spread' ? 'active' : ''}" id="mode-spread-btn" title="View reference pages and companion vocabulary">
+                        Book pages
                     </button>
                     <button class="vocab-rhythm-btn ${State.viewMode === 'practice' ? 'active' : ''}" id="mode-practice-btn" title="Interactive match-up, listening quiz & flashcard recall">
-                        ✍️ Practice Arena
+                        Practice
                     </button>
                     <button class="vocab-rhythm-btn ${State.viewMode === 'rows' ? 'active' : ''}" id="mode-rows-btn" title="Compact searchable table view">
-                        📋 Word List
+                        Word list
                     </button>
                 </div>
 
@@ -657,6 +782,7 @@
     function renderVocabularyContent() {
         const container = document.getElementById('vocab-content-container');
         if (!container) return;
+        BodyMotion.disconnect();
 
         // 1. If actively searching (2+ chars), display instant search results
         if (State.searchQuery.trim().length >= 2) {
@@ -1493,7 +1619,35 @@
     ];
 
     function renderSpecializedLesson14(container, lesson) {
+        const visibleEntries = State.getFilteredEntries();
+        const motionEntries = visibleEntries.filter(entry => BodyMotion.term(entry));
+        const remainingEntries = visibleEntries.filter(entry => !BodyMotion.term(entry));
+        const remainingLesson = {
+            ...lesson,
+            entries: remainingEntries,
+            modules: lesson.modules.map(module => ({ ...module, count: remainingEntries.filter(entry => entry.moduleId === module.id).length }))
+        };
         let html = `
+            ${motionEntries.length ? `
+                <section class="vocab-motion-section ${State.motionShowEnglish ? '' : 'is-english-hidden'}" aria-labelledby="body-action-heading">
+                    <div class="vocab-motion-heading">
+                        <div>
+                            <h2 id="body-action-heading">Body actions</h2>
+                            <p>Watch the action, then say the Nepali word. Replay whenever you need.</p>
+                        </div>
+                        <label class="vocab-motion-english-toggle">
+                            <input type="checkbox" id="body-motion-english" ${State.motionShowEnglish ? 'checked' : ''}>
+                            Show English
+                        </label>
+                    </div>
+                    <p class="vocab-reduced-motion-note">Demonstrations stay still because your device has reduced motion enabled.</p>
+                    <div class="vocab-cards-grid vocab-motion-grid">
+                        ${motionEntries.map(entry => renderCardHtml(entry)).join('')}
+                    </div>
+                </section>
+            ` : ''}
+            <details class="vocab-body-overview">
+                <summary>Body parts overview</summary>
             <div class="vocab-body-diagram-wrap">
                 <div class="vocab-body-silhouette-box">
                     <svg class="vocab-body-silhouette-svg" viewBox="0 0 200 400" fill="none" stroke="currentColor">
@@ -1534,12 +1688,30 @@
                     </div>
                 </div>
             </div>
+            </details>
 
-            ${renderStandardModulesHtml(lesson)}
+            ${renderStandardModulesHtml(remainingLesson)}
+            ${visibleEntries.length ? '' : '<p class="vocab-motion-empty">No words match this filter yet.</p>'}
         `;
 
         container.innerHTML = html;
         bindCardEvents(container);
+
+        container.querySelector('#body-motion-english')?.addEventListener('change', event => {
+            State.motionShowEnglish = event.target.checked;
+            VocabularyStorage.savePrefs({ motionShowEnglish: State.motionShowEnglish });
+            container.querySelector('.vocab-motion-section')?.classList.toggle('is-english-hidden', !State.motionShowEnglish);
+        });
+
+        container.querySelectorAll('[data-play-module]').forEach(button => {
+            button.addEventListener('click', () => {
+                VocabularyAudio.pauseSequence();
+                VocabularyAudio.sequenceQueue = remainingEntries.filter(entry => entry.moduleId === button.getAttribute('data-play-module'));
+                VocabularyAudio.currentIndex = -1;
+                VocabularyAudio.isPlayingSequence = true;
+                VocabularyAudio.playNextInSequence();
+            });
+        });
 
         container.querySelectorAll('[data-speak]').forEach(el => {
             el.addEventListener('click', () => {
@@ -1684,7 +1856,9 @@
     function renderCardHtml(entry) {
         const status = VocabularyStorage.getStatus(entry.id);
         const statusInfo = getStatusLabel(status);
-        const typeIcon = Icons[entry.illustrationType] || Icons.concrete;
+        const motionTerm = BodyMotion.term(entry);
+        const illustrationType = motionTerm ? 'action' : entry.illustrationType;
+        const typeIcon = Icons[illustrationType] || Icons.concrete;
         const note = VocabularyNotes.get(entry.id);
 
         let visualBadge = '';
@@ -1697,12 +1871,12 @@
         }
 
         return `
-            <div class="vocab-card" data-entry-id="${entry.id}" tabindex="0" role="article" aria-label="${escapeHtml(entry.nepaliText)} - ${escapeHtml(entry.englishHeadword)}">
+            <div class="vocab-card ${motionTerm ? 'vocab-motion-card' : ''}" data-entry-id="${entry.id}" tabindex="0" role="article" aria-label="${escapeHtml(entry.nepaliText)}${motionTerm ? '' : ` - ${escapeHtml(entry.englishHeadword)}`}">
                 <div>
                     <div class="vocab-card-header">
-                        <span class="vocab-type-tag vocab-type-${entry.illustrationType}">
+                        <span class="vocab-type-tag vocab-type-${illustrationType}">
                             ${typeIcon}
-                            <span>${entry.moduleId ? `Mod ${entry.moduleId}` : entry.illustrationType}</span>
+                            <span>${motionTerm ? 'Body action' : entry.moduleId ? `Mod ${entry.moduleId}` : entry.illustrationType}</span>
                         </span>
                         <div class="vocab-card-actions">
                             <button class="vocab-item-audio-btn" data-audio-id="${entry.id}" title="Pronounce (नेपाली)" aria-label="Pronounce ${escapeHtml(entry.nepaliText)}">
@@ -1712,8 +1886,17 @@
                     </div>
 
                     <div class="vocab-card-body">
+                        ${motionTerm ? `
+                            <div class="bm-motion-frame vocab-motion-frame" data-body-motion-id="${entry.id}">
+                                <span class="vocab-motion-placeholder">Loading demonstration…</span>
+                                <button class="bm-replay vocab-motion-replay" type="button" data-motion-replay disabled
+                                    aria-label="Replay demonstration: ${escapeHtml(entry.nepaliText)}" title="Replay demonstration">
+                                    <span aria-hidden="true">↻</span>
+                                </button>
+                            </div>
+                        ` : ''}
                         ${visualBadge}
-                        <div class="vocab-nepali-anchor">${escapeHtml(entry.nepaliText)}</div>
+                        <div class="vocab-nepali-anchor" lang="ne" dir="ltr">${escapeHtml(entry.nepaliText)}</div>
                         ${entry.romanization ? `<div class="vocab-romanization">${escapeHtml(entry.romanization)}</div>` : ''}
                         <div class="vocab-english-meaning">${escapeHtml(entry.englishHeadword)}</div>
                         ${entry.visualMeta && entry.visualMeta.bracketedMeaning ? `<div class="vocab-idiom-bracketed">${escapeHtml(entry.visualMeta.bracketedMeaning)}</div>` : ''}
@@ -2294,19 +2477,21 @@
         // Card / Row click opens Detail Drawer
         container.querySelectorAll('[data-entry-id]').forEach(el => {
             el.addEventListener('click', (e) => {
-                if (e.target.closest('[data-writeon-id]') || e.target.closest('[data-audio-id]') || e.target.closest('[data-status-btn]')) {
+                if (e.target.closest('[data-writeon-id]') || e.target.closest('[data-audio-id]') || e.target.closest('[data-status-btn]') || e.target.closest('[data-motion-replay]')) {
                     return;
                 }
                 const id = el.getAttribute('data-entry-id');
                 openDetailDrawer(id);
             });
             el.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
+                if (e.key === 'Enter' && e.target === el) {
                     const id = el.getAttribute('data-entry-id');
                     openDetailDrawer(id);
                 }
             });
         });
+
+        BodyMotion.bind(container);
     }
 
     function findEntryById(id) {
@@ -2807,7 +2992,8 @@
         }
 
         const prefs = VocabularyStorage.getPrefs();
-        State.viewMode = prefs.viewMode || 'spread';
+        State.viewMode = ['spread', 'modules', 'practice', 'rows'].includes(prefs.viewMode) ? prefs.viewMode : 'modules';
+        State.motionShowEnglish = prefs.motionShowEnglish !== false;
         State.spreadPage = prefs.spreadPage || 'p1';
         VocabularyAudio.playbackSpeed = prefs.speed || 1.0;
 

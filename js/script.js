@@ -6,6 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const sidebarLeft = document.getElementById('sidebar-left');
     const menuToggle = document.getElementById('menu-toggle');
     const themeToggle = document.getElementById('theme-toggle');
+    const lessonSearch = document.getElementById('lesson-search');
+    const lessonSearchStatus = document.getElementById('lesson-search-status');
+    const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let focusLessonAfterRoute = false;
 
     // Theme Toggle
     if (themeToggle) {
@@ -23,16 +27,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         courseData.forEach((part, partIndex) => {
             const isOpen = true;
-            html += `<div class="nav-group">
-                <div class="nav-category" data-open="${isOpen}">
+            html += `<div class="nav-group" data-course-part>
+                <button type="button" class="nav-category" data-open="${isOpen}" aria-expanded="${isOpen}" aria-controls="course-part-${partIndex}">
                     ${part.part}
                     <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(${isOpen ? '0' : '-90'}deg);">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
-                </div>
-                <div class="nav-part-content" style="display: ${isOpen ? 'block' : 'none'};">`;
+                </button>
+                <div class="nav-part-content" id="course-part-${partIndex}" style="display: ${isOpen ? 'block' : 'none'};">`;
 
             part.categories.forEach(cat => {
+                html += `<div class="nav-lesson-section">`;
                 if (partIndex !== 0) {
                     html += `<div class="nav-subcategory">${cat.title}</div>`;
                 }
@@ -42,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     html += `<li><a href="#${lesson.id}" data-id="${lesson.id}">${lesson.title}</a></li>`;
                 });
 
-                html += `</ul>`;
+                html += `</ul></div>`;
             });
 
             html += `</div></div>`;
@@ -70,24 +75,55 @@ document.addEventListener('DOMContentLoaded', () => {
         navLeftContainer.innerHTML = html;
 
         // Attach event listeners for categories
-        const navCategories = document.querySelectorAll('.nav-category');
+        const navCategories = navLeftContainer.querySelectorAll('button.nav-category');
         navCategories.forEach(category => {
             category.addEventListener('click', () => {
                 const content = category.nextElementSibling;
                 const icon = category.querySelector('svg');
-                const isOpen = category.getAttribute('data-open') === 'true';
+                const isOpen = category.getAttribute('aria-expanded') === 'true';
 
                 if (isOpen) {
                     content.style.display = 'none';
                     icon.style.transform = 'rotate(-90deg)';
                     category.setAttribute('data-open', 'false');
+                    category.setAttribute('aria-expanded', 'false');
                 } else {
                     content.style.display = 'block';
                     icon.style.transform = 'rotate(0deg)';
                     category.setAttribute('data-open', 'true');
+                    category.setAttribute('aria-expanded', 'true');
                 }
             });
         });
+    }
+
+    function filterLessons() {
+        const query = lessonSearch.value.trim().toLocaleLowerCase();
+        let matches = 0;
+        navLeftContainer.querySelectorAll('[data-course-part]').forEach(group => {
+            let groupMatches = 0;
+            group.querySelectorAll('.nav-lesson-section').forEach(section => {
+                const category = section.querySelector('.nav-subcategory')?.textContent.toLocaleLowerCase() || '';
+                let sectionMatches = 0;
+                section.querySelectorAll('.nav-links li').forEach(item => {
+                    const show = !query || `${category} ${item.textContent}`.toLocaleLowerCase().includes(query);
+                    item.hidden = !show;
+                    if (show) sectionMatches++;
+                });
+                section.hidden = sectionMatches === 0;
+                groupMatches += sectionMatches;
+            });
+            group.hidden = groupMatches === 0;
+            const toggle = group.querySelector('button.nav-category');
+            const isOpen = Boolean(query) || toggle.dataset.open === 'true';
+            group.querySelector('.nav-part-content').style.display = isOpen ? 'block' : 'none';
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            toggle.querySelector('svg').style.transform = `rotate(${isOpen ? '0' : '-90'}deg)`;
+            matches += groupMatches;
+        });
+        lessonSearchStatus.textContent = query
+            ? (matches ? `${matches} ${matches === 1 ? 'lesson' : 'lessons'} found` : 'No matching lessons. Try another topic.')
+            : '';
     }
 
     // 2. Render Main Content
@@ -96,10 +132,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const lesson = lessonIndex !== -1 ? allLessons[lessonIndex] : allLessons[0];
 
         // Update active link in sidebar
-        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+        document.querySelectorAll('.nav-links a').forEach(a => {
+            a.classList.remove('active');
+            a.removeAttribute('aria-current');
+        });
         const activeLink = document.querySelector(`.nav-links a[data-id="${lesson.id}"]`);
         if (activeLink) {
             activeLink.classList.add('active');
+            activeLink.setAttribute('aria-current', 'page');
             // Ensure parent part is open
             const partContent = activeLink.closest('.nav-part-content');
             if (partContent && partContent.style.display === 'none') {
@@ -107,6 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const category = partContent.previousElementSibling;
                 if (category) {
                     category.setAttribute('data-open', 'true');
+                    category.setAttribute('aria-expanded', 'true');
                     const icon = category.querySelector('svg');
                     if (icon) icon.style.transform = 'rotate(0deg)';
                 }
@@ -121,9 +162,20 @@ document.addEventListener('DOMContentLoaded', () => {
             contentHtml += `<p>Coming soon...</p>`;
         }
         mainContentInner.innerHTML = contentHtml;
+        mainContentInner.dataset.lessonId = lesson.id;
+        document.title = `${lesson.title} — Learn Nepali`;
+
+        // The source often repeats the page title as its first heading.
+        // Remove only an exact duplicate; retain distinct explanatory headings.
+        const firstBodyElement = mainContentInner.children[1];
+        const normalizeTitle = text => text.normalize('NFKC').replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+        if (firstBodyElement && /^H[1-3]$/.test(firstBodyElement.tagName)
+            && normalizeTitle(firstBodyElement.textContent) === normalizeTitle(lesson.title)) {
+            firstBodyElement.remove();
+        }
 
         // Render TOC
-        renderTOC();
+        renderTOC(lesson.id);
 
         // Render Prev/Next
         renderPageNavigation(lessonIndex !== -1 ? lessonIndex : 0);
@@ -135,18 +187,33 @@ document.addEventListener('DOMContentLoaded', () => {
     let scrollTimeout;
 
     // 3. Render TOC
-    function renderTOC() {
+    function renderTOC(lessonId) {
         const headings = mainContentInner.querySelectorAll('h1, h2, h3');
+        const assignedIds = new Set();
+        const assignedRoutes = new Set();
         if (tocLinksContainer) {
             tocLinksContainer.innerHTML = '';
-            headings.forEach(heading => {
-                if (!heading.id) {
-                    heading.id = heading.textContent.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+            headings.forEach((heading, index) => {
+                // Never derive anchors from translated text: CJK, Arabic and
+                // Devanagari must work exactly like English. Future structured
+                // editions can supply the same data-block-id in each locale.
+                const blockId = heading.dataset.blockId;
+                const fallbackId = `${lessonId}--${blockId || `section-${index}`}`;
+                if (!heading.id || assignedIds.has(heading.id)) {
+                    heading.id = fallbackId;
                 }
+                if (assignedIds.has(heading.id)) {
+                    heading.id = `${fallbackId}-${index}`;
+                }
+                assignedIds.add(heading.id);
+                let routeId = index === 0 ? lessonId : fallbackId;
+                if (assignedRoutes.has(routeId)) routeId += `-${index}`;
+                assignedRoutes.add(routeId);
+                heading.dataset.routeId = routeId;
                 const li = document.createElement('li');
                 li.className = `toc-${heading.tagName.toLowerCase()}`;
                 const a = document.createElement('a');
-                a.href = `#${heading.id}`;
+                a.href = `#${heading.dataset.routeId}`;
                 a.textContent = heading.textContent;
 
                 // Smooth scroll for TOC links
@@ -157,7 +224,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         const headerOffset = 80;
                         const elementPosition = targetElement.getBoundingClientRect().top;
                         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                        history.replaceState(null, '', `#${heading.dataset.routeId}`);
+                        window.scrollTo({ top: offsetPosition, behavior: reducedMotion() ? 'instant' : 'smooth' });
+                        heading.setAttribute('tabindex', '-1');
+                        heading.focus({ preventScroll: true });
                     }
                 });
 
@@ -191,9 +261,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (currentHeading) {
-                const id = currentHeading.getAttribute('id');
+                const id = currentHeading.dataset.routeId;
                 tocLinks.forEach(link => link.classList.remove('active'));
-                const activeLink = document.querySelector(`.toc-links a[href="#${id}"]`);
+                const activeLink = Array.from(tocLinks).find(link => link.hash === `#${id}`);
                 if (activeLink) {
                     activeLink.classList.add('active');
                 }
@@ -261,27 +331,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 5. Handle Routing
     function handleRoute() {
-        const hash = window.location.hash.substring(1);
+        let hash;
+        try {
+            hash = decodeURIComponent(window.location.hash.substring(1));
+        } catch {
+            hash = '';
+        }
         const lessonExists = allLessons.some(l => l.id === hash);
+        const sectionLesson = allLessons.find(l => hash.startsWith(`${l.id}--`));
 
         if (lessonExists) {
             renderContent(hash);
+        } else if (sectionLesson) {
+            renderContent(sectionLesson.id);
+            const target = Array.from(mainContentInner.querySelectorAll('h1, h2, h3'))
+                .find(heading => heading.dataset.routeId === hash);
+            target?.scrollIntoView({ block: 'start', behavior: 'instant' });
         } else if (hash === '') {
             // Default to first lesson
             renderContent(allLessons[0].id);
         } else {
             // It might be a TOC link within the page, let the browser handle it
             // Or we just scroll to it if it exists in the current DOM
+            if (!mainContentInner.hasChildNodes()) renderContent(allLessons[0].id);
             const target = document.getElementById(hash);
             if (target) {
                 const headerOffset = 80;
                 const elementPosition = target.getBoundingClientRect().top;
                 const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                window.scrollTo({ top: offsetPosition, behavior: reducedMotion() ? 'instant' : 'smooth' });
             } else {
                 // If not found, default to first lesson
                 renderContent(allLessons[0].id);
             }
+        }
+        if (focusLessonAfterRoute) {
+            focusLessonAfterRoute = false;
+            mainContentInner.focus({ preventScroll: true });
         }
     }
 
@@ -290,14 +376,23 @@ document.addEventListener('DOMContentLoaded', () => {
     // 6. Mobile Menu Toggle
     const sidebarBackdrop = document.getElementById('sidebar-backdrop');
 
+    function syncSidebarAccessibility() {
+        sidebarLeft.toggleAttribute('inert', window.innerWidth <= 800 && !sidebarLeft.classList.contains('open'));
+    }
+
     function openSidebar() {
         sidebarLeft.classList.add('open');
+        menuToggle?.setAttribute('aria-expanded', 'true');
         if (sidebarBackdrop) sidebarBackdrop.classList.add('visible');
+        syncSidebarAccessibility();
     }
 
     function closeSidebar() {
+        if (window.innerWidth <= 800 && sidebarLeft.contains(document.activeElement)) menuToggle?.focus();
         sidebarLeft.classList.remove('open');
+        menuToggle?.setAttribute('aria-expanded', 'false');
         if (sidebarBackdrop) sidebarBackdrop.classList.remove('visible');
+        syncSidebarAccessibility();
     }
 
     if (menuToggle && sidebarLeft) {
@@ -316,22 +411,53 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Close sidebar when a navigation link is clicked (mobile)
         sidebarLeft.addEventListener('click', (e) => {
-            if (e.target.closest('.nav-links a') && window.innerWidth <= 800) {
+            const link = e.target.closest('.nav-links a');
+            if (link && window.innerWidth <= 800 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+                const lessonId = link.dataset.id;
+                if (lessonId) focusLessonAfterRoute = true;
                 closeSidebar();
+                if (lessonId && window.location.hash === `#${lessonId}`) {
+                    focusLessonAfterRoute = false;
+                    mainContentInner.focus({ preventScroll: true });
+                }
             }
         });
 
         // Fallback: close on outside click
         document.addEventListener('click', (e) => {
             if (window.innerWidth <= 800) {
-                if (!sidebarLeft.contains(e.target) && !menuToggle.contains(e.target)) {
+                if (!sidebarLeft.contains(e.target) && !menuToggle.contains(e.target)
+                    && !document.getElementById('lesson-search-toggle')?.contains(e.target)) {
                     closeSidebar();
                 }
             }
         });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && sidebarLeft.classList.contains('open')) {
+                closeSidebar();
+                menuToggle.focus();
+            }
+        });
     }
+
+    lessonSearch?.addEventListener('input', filterLessons);
+    document.getElementById('lesson-search-toggle')?.addEventListener('click', () => {
+        if (window.innerWidth <= 800) openSidebar();
+        lessonSearch.focus();
+    });
+    document.querySelector('.skip-link')?.addEventListener('click', event => {
+        event.preventDefault();
+        closeSidebar();
+        mainContentInner.focus({ preventScroll: true });
+        mainContentInner.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 800) closeSidebar();
+        else syncSidebarAccessibility();
+    });
 
     // Initialize
     renderSidebar();
     handleRoute();
+    syncSidebarAccessibility();
 });

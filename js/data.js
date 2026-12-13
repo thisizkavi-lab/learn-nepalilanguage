@@ -1757,7 +1757,7 @@ const courseData = [
                         content: `
                             <h2>0.1 script basics</h2>
                             <p>Listen, every language on earth boils down to vowels and consonants. But the way Nepali puts them together is totally different—and honestly, way more efficient once you see the matrix.</p>
-                            <p>Nepali uses the Devanagari script. It hangs from a top line, like laundry on a clothesline, and you read left to right. It’s strictly phonetic. There are no silent letters, no weird "knight" or "receipt" bullshit. What you see is exactly what you say.</p>
+                            <p>Nepali uses the Devanagari script. It hangs from a top line, like laundry on a clothesline, and you read left to right. The letters give you a strong guide to the sounds, but spelling and speech do not match perfectly. A consonant usually carries a built-in "a" sound; in a word, that sound can disappear. Look at <span class="nepali-font" lang="ne">नेपाल</span>: we say "nepāl," not "nepāla." Learn the pattern, then listen to the word.</p>
                             <p>Here is the 10,000-foot view of how the system works.</p>
 
                             <div class="callout" style="background-color: var(--callout-bg); border-left: 4px solid var(--callout-border); padding: 1rem; margin: 1.5rem 0; border-radius: 4px;">
@@ -1927,7 +1927,7 @@ const courseData = [
                                 </table>
                             </div>
 
-                            <p><strong>The Golden Rule:</strong> Notice the first one. <span class="nepali-font">क</span> automatically means <span class="nepali-font">क</span> + <span class="nepali-font">अ</span>. There is no special sign for the "a" sound. It is built-in. If a letter has no extra markings, it naturally ends in a short "a". This one rule removes 90% of beginner confusion.</p>
+                            <p><strong>The Golden Rule:</strong> Notice the first one. <span class="nepali-font">क</span> automatically means <span class="nepali-font">क</span> + <span class="nepali-font">अ</span>. There is no special sign for the "a" sound. It is built-in. That is our starting point; in a word, the built-in vowel may be dropped when we speak. Start with the pattern, then listen for the vowels a word actually keeps.</p>
 
                             <hr class="section-divider">
 
@@ -1976,7 +1976,7 @@ const courseData = [
                             <hr class="section-divider">
 
                             <h3>Test 1: Own Your Name</h3>
-                            <p>You need to be able to write, read, and say your own name using the Nepali script. Since the script is entirely phonetic, you just sound out your English name and find the matching Nepali Lego blocks to build it.</p>
+                            <p>You need to be able to write, read, and say your own name using the Nepali script. Say your name out loud, then find the closest Nepali Lego blocks to build it. Some sounds will only be an approximation, and that’s fine.</p>
                             
                             <h4>Own Your Name (The Translation Hack)</h4>
                             <p>Here is the golden rule for writing a foreign name in Nepali: English spelling is absolute garbage. Ignore it completely. In English, you have silent letters, weird combinations, and letters that change their sound depending on their mood. Nepali doesn't play that game. We only care about how the name sounds coming out of your mouth.</p>
@@ -2568,8 +2568,8 @@ const courseData = [
                                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #1976d2;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                                 <h3 style="margin: 0;">2. The Magic Word: "Hajur?" (When you didn't hear them)</h3>
                             </div>
-                            <p>Let’s fix the biggest mistake foreigners make. When you didn't hear someone, do not apologize. We do not use "Sorry" or "Maaf garnuhos" just because the room was loud.</p>
-                            <p>We use one magic word: <strong><span class="nepali-font">हजुर</span> (Hajur)</strong>.</p>
+                            <p>When you didn't hear someone, you don't need a formal apology. The English "Sorry?" is common in mixed Nepali-English conversation, but translating it word for word as "Maaf garnuhos" misses what you are trying to do: ask them to repeat.</p>
+                            <p>A useful Nepali default is one magic word: <strong><span class="nepali-font">हजुर</span> (Hajur)</strong>.</p>
 
                             <div style="margin: 2rem 0; display: flex; justify-content: center; align-items: center; position: relative; height: 300px; background: #f8f9fa; border-radius: 12px; border: 1px solid var(--border-color);">
                                 <svg width="100%" height="100%" viewBox="0 0 400 300" style="max-width: 400px;">
@@ -2651,7 +2651,7 @@ const courseData = [
                                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #9c27b0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                                 <h3 style="margin: 0;">4. The Hierarchy Warning (Tone Over Words)</h3>
                             </div>
-                            <p>Remember the Respect Pyramid from Day 6? It applies to asking questions, too. If you use the wrong verb ending, a simple question sounds like a major insult.</p>
+                            <p>Remember the Respect Pyramid from <a href="#lesson-01">Lesson 01: Greetings</a>? It applies to asking questions, too. If you use the wrong verb ending, a simple question sounds like a major insult.</p>
 
                             <div style="display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0;">
                                 <div style="background: #ffebee; border-left: 4px solid #d32f2f; padding: 1rem; border-radius: 4px;">
@@ -8396,9 +8396,9 @@ const courseData = [
                     },
                     {
                         id: "lesson-37",
-                        title: "37 At the garden centre",
+                        title: "37 Plants and rooftop gardening",
                         content: `
-                            <h2>37 The Nursery & Rooftop Gardening</h2>
+                            <h2>37 Plants and rooftop gardening</h2>
                             <p style="font-size: 1.1rem; color: #475569; margin-bottom: 2rem;"><strong>कौसी खेती (Kausi Kheti) — Plants, Pots & The Rooftop Farm</strong></p>
                             
                             <p>You won't find massive "garden centres" in Nepal selling ceramic birdbaths and robotic lawnmowers. If you want to grow a few plants on your balcony or start a rooftop vegetable garden, you head to a local <strong><span class="nepali-font">नर्सरी</span> (Nursery)</strong>.</p>
@@ -8533,9 +8533,9 @@ const courseData = [
                     },
                     {
                         id: "lesson-38",
-                        title: "38 At the DIY store",
+                        title: "38 Tools, repairs, and hardware shops",
                         content: `
-                            <h2>38 The Hardware Pasal & The "Mistri" Culture</h2>
+                            <h2>38 Tools, repairs, and hardware shops</h2>
                             <p style="font-size: 1.1rem; color: #475569; margin-bottom: 2rem;"><strong>Tools, Fixes & The Jugaad Mentality</strong></p>
                             
                             <p>In Western countries, remodeling a house yourself is a weekend hobby. In Nepal, if you try to plaster your own walls, your neighbors will think you have gone crazy. For big jobs, you hire a <strong><span class="nepali-font">मिस्त्री</span> (Mistri - Handyman/Mason)</strong>.</p>
@@ -9457,9 +9457,9 @@ const courseData = [
                     },
                     {
                         id: "lesson-44",
-                        title: "44 At the library",
+                        title: "44 Libraries and bookshops",
                         content: `
-                            <h2>44 Libraries, Bookstores & The Bag Counter</h2>
+                            <h2>44 Libraries and bookshops</h2>
                             <p style="font-size: 1.1rem; color: #475569; margin-bottom: 2rem;"><strong>Memberships, Tokens & The Lok Sewa Grind</strong></p>
                             
                             <p>In Nepal, the <strong><span class="nepali-font">पुस्तकालय</span> (Pustakalaya - Library)</strong> is a place for absolute silence and serious study, not casual browsing. Joining one requires actual physical paperwork, not just an email address. For everything else, you head to the local <strong><span class="nepali-font">पुस्तक पसल</span> (Pustak Pasal - Bookstore)</strong>.</p>
@@ -12370,9 +12370,9 @@ const courseData = [
                     },
                     {
                         id: "lesson-66",
-                        title: "66 Buses and coaches",
+                        title: "66 Buses and long-distance travel",
                         content: `
-                            <h2>66 The Night Bus, Crumpled Notes & Roadside Dal Bhat</h2>
+                            <h2>66 Buses and long-distance travel</h2>
                             <p style="font-size: 1.1rem; color: #475569; margin-bottom: 2rem;"><strong>Local Fares, The Student Discount, Highway Pit Stops & The "Deluxe" Illusion</strong></p>
                             
                             <p>Western public transit is quiet, heavily regulated, and runs on digital tickets. In Nepal, the bus system is loud, physical, and runs entirely on cash, negotiation, and the iron will of the driver.</p>
@@ -12475,26 +12475,26 @@ const courseData = [
                     },
                     {
                         id: "lesson-67",
-                        title: "67 Train and metro travel",
+                        title: "67 Cable cars and domestic flights",
                         content: `
-                            <h2>67 The Train Myth, Cable Cars & Domestic Flights</h2>
-                            <p style="font-size: 1.1rem; color: #475569; margin-bottom: 2rem;"><strong>No Rails, Aerial Temples, Weather Delays & The VIP Queue Jump</strong></p>
+                            <h2>67 Cable cars and domestic flights</h2>
+                            <p style="font-size: 1.1rem; color: #475569; margin-bottom: 2rem;"><strong>Cable Cars, Domestic Flights & Weather Delays</strong></p>
                             
-                            <p>Western countries rely heavily on trains and underground metros to connect their cities. In Nepal, the topography makes this impossible. If you ask a local where the train station is, they will think you are joking.</p>
-                            <p>To travel comfortably between major cities like Kathmandu, Pokhara, or Chitwan, you rely on a massive network of small domestic flights. Here is the vocabulary you actually need when you want to skip the highway traffic.</p>
+                            <p>Nepal does have passenger trains: the cross-border Jaynagar–Kurtha line began operating in 2022. This lesson focuses on two other ways to travel: cable cars and domestic flights.</p>
+                            <p>For a longer journey, you may choose a domestic flight instead of the bus. Here is the vocabulary you need when your journey takes you above the road.</p>
 
                             <hr class="section-divider">
 
                             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;">
                                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #6366f1;"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-                                <h3 style="margin: 0;">1. The Missing Trains & The "Cable Car"</h3>
+                                <h3 style="margin: 0;">1. Taking a Cable Car</h3>
                             </div>
-                            <p>While there are no metros, Nepal does have an aerial transport system that people love: the <span class="nepali-font" style="font-weight: bold; color: #4f46e5;">केबुलकार</span> (Cable Car). These are mostly used to reach high-altitude Hindu temples without hiking for two days.</p>
+                            <p>A <span class="nepali-font" style="font-weight: bold; color: #4f46e5;">केबुलकार</span> (Cable Car) carries you up above the ground. Start with two practical questions: how much is the ticket, and how long does the ride take?</p>
 
                             <ul style="list-style-type: none; padding: 0;">
                                 <li style="margin-bottom: 0.75rem;">
                                     <strong><span class="nepali-font">रेल / ट्रेन</span> (Rail / Train)</strong><br>
-                                    <em>Train. (You will almost never use this word in Nepal).</em>
+                                    <em>Train. Keep this word handy when discussing rail travel, including cross-border journeys.</em>
                                 </li>
                                 <li style="margin-bottom: 0.75rem;">
                                     <strong><span class="nepali-font">केबुलकारको टिकट कति हो?</span></strong><br>
@@ -13674,9 +13674,9 @@ const courseData = [
                     },
                     {
                         id: "lesson-77",
-                        title: "77 At the beach",
+                        title: "77 Rivers, lakes, and boating",
                         content: `
-                            <h2>77 The "Beach" Myth, Trishuli Riversides & White-Water</h2>
+                            <h2>77 Rivers, lakes, and boating</h2>
                             <p style="font-size: 1.1rem; color: #475569; margin-bottom: 2rem;"><strong>Sandy Riverbanks, White-Water Rafting, Freezing Himalayan Water & The Riverside Resort</strong></p>
                             
                             <p>In the West, going to the beach means working on your tan and lazily floating in salt water. In Nepal, going to the water means driving down treacherous mountain highways to sit by a roaring river, eat spicy meat, and maybe strap yourself into a raft to fight class-4 rapids.</p>
