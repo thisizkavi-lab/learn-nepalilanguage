@@ -1,7 +1,7 @@
 /* The original Artico CSS remains the design system. These additions only handle
    Devanagari typography, the Nepali-site navigation, and the support controls. */
-.nepali-artico {font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans JP',Arial,sans-serif}
-.nepali-primary,.nepali-artico [lang="ne"] {font-family:'Mukta','Noto Sans Devanagari','Kohinoor Devanagari','Mangal',sans-serif;line-height:1.5;overflow-wrap:break-word;word-break:normal;letter-spacing:0}
+.nepali-artico {font-family:'Hanken Grotesk','Rajdhani','Noto Sans Devanagari','Noto Sans JP',Arial,sans-serif}
+.nepali-artico :is(.nepali-primary,[lang="ne"]) {font-family:'Rajdhani','Noto Sans Devanagari','Kohinoor Devanagari','Mangal',sans-serif;line-height:1.5;overflow-wrap:break-word;word-break:normal;letter-spacing:0}
 .nepali-artico .vlt-term.nepali-primary {font-size:clamp(17px,1.55vw,21px);font-weight:500;line-height:1.5;letter-spacing:0}
 .nepali-artico .vlt-term.nepali-primary.is-nepali-long {font-size:clamp(16px,1.35vw,18px);line-height:1.55}
 .nepali-artico .vlt-card-copy {min-width:0}

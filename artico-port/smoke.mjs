@@ -76,7 +76,7 @@ try{
       const style=await card.locator('.nepali-primary').evaluate(el=>({size:parseFloat(getComputedStyle(el).fontSize),weight:parseInt(getComputedStyle(el).fontWeight),family:getComputedStyle(el).fontFamily}))
       assert(style.size>=16&&style.size<=21,'Oversized Nepali text: '+english+' '+style.size)
       assert.equal(style.weight,500)
-      assert(style.family.includes('Mukta'))
+      assert(style.family.includes('Rajdhani'))
     }
     const clock=cards.filter({hasText:'against the clock'}).first()
     await clock.scrollIntoViewIfNeeded()
@@ -125,6 +125,18 @@ try{
     assert.equal(await page.locator('#sidebar-left').getAttribute('inert'),'')
     assert.equal(await page.frameLocator('#embedded-vocabulary').locator('.aw-mobile-nav').isVisible(),false)
     assert.equal(new URL(page.url()).hash,'#vocabulary')
+  })
+  await check('Reading and writing use approved Yatra One typography',async()=>{
+    await page.setViewportSize({width:1280,height:900})
+    await page.goto(base+'reading.html#library',{waitUntil:'domcontentloaded'})
+    const title=page.locator('.library-story-title').first()
+    await title.waitFor({state:'attached',timeout:30000})
+    assert((await title.evaluate(el=>getComputedStyle(el).fontFamily)).includes('Yatra One'))
+    await page.goto(base+'practice.html',{waitUntil:'domcontentloaded'})
+    const character=page.locator('.char-btn').first()
+    await character.waitFor({state:'visible',timeout:30000})
+    assert((await character.evaluate(el=>getComputedStyle(el).fontFamily)).includes('Yatra One'))
+    assert((await page.locator('#drawer-textarea').evaluate(el=>getComputedStyle(el).fontFamily)).includes('Yatra One'))
   })
   assert.deepEqual(errors,[],'Browser JavaScript errors')
 }finally{

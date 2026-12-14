@@ -22,7 +22,17 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts --prefix .artico-upstream
-      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - name: Install speech tools from signed Ubuntu repositories
+        run: |
+          # Unrelated third-party repositories can block apt update on hosted runners.
+          # Use only the official, signed Ubuntu sources for these Ubuntu packages.
+          if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then
+            apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          else
+            apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list -o Dir::Etc::sourceparts=-)
+          fi
+          sudo apt-get "${apt_sources[@]}" -o Acquire::Retries=3 update
+          sudo apt-get "${apt_sources[@]}" -o Acquire::Retries=3 install -y espeak-ng ffmpeg
       - name: Reuse verified audio from the previous release
         uses: actions/download-artifact@v4
         continue-on-error: true

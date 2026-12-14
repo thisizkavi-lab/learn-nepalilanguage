@@ -1,0 +1,20 @@
+/* Approved Nepali typefaces. Scope to the relevant surfaces, not English UI. */
+[data-nepali-font="yatra"] :is([lang="ne"], [lang="ne-NP"], .nepali-font, .reading-title, .reading-text, .hoverable-word, .library-story-title, .prompt-text-nepali, .drawer-prompt-nepali, .drawer-textarea, .drawer-print-response, .helper-char-btn, .char-btn, .barakhari-base, .practice-char-display, .cell-char) {
+  font-family: 'Yatra One', 'Noto Sans Devanagari', 'Kalimati', sans-serif;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+[data-nepali-font="yatra"] :is(.reading-text, .story-reading .reading-text) {
+  line-height: 2.05;
+}
+[data-nepali-font="yatra"] :is([lang="en"], [lang="ne-Latn"], .roman-sub, .vocab-en) {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+[data-nepali-font="rajdhani"] :is([lang="ne"], [lang="ne-NP"], .nepali-font, .vocab-nepali-anchor, .vocab-row-nepali, .vocab-detail-nepali-hero > span, .vocab-pairing-nepali, .vocab-map-pin-nepali, .vocab-flag-card-nepali, .vocab-number-nepali-word, .vocab-month-nepali, .vocab-family-card-nepali, .vocab-writeon-input, .vocab-number-writeon-input) {
+  font-family: 'Rajdhani', 'Noto Sans Devanagari', 'Kalimati', sans-serif;
+  letter-spacing: normal;
+}
+[data-nepali-font="yatra"] .vocab-np {
+  font-family: 'Yatra One', 'Noto Sans Devanagari', 'Kalimati', sans-serif;
+  font-weight: 400;
+}
