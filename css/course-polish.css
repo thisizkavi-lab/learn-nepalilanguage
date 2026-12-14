@@ -1,0 +1,52 @@
+/* Learn Nepali — scoped, reversible visual polish. Load after existing styles.
+   Intentionally retains brand colors, shell dimensions, routes, content and features. */
+body:has(#main-content-inner) .sidebar-left .nav-links li { margin-block-end: 2px; }
+body:has(#main-content-inner) .sidebar-left .nav-links a {
+  padding: 6px 9px; border-radius: 5px; line-height: 1.45;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+body:has(#main-content-inner) .sidebar-left .nav-links a:hover {
+  background: var(--bg-surface-hover);
+}
+body:has(#main-content-inner) .sidebar-left .nav-links a.active {
+  background: color-mix(in srgb, var(--link-color) 9%, var(--sidebar-bg));
+  font-weight: 600;
+}
+body:has(#main-content-inner) .sidebar-left .nav-subcategory {
+  margin-block-start: 18px; margin-block-end: 7px;
+  line-height: 1.45; padding-inline-start: 9px;
+}
+body:has(#main-content-inner) .sidebar-left .nav-category {
+  gap: 8px; line-height: 1.45;
+}
+body:has(#main-content-inner) .sidebar-left .nav-category svg { flex-shrink: 0; }
+body:has(#main-content-inner) .sidebar-left .lesson-search input {
+  border-radius: 6px; transition: border-color 140ms ease, background-color 140ms ease;
+}
+body:has(#main-content-inner) .sidebar-left .lesson-search input:focus {
+  border-color: var(--link-color); background: var(--bg-color);
+}
+body:has(#main-content-inner):not(.has-vocabulary-view) .content-inner > h1 {
+  margin-block-end: 20px; letter-spacing: -0.025em; text-wrap: balance;
+}
+body:has(#main-content-inner):not(.has-vocabulary-view) .content-inner[lang="ar"] > h1 { letter-spacing: normal; }
+body:has(#main-content-inner):not(.has-vocabulary-view) .content-inner > p {
+  line-height: 1.75; margin-block-end: 16px;
+}
+body:has(#main-content-inner):not(.has-vocabulary-view) .content-inner > h2 { line-height: 1.35; }
+body:has(#main-content-inner):not(.has-vocabulary-view) .content-inner > h3 { line-height: 1.4; }
+body:has(#main-content-inner):not(.has-vocabulary-view) .content-inner > .section-divider { margin-block: 36px; }
+body:has(#main-content-inner) .toc-links a { line-height: 1.5; transition: color 140ms ease, border-color 140ms ease; }
+body:has(#main-content-inner) .topbar-right .icon-link { min-height: 34px; border-radius: 5px; }
+body:has(#main-content-inner) .topbar :is(a, button):focus-visible { outline-color: white; }
+@media (max-width: 600px) {
+  body:has(#main-content-inner):not(.has-vocabulary-view) .content-inner > h1 { margin-block-end: 14px; }
+  body:has(#main-content-inner):not(.has-vocabulary-view) .content-inner > p { line-height: 1.7; }
+  body:has(#main-content-inner):not(.has-vocabulary-view) .content-inner > .section-divider { margin-block: 28px; }
+  body:has(#main-content-inner) .sidebar-left .nav-links a { padding-block: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#main-content-inner) .sidebar-left .nav-links a,
+  body:has(#main-content-inner) .sidebar-left .lesson-search input,
+  body:has(#main-content-inner) .toc-links a { transition: none; }
+}
