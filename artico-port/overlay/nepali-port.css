@@ -1,8 +1,13 @@
 /* The original Artico CSS remains the design system. These additions only handle
    Devanagari typography, the Nepali-site navigation, and the support controls. */
 .nepali-artico {font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans JP',Arial,sans-serif}
-.nepali-primary,.nepali-artico [lang="ne"] {font-family:'Noto Sans Devanagari','Mangal','Kohinoor Devanagari',sans-serif;line-height:1.55;overflow-wrap:anywhere}
-.nepali-artico .vlt-term.nepali-primary {font-size:clamp(20px,2.1vw,27px);font-weight:700;letter-spacing:0}
+.nepali-primary,.nepali-artico [lang="ne"] {font-family:'Mukta','Noto Sans Devanagari','Kohinoor Devanagari','Mangal',sans-serif;line-height:1.5;overflow-wrap:break-word;word-break:normal;letter-spacing:0}
+.nepali-artico .vlt-term.nepali-primary {font-size:clamp(17px,1.55vw,21px);font-weight:500;line-height:1.5;letter-spacing:0}
+.nepali-artico .vlt-term.nepali-primary.is-nepali-long {font-size:clamp(16px,1.35vw,18px);line-height:1.55}
+.nepali-artico .vlt-card-copy {min-width:0}
+.nepali-artico .vlt-card-copy .nepali-primary {max-width:100%}
+.nepali-artico .vlt-visual:has(img[data-visual-failed]) {display:none}
+.nepali-artico .vlt-hero-preview:has(img[data-visual-failed]) {display:none}
 .nepali-artico .vlt-card-copy .nepali-support {font-size:13px;color:#66758b}
 .nepali-artico .nepali-roman {display:block;font:400 12px/1.5 'Hanken Grotesk',sans-serif;color:#65748a}
 .nepali-pending {font:500 13px/1.5 sans-serif;color:#66758b}

@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
         vocabFrame.title = ui('vocabularyLibrary', 'Vocabulary Library');
         const source = new URL('vocab/index.html', window.location.href);
         source.searchParams.set('embedded', '1');
-        source.searchParams.set('v', 'integrated-1');
+        source.searchParams.set('v', 'integrated-2');
         source.searchParams.set('learn', locale());
         source.searchParams.set('theme', document.documentElement.dataset.theme || 'light');
         source.hash = '/lesson/146/study' + (topic ? '/' + String(topic).padStart(2, '0') : '');

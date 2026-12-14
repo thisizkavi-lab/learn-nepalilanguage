@@ -196,7 +196,7 @@ await fs.writeFile(path.join(publicDir,'vocabulary-coverage.json'),JSON.stringif
 await fs.copyFile(path.join(web,'RecordedVocabularyButton.jsx'),path.join(web,'EnglishRecordingButton.jsx'))
 const overlay=path.join(project,'artico-port','overlay')
 for(const file of await fs.readdir(overlay)){
-  const dest=file==='nepali-main.jsx'?path.join(artico,'src',file):path.join(web,file)
+  const dest=file==='nepali-main.jsx'?path.join(artico,'src',file):file==='nepali-vector-registry.js'?path.join(web,'vocab-svg','registry.js'):path.join(web,file)
   let content=await fs.readFile(path.join(overlay,file),'utf8')
   if(file==='Vocabulary.jsx'){
     content=content.replace("import { useLanguage } from './Language'\n",'').replace('const { language } = useLanguage()','const { language } = useNepaliPreferences()')
@@ -207,7 +207,7 @@ for(const file of await fs.readdir(overlay)){
   }
   await fs.writeFile(dest,content)
 }
-await fs.writeFile(path.join(artico,'index.html'), '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learn Nepali · Vocabulary</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet"></head><body><div id="root"></div><script type="module" src="/src/nepali-main.jsx"></script></body></html>')
+await fs.writeFile(path.join(artico,'index.html'), '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learn Nepali · Vocabulary</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Mukta:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet"></head><body><div id="root"></div><script type="module" src="/src/nepali-main.jsx"></script></body></html>')
 await fs.writeFile(path.join(artico,'vite.nepali.config.mjs'),"import {defineConfig} from 'vite';import react from '@vitejs/plugin-react';export default defineConfig({base:"+JSON.stringify(base)+",publicDir:"+JSON.stringify(publicDir)+",plugins:[react()],build:{outDir:"+JSON.stringify(out)+",emptyOutDir:true}})")
 await fs.mkdir(site,{recursive:true})
 const vite=await run(process.execPath,[path.join(artico,'node_modules/vite/bin/vite.js'),'build','--config','vite.nepali.config.mjs'],{cwd:artico,maxBuffer:20*1024*1024})

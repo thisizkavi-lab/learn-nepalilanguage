@@ -12,11 +12,12 @@ export const supportTopic = (topic, japanese) => japanese ? topic.ja : topic.top
 const Prefs = createContext({language:'en', audioLanguage:'ne', roman:false})
 export const useNepaliPreferences = () => useContext(Prefs)
 export function NepaliPreferences({value,children}) {return <Prefs.Provider value={value}>{children}</Prefs.Provider>}
+const longTerm = value => Array.from(value || '').length > 42 || /\s\/\s/.test(value || '')
 export function NepaliTerm({term, lesson, className='', showRoman=false}) {
   const {roman}=useNepaliPreferences()
   const entry=nepaliEntry(term,lesson)
   return entry?.ne
-    ? <strong className={className+' nepali-primary'} lang="ne" dir="ltr">{entry.ne}
+    ? <strong className={className+' nepali-primary'+(longTerm(entry.ne)?' is-nepali-long':'')} lang="ne" dir="ltr">{entry.ne}
         {roman && showRoman && entry.roman && <small className="nepali-roman" lang="ne-Latn">{entry.roman}</small>}
       </strong>
     : <span className={className+' nepali-pending'} lang="en">Nepali translation pending</span>
@@ -44,7 +45,7 @@ export function NepaliExtras({lesson,japanese}) {
       <button type="button" aria-pressed={practice} onClick={()=>{setPractice(true);setRevealed(new Set())}}>Practice</button>
     </div><div className="vlt-grid">{rows.map(row=>{
       const open=!practice||revealed.has(row.id)
-      const label=<><span className="vlt-card-copy">{open?<strong className="vlt-term nepali-primary" lang="ne">{row.ne}</strong>:<span className="vlt-hidden-term">Tap to reveal</span>}
+      const label=<><span className="vlt-card-copy">{open?<strong className={'vlt-term nepali-primary'+(longTerm(row.ne)?' is-nepali-long':'')} lang="ne">{row.ne}</strong>:<span className="vlt-hidden-term">Tap to reveal</span>}
         <SupportMeaning term={row.term} lesson={lesson} japanese={japanese} className="vlt-meaning"/>
         {open&&row.note&&<span className="vlt-source-note">{row.note}</span>}</span></>
       return <div className="vlt-recall-container" key={row.id}>

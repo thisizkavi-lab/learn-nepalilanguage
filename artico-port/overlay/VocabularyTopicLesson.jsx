@@ -202,7 +202,8 @@ function Visual({visual, practice, japanese}) {
   if (visual?.type === 'body-art') return <VocabularyBodyArt term={visual.term} />
   if (!visual || (visual.type !== 'png' && visual.type !== 'library-png')) return null
   return <img className={'vlt-png' + (visual.type === 'library-png' ? ' vlt-library-png' : '')}
-    src={visual.src} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+    src={visual.src} alt="" aria-hidden="true" loading="lazy" decoding="async"
+    onError={event=>event.currentTarget.setAttribute('data-visual-failed','')} />
 }
 
 
