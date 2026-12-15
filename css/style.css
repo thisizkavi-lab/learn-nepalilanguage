@@ -253,24 +253,60 @@ a:hover {
 }
 
 .nepali-font.nepali-audio-playable {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28em;
     cursor: pointer;
-    text-decoration: underline dotted color-mix(in srgb, var(--link-color) 55%, transparent);
-    text-underline-offset: 4px;
-    text-decoration-thickness: 1.5px;
-    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    transition: color 0.15s ease;
+}
+
+.nepali-audio-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--link-color);
+    opacity: 0.6;
+    transform: translateY(-0.04em);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    flex-shrink: 0;
 }
 
 .nepali-font.nepali-audio-playable:hover,
 .nepali-font.nepali-audio-playable:focus-visible {
     color: var(--link-color);
-    text-decoration-color: var(--link-color);
     outline: none;
+}
+
+.nepali-font.nepali-audio-playable:hover .nepali-audio-icon,
+.nepali-font.nepali-audio-playable:focus-visible .nepali-audio-icon {
+    opacity: 1;
+    transform: translateY(-0.04em) scale(1.08);
 }
 
 .nepali-font.nepali-audio-playable.is-playing {
     color: var(--link-color);
-    text-decoration: underline solid var(--link-color);
-    text-underline-offset: 4px;
+}
+
+.nepali-font.nepali-audio-playable.is-playing .nepali-audio-icon {
+    opacity: 1;
+    animation: nepaliAudioPulse 0.9s ease-in-out infinite;
+}
+
+@keyframes nepaliAudioPulse {
+    0%, 100% {
+        transform: translateY(-0.04em) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-0.04em) scale(1.16);
+        opacity: 0.72;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nepali-font.nepali-audio-playable.is-playing .nepali-audio-icon {
+        animation: none;
+    }
 }
 
 /* Topbar */
