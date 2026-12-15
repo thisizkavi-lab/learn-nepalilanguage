@@ -385,6 +385,11 @@ document.addEventListener('DOMContentLoaded', () => {
             firstBodyElement.remove();
         }
 
+        // Attach lesson audio playback if recordings exist for this lesson
+        if (window.LessonAudio && typeof window.LessonAudio.attach === 'function') {
+            window.LessonAudio.attach(mainContentInner, lesson.id);
+        }
+
         // Render TOC
         renderTOC(lesson.id);
 
