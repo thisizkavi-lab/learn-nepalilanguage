@@ -51,6 +51,19 @@ for(const [name,framing] of Object.entries(historyFraming)){
   historyData=historyData.replace(oldRef,'src="'+relative+'.png"')
 }
 await fs.writeFile(historyDataFile,historyData)
+// Fingerprint the two assets responsible for history presentation. Static
+// query strings otherwise let an existing browser keep pre-conversion data
+// and the previous stylesheet even after a successful Pages deployment.
+const historyIndexFile=path.join(site,'index.html')
+let historyIndex=await fs.readFile(historyIndexFile,'utf8')
+for(const asset of ['js/data.js','css/style.css']){
+  const version=createHash('sha256').update(await fs.readFile(path.join(site,asset))).digest('hex').slice(0,16)
+  const pattern=new RegExp('(["\\\'])'+asset.replaceAll('.','\\.')+'\\?v=[^"\\\']+\\1','g')
+  const matches=[...historyIndex.matchAll(pattern)]
+  assert(matches.length===1,'Expected one versioned reference to '+asset)
+  historyIndex=historyIndex.replace(pattern,(_,quote)=>quote+asset+'?v='+version+quote)
+}
+await fs.writeFile(historyIndexFile,historyIndex)
 // The authored illustrations are already native landscape PNGs. Never run
 // them through the legacy crop/pad pipeline.
 for(const name of ['king_mahendra_illustration','prithvi_narayan_shah_unification_illustration']){
