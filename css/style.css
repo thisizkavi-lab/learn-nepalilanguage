@@ -1090,6 +1090,7 @@ body,
     }
 
     /* Hide text links from topbar */
+    .topbar-right .icon-link[href="shadowing.html"],
     .topbar-right .icon-link[href="practice.html"],
     .topbar-right .icon-link[href="reading.html"] {
         display: none;
@@ -1433,4 +1434,30 @@ body,
     .history-illustration figcaption {
         font-size: 0.76rem;
     }
+}
+
+/* Direct Shadowing Lab CTA on numbered lessons */
+.lesson-shadowing-cta {
+    margin: 0.75rem 0 1.4rem;
+}
+
+.lesson-shadowing-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--link-color) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--link-color) 28%, transparent);
+    color: var(--link-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.lesson-shadowing-btn:hover {
+    background: color-mix(in srgb, var(--link-color) 18%, transparent);
+    text-decoration: none;
+    transform: translateY(-1px);
 }

@@ -390,6 +390,25 @@ document.addEventListener('DOMContentLoaded', () => {
             window.LessonAudio.attach(mainContentInner, lesson.id);
         }
 
+        // Add direct Shadowing Lab CTA on numbered lessons (lesson-01 .. lesson-96)
+        if (/^lesson-\d+$/.test(lesson.id)) {
+            const h1 = mainContentInner.querySelector('h1');
+            if (h1 && !mainContentInner.querySelector('.lesson-shadowing-cta')) {
+                const cta = document.createElement('div');
+                cta.className = 'lesson-shadowing-cta';
+                cta.innerHTML =
+                    `<a href="shadowing.html#${lesson.id}" class="lesson-shadowing-btn">` +
+                    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                    '<path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>' +
+                    '<path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>' +
+                    '</svg>' +
+                    '<span>Practice in Shadowing Lab</span>' +
+                    '<span aria-hidden="true">→</span>' +
+                    '</a>';
+                h1.insertAdjacentElement('afterend', cta);
+            }
+        }
+
         // Render TOC
         renderTOC(lesson.id);
 

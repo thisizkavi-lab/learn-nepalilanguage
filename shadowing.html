@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadowing Lab · Learn Nepali</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=9">
+    <link rel="stylesheet" href="css/shadowing.css?v=2">
+    <script>
+        (function () {
+            var t = 'light';
+            try { t = localStorage.getItem('nepali-theme'); } catch (_) {}
+            document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        })();
+    </script>
+</head>
+
+<body class="shadowing-body">
+    <a class="skip-link" href="#shadowing-main">Skip to shadowing lab</a>
+
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <button id="shadowing-menu-toggle" class="menu-toggle" aria-label="Toggle lesson menu"
+                aria-controls="shadowing-sidebar" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <a href="index.html" class="logo" aria-label="Learn Nepali home">
+                <img class="brand-logo-image brand-logo-base" src="assets/learn-nepali-logo.png?v=3" alt="Learn Nepali">
+                <img class="brand-logo-image brand-logo-contrast" src="assets/learn-nepali-logo.png?v=3" alt="" aria-hidden="true">
+            </a>
+            <span class="topbar-section-badge">Shadowing Lab</span>
+        </div>
+        <div class="topbar-right">
+            <a href="index.html" class="icon-link topbar-nav-text">Lessons</a>
+            <a href="shadowing.html" class="icon-link topbar-nav-text is-active" aria-current="page">Shadowing</a>
+            <a href="practice.html" class="icon-link topbar-nav-text">Writing</a>
+            <a href="reading.html" class="icon-link topbar-nav-text">Reading</a>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="shadowing-shell">
+        <div class="sidebar-backdrop" id="shadowing-backdrop"></div>
+
+        <!-- Left Lesson Sidebar -->
+        <aside class="shadowing-sidebar" id="shadowing-sidebar" aria-label="Shadowing lessons">
+            <div class="shadowing-sidebar-top">
+                <div class="shadowing-sidebar-mobile-links">
+                    <a href="index.html">Lessons</a>
+                    <a href="practice.html">Writing</a>
+                    <a href="reading.html">Reading</a>
+                </div>
+
+                <div class="shadowing-sidebar-stats" id="global-progress-card">
+                    <div class="stats-row">
+                        <span class="stats-label">Mastered phrases</span>
+                        <strong class="stats-value" id="global-mastered-count">0 / 0</strong>
+                    </div>
+                    <div class="stats-bar">
+                        <div class="stats-bar-fill" id="global-mastered-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="shadowing-sidebar-quick">
+                    <button type="button" class="quick-nav-btn" id="open-saved-deck-btn">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <span>Saved phrases</span>
+                        <span class="quick-nav-count" id="sidebar-saved-count">0</span>
+                    </button>
+                </div>
+
+                <div class="shadowing-sidebar-search">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="lesson-filter-input" placeholder="Find lesson (e.g. 01, family)" autocomplete="off"
+                        aria-label="Filter lessons">
+                </div>
+            </div>
+
+            <nav class="shadowing-lesson-nav" id="shadowing-lesson-nav" aria-label="Lessons 01 to 96"></nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="shadowing-main" id="shadowing-main" tabindex="-1">
+            <div class="shadowing-container">
+                <!-- Breadcrumb -->
+                <div class="shadowing-breadcrumb" id="shadowing-breadcrumb">
+                    <span>Shadowing Lab</span>
+                    <span class="crumb-sep">/</span>
+                    <span id="crumb-category">Foundation</span>
+                    <span class="crumb-sep">/</span>
+                    <strong id="crumb-lesson">Lesson 01</strong>
+                </div>
+
+                <!-- Hero Card (Artico-inspired) -->
+                <section class="shadowing-hero" aria-labelledby="hero-lesson-title">
+                    <div class="shadowing-hero-copy">
+                        <h1 id="hero-lesson-title">Loading lesson…</h1>
+                        <p id="hero-lesson-subtitle">Listen to natural Kathmandu Nepali audio, shadow out loud, and rate your comfort.</p>
+                        <div class="shadowing-hero-meta" id="hero-lesson-meta"></div>
+                    </div>
+                    <div class="shadowing-hero-art" aria-hidden="true">
+                        <svg viewBox="0 0 120 96" width="112" height="90" fill="none">
+                            <circle cx="62" cy="48" r="40" fill="currentColor" opacity="0.08"></circle>
+                            <path d="M32 52a28 28 0 0 1 56 0" stroke="var(--shad-accent)" stroke-width="4.5" stroke-linecap="round"></path>
+                            <rect x="25" y="49" width="13" height="24" rx="6.5" fill="var(--shad-accent)"></rect>
+                            <rect x="82" y="49" width="13" height="24" rx="6.5" fill="var(--shad-accent)"></rect>
+                            <path d="M51 58c2.2-6 5.5-9 9-9s6.8 3 9 9" stroke="var(--shad-amber)" stroke-width="3.2" stroke-linecap="round"></path>
+                            <path d="M55 66c1.5-3.5 3.3-5 5-5s3.5 1.5 5 5" stroke="var(--shad-green)" stroke-width="3.2" stroke-linecap="round"></path>
+                            <circle cx="60" cy="40" r="4" fill="var(--shad-accent)"></circle>
+                        </svg>
+                    </div>
+                </section>
+
+                <!-- Study / Practice Segmented Tabs (Artico-style) -->
+                <div class="shadowing-mode-tabs">
+                    <div class="mode-tab-group" role="tablist" aria-label="Lesson mode">
+                        <a href="index.html#lesson-01" class="mode-tab-pill" id="study-lesson-link">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                            </svg>
+                            <span>Study</span>
+                        </a>
+                        <button type="button" class="mode-tab-pill is-active" id="practice-tab-btn" aria-selected="true">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                            </svg>
+                            <span>Practice</span>
+                        </button>
+                    </div>
+                    <div class="mode-tab-hint" id="mode-tab-hint">
+                        Shortcuts: <kbd>Space</kbd> listen · <kbd>L</kbd> loop · <kbd>←</kbd><kbd>→</kbd> step
+                    </div>
+                </div>
+
+                <!-- VIEW 1: Expression Picker -->
+                <section class="picker-panel" id="picker-view" aria-labelledby="picker-heading">
+                    <div class="picker-header">
+                        <h2 id="picker-heading">Choose expressions to practice</h2>
+                        <button type="button" class="btn-primary-pill" id="start-practice-btn">
+                            <span>Practice selected</span>
+                            <span class="btn-count-badge" id="selected-count-badge">0</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
+
+                    <div class="picker-toolbar">
+                        <div class="picker-filter-pills" role="group" aria-label="Filter expressions">
+                            <button type="button" class="filter-pill is-active" data-filter="essential" id="filter-essential-btn">
+                                Essential <span id="count-essential">0</span>
+                            </button>
+                            <button type="button" class="filter-pill" data-filter="all" id="filter-all-btn">
+                                All <span id="count-all">0</span>
+                            </button>
+                            <button type="button" class="filter-pill" data-filter="needs" id="filter-needs-btn">
+                                Needs practice <span id="count-needs">0</span>
+                            </button>
+                            <button type="button" class="filter-pill" data-filter="saved" id="filter-saved-btn">
+                                Saved <span id="count-saved">0</span>
+                            </button>
+                        </div>
+
+                        <div class="picker-toolbar-right">
+                            <div class="phrase-search-box">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                <input type="search" id="phrase-filter-input" placeholder="Filter phrases..." autocomplete="off"
+                                    aria-label="Filter phrases in this lesson">
+                            </div>
+                            <button type="button" class="text-action-btn" id="select-all-btn">Select all</button>
+                            <button type="button" class="text-action-btn" id="clear-all-btn">Clear all</button>
+                        </div>
+                    </div>
+
+                    <div class="expression-grid" id="expression-grid"></div>
+                    <div class="picker-empty" id="picker-empty" hidden>
+                        <p id="picker-empty-msg">No phrases match this filter.</p>
+                        <button type="button" class="btn-secondary" id="picker-reset-btn">Show all phrases</button>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: Active Shadowing Session -->
+                <section class="session-panel" id="session-view" hidden aria-label="Active shadowing session">
+                    <div class="session-topbar">
+                        <button type="button" class="session-back-link" id="back-to-picker-btn">
+                            <span aria-hidden="true">←</span> Change expressions
+                        </button>
+                        <span class="session-counter" id="session-counter">1 / 8</span>
+                    </div>
+
+                    <div class="session-progress-track">
+                        <div class="session-progress-fill" id="session-progress-fill" style="width: 12.5%"></div>
+                    </div>
+
+                    <div class="practice-card" id="practice-card">
+                        <div class="practice-card-top">
+                            <div class="card-visibility-toggles">
+                                <button type="button" class="card-toggle-pill" id="toggle-nepali-btn" aria-pressed="false">
+                                    Hide Nepali
+                                </button>
+                                <button type="button" class="card-toggle-pill" id="toggle-english-btn" aria-pressed="false">
+                                    Hide English
+                                </button>
+                            </div>
+                            <button type="button" class="card-save-btn" id="card-save-btn" aria-pressed="false">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                                <span id="card-save-label">Save</span>
+                            </button>
+                        </div>
+
+                        <div class="practice-card-body">
+                            <div class="shadow-cue-pill" id="shadow-cue-pill" hidden>
+                                <span class="cue-dot"></span>
+                                <span id="shadow-cue-text">Listening…</span>
+                            </div>
+
+                            <div class="card-nepali-wrap" id="card-nepali-wrap">
+                                <div class="card-nepali-text nepali-font" id="card-nepali-text" lang="ne">के छ?</div>
+                            </div>
+
+                            <div class="card-support-wrap" id="card-support-wrap">
+                                <div class="card-roman-text" id="card-roman-text">Ke cha?</div>
+                                <div class="card-english-text" id="card-english-text">What’s up? / How are things?</div>
+                            </div>
+
+                            <div class="card-hidden-placeholder" id="card-hidden-placeholder" hidden>
+                                Listening mode — tap <strong>Show Nepali</strong> to reveal the script
+                            </div>
+
+                            <!-- Primary Audio Controls (Artico layout) -->
+                            <div class="practice-controls">
+                                <button type="button" class="ctrl-btn ctrl-btn-play" id="btn-listen">
+                                    <svg class="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                                    </svg>
+                                    <svg class="icon-stop" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                                        <rect x="5" y="5" width="14" height="14" rx="2"></rect>
+                                    </svg>
+                                    <span id="btn-listen-label">Listen</span>
+                                </button>
+
+                                <button type="button" class="ctrl-btn ctrl-btn-secondary" id="btn-loop" aria-pressed="false"
+                                    title="Plays clip, pauses for you to repeat aloud, and repeats">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="17 1 21 5 17 9"></polyline>
+                                        <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                                        <polyline points="7 23 3 19 7 15"></polyline>
+                                        <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                                    </svg>
+                                    <span>Loop</span>
+                                </button>
+
+                                <div class="speed-control-wrap">
+                                    <button type="button" class="ctrl-btn ctrl-btn-secondary" id="btn-speed"
+                                        aria-expanded="false" aria-controls="speed-popover">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
+                                            <path d="M12 12l3 -2"></path>
+                                            <path d="M12 7v-2"></path>
+                                        </svg>
+                                        <span id="speed-btn-label">1.00x</span>
+                                        <svg class="chevron-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polyline points="6 9 12 15 18 9"></polyline>
+                                        </svg>
+                                    </button>
+
+                                    <div class="speed-popover" id="speed-popover" hidden role="dialog" aria-label="Playback speed">
+                                        <div class="speed-popover-header">
+                                            <span class="speed-title">Speed</span>
+                                            <strong class="speed-readout" id="speed-readout">1.00x</strong>
+                                            <button type="button" class="speed-reset-btn" id="speed-reset-btn">Reset</button>
+                                        </div>
+                                        <div class="speed-slider-row">
+                                            <button type="button" class="speed-step-btn" id="speed-minus-btn" aria-label="Decrease speed">−</button>
+                                            <input type="range" id="speed-slider" min="0.5" max="1.5" step="0.05" value="1"
+                                                aria-label="Audio playback speed">
+                                            <button type="button" class="speed-step-btn" id="speed-plus-btn" aria-label="Increase speed">+</button>
+                                        </div>
+                                        <div class="speed-presets">
+                                            <button type="button" class="speed-preset-btn" data-speed="0.75">0.75×</button>
+                                            <button type="button" class="speed-preset-btn is-active" data-speed="1">1.00×</button>
+                                            <button type="button" class="speed-preset-btn" data-speed="1.25">1.25×</button>
+                                            <button type="button" class="speed-preset-btn" data-speed="1.5">1.50×</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="ctrl-btn ctrl-btn-secondary" id="btn-record"
+                                    title="Record your voice to compare with the native audio">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                                    </svg>
+                                    <span id="btn-record-label">Record</span>
+                                </button>
+
+                                <button type="button" class="ctrl-btn ctrl-btn-playback" id="btn-play-mine" hidden
+                                    title="Play your recorded attempt">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                                    </svg>
+                                    <span>My voice</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="practice-card-divider"></div>
+
+                        <!-- Self-Assessment Rating Row (Exact Artico 3-tier pills) -->
+                        <div class="rating-row" role="group" aria-label="Rate how comfortable this phrase felt">
+                            <button type="button" class="rating-pill rating-needs" data-rating="needs">
+                                <span class="rating-dot dot-amber"></span>
+                                <span>Needs practice</span>
+                            </button>
+                            <button type="button" class="rating-pill rating-closer" data-rating="closer">
+                                <span class="rating-dot dot-blue"></span>
+                                <span>Getting closer</span>
+                            </button>
+                            <button type="button" class="rating-pill rating-easy" data-rating="easy">
+                                <span class="rating-dot dot-green"></span>
+                                <span>Easy to say</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Session Previous / Next -->
+                    <div class="session-footer-nav">
+                        <button type="button" class="session-nav-btn btn-prev" id="btn-prev-card" disabled>
+                            <span aria-hidden="true">←</span> Previous
+                        </button>
+                        <button type="button" class="session-nav-btn btn-next" id="btn-next-card">
+                            Next <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- VIEW 3: Session Complete Summary -->
+                <section class="summary-panel" id="summary-view" hidden aria-labelledby="summary-title">
+                    <div class="summary-card">
+                        <div class="summary-badge">Session complete</div>
+                        <h2 id="summary-title">Nice shadowing work!</h2>
+                        <p class="summary-subtitle" id="summary-subtitle">You practiced 8 expressions in this lesson.</p>
+
+                        <div class="summary-stats-grid">
+                            <div class="summary-stat stat-easy">
+                                <strong id="sum-easy">0</strong>
+                                <span><i class="rating-dot dot-green"></i> Easy to say</span>
+                            </div>
+                            <div class="summary-stat stat-closer">
+                                <strong id="sum-closer">0</strong>
+                                <span><i class="rating-dot dot-blue"></i> Getting closer</span>
+                            </div>
+                            <div class="summary-stat stat-needs">
+                                <strong id="sum-needs">0</strong>
+                                <span><i class="rating-dot dot-amber"></i> Needs practice</span>
+                            </div>
+                        </div>
+
+                        <div class="summary-actions">
+                            <button type="button" class="btn-primary-pill" id="summary-retry-needs-btn" hidden>
+                                Retry “Needs practice” →
+                            </button>
+                            <button type="button" class="btn-secondary" id="summary-again-btn">Practice again</button>
+                            <button type="button" class="btn-secondary" id="summary-picker-btn">Change expressions</button>
+                            <button type="button" class="btn-primary-pill" id="summary-next-lesson-btn">Next lesson →</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bottom Lesson Stepper (Artico-style) -->
+                <nav class="lesson-stepper" id="lesson-stepper" aria-label="Lesson navigation">
+                    <a href="#" class="stepper-link stepper-prev" id="stepper-prev">
+                        <span class="stepper-arrow" aria-hidden="true">‹</span>
+                        <span class="stepper-copy">
+                            <small>Previous lesson</small>
+                            <strong id="stepper-prev-title">—</strong>
+                        </span>
+                    </a>
+                    <a href="#" class="stepper-link stepper-next" id="stepper-next">
+                        <span class="stepper-copy">
+                            <small>Next lesson</small>
+                            <strong id="stepper-next-title">—</strong>
+                        </span>
+                        <span class="stepper-arrow" aria-hidden="true">›</span>
+                    </a>
+                </nav>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/data.js?v=11"></script>
+    <script src="js/lesson-audio-manifest.js?v=1"></script>
+    <script src="js/lesson-audio.js?v=9"></script>
+    <script src="js/shadowing.js?v=1"></script>
+</body>
+
+</html>
