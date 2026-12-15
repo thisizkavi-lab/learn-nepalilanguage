@@ -18,3 +18,18 @@
   font-family: 'Yatra One', 'Noto Sans Devanagari', 'Kalimati', sans-serif;
   font-weight: 400;
 }
+
+/* Handwriting model: the picker, printed tracing sheet and writing prompts
+   share the same natural Devanagari forms. Keep Latin interface text unchanged. */
+[data-nepali-font="kalam"] :is([lang="ne"], [lang="ne-NP"], .nepali-font, .char-btn, .barakhari-base, .practice-char-display, .cell-char, .empty-icon, .helper-char-btn, .prompt-text-nepali, .drawer-prompt-nepali, .drawer-textarea, .drawer-print-response) {
+  font-family: 'Kalam', 'Noto Sans Devanagari', 'Kalimati', sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: normal;
+}
+[data-nepali-font="kalam"] :is(.char-btn, .barakhari-base, .cell-char, .helper-char-btn) {
+  line-height: 1.35;
+}
+[data-nepali-font="kalam"] :is(.drawer-textarea, .drawer-print-response) {
+  line-height: 1.8;
+}
