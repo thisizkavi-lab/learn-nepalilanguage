@@ -20,6 +20,41 @@ const norm=x=>String(x??'').normalize('NFKC').toLocaleLowerCase('en').replace(/[
 const code=(lesson,term)=>lesson+':'+norm(term)
 const readJSON=async p=>JSON.parse(await fs.readFile(p,'utf8'))
 const assert=(condition,message)=>{if(!condition)throw new Error(message)}
+// Produce real, consistently framed landscape PNGs for the history chapter.
+// Keep original source photos/illustrations and their attribution intact.
+const historyFraming = {
+  prehistoric_village_by_the_mountain_river: 0.75,
+  manjushri_drains_the_kathmandu_valley_lake: 0.23,
+  ancient_kathmandu_market_square: 0.65,
+  malla_era_kathmandu_courtyard_festival: 0.55,
+  prithvi_narayan_shah_overlooks_kathmandu_valley: 0.18,
+  jung_bahadur_rana: 'portrait',
+  king_mahendra: 'portrait',
+  jana_andolan_1990: 0.45,
+  nepal_united_for_democracy: 0.72,
+  modern_kathmandu_street: 0.53,
+}
+const historyDataFile=path.join(site,'js/data.js')
+let historyData=await fs.readFile(historyDataFile,'utf8')
+for(const [name,framing] of Object.entries(historyFraming)){
+  const relative='assets/history/'+name
+  const source=path.join(site,relative+'.webp')
+  const target=path.join(site,relative+'.png')
+  // Preserve the entire original historical portraits; crop scenes with
+  // individually chosen focal points rather than cutting every image centrally.
+  const filter=framing==='portrait'
+    ? 'format=rgb24,scale=900:600:force_original_aspect_ratio=decrease:flags=lanczos,pad=900:600:(ow-iw)/2:(oh-ih)/2:color=0xece8e1,setsar=1'
+    : "format=rgb24,crop=w='min(iw,ih*1.5)':h='min(ih,iw/1.5)':x='(iw-ow)/2':y='(ih-oh)*"+framing+"':exact=1,scale=900:600:flags=lanczos,setsar=1"
+  await run('ffmpeg',['-hide_banner','-loglevel','error','-y','-threads','1','-i',source,'-vf',filter,'-frames:v','1','-threads','1',target])
+  const png=await fs.readFile(target)
+  assert(png.subarray(0,8).toString('hex')==='89504e470d0a1a0a' && png.readUInt32BE(16)===900 && png.readUInt32BE(20)===600,'Invalid landscape PNG: '+name)
+  const oldRef='src="'+relative+'.webp"'
+  assert(historyData.split(oldRef).length===2,'Expected exactly one history image: '+name)
+  historyData=historyData.replace(oldRef,'src="'+relative+'.png"')
+}
+await fs.writeFile(historyDataFile,historyData)
+console.log('Generated 10 landscape history PNGs (900 x 600)')
+
 const digest=value=>createHash('sha256').update(value).digest('hex').slice(0,32)
 const validNepali=value=>typeof value==='string'&&/[\u0900-\u097F]/u.test(value)
 const tidy=x=>typeof x==='string'?x.trim():''
