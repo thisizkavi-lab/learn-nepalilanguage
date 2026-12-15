@@ -1,14 +1,50 @@
 /**
  * Lesson Audio Controller
- * Binds curated native-style Nepali MP3 recordings directly onto existing
- * .nepali-font phrase elements with a subtle inline speaker icon.
+ * Binds curated native-style Nepali MP3 recordings onto playable lesson phrases,
+ * script alphabet cards, and the 36x12 Barakhari matrix.
  *
  * To scale to additional lessons, add a new lessonId block to
  * LESSON_AUDIO_MANIFEST and drop the corresponding MP3 files into
  * assets/audio/<lessonId>/.
  */
 (function () {
+    const VOWELS = ['अ', 'आ', 'इ', 'ई', 'उ', 'ऊ', 'ऋ', 'ए', 'ऐ', 'ओ', 'औ', 'अं', 'अः'];
+    const CONSONANTS = [
+        'क', 'ख', 'ग', 'घ', 'ङ', 'च', 'छ', 'ज', 'झ', 'ञ',
+        'ट', 'ठ', 'ड', 'ढ', 'ण', 'त', 'थ', 'द', 'ध', 'न',
+        'प', 'फ', 'ब', 'भ', 'म', 'य', 'र', 'ल', 'व',
+        'श', 'ष', 'स', 'ह', 'क्ष', 'त्र', 'ज्ञ'
+    ];
+    const MATRAS = ['', 'ा', 'ि', 'ी', 'ु', 'ू', 'े', 'ै', 'ो', 'ौ', 'ं', 'ः'];
+
+    function pad2(n) {
+        return String(n).padStart(2, '0');
+    }
+
+    function buildScriptMap() {
+        const map = {
+            'नेपाल': 'assets/audio/script/extras/nepal.mp3',
+            'क्य': 'assets/audio/script/extras/kya.mp3',
+            'अँ': 'assets/audio/script/extras/am_chandra.mp3',
+            'कृषि': 'assets/audio/script/extras/krishi.mp3',
+            'क्र': 'assets/audio/script/extras/kra.mp3'
+        };
+        VOWELS.forEach((v, i) => {
+            map[v] = `assets/audio/script/vowels/v${pad2(i)}.mp3`;
+        });
+        CONSONANTS.forEach((c, r) => {
+            MATRAS.forEach((m, col) => {
+                map[c + m] = `assets/audio/script/barakhari/r${pad2(r)}_c${pad2(col)}.mp3`;
+            });
+        });
+        return map;
+    }
+
+    const SCRIPT_AUDIO_MAP = buildScriptMap();
+
     const LESSON_AUDIO_MANIFEST = {
+        'script-basics': SCRIPT_AUDIO_MAP,
+        'barakhari-matrix': SCRIPT_AUDIO_MAP,
         'lesson-01': {
             'के छ?': 'assets/audio/lesson-01/ke-cha.mp3',
             'के छ खबर?': 'assets/audio/lesson-01/ke-cha-khabar.mp3',
@@ -23,13 +59,19 @@
         }
     };
 
-    const SPEAKER_SVG =
-        '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" ' +
-        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
-        '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
-        '<path class="audio-wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>' +
-        '</svg>';
+    function createSpeakerIcon(size, extraClass) {
+        const icon = document.createElement('span');
+        icon.className = extraClass ? `nepali-audio-icon ${extraClass}` : 'nepali-audio-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.innerHTML =
+            `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" ` +
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+            '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+            '<path class="audio-wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>' +
+            '</svg>';
+        return icon;
+    }
 
     const audioCache = new Map();
     let activeAudio = null;
@@ -93,6 +135,29 @@
         }
     }
 
+    function bindInteractive(el, phrase, src, className, iconSize, iconClass) {
+        if (el.dataset.audioBound === '1') return;
+        el.dataset.audioBound = '1';
+        el.classList.add(className);
+        el.setAttribute('role', 'button');
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('title', 'Click to listen');
+        el.setAttribute('aria-label', `Listen to ${phrase}`);
+        el.appendChild(createSpeakerIcon(iconSize, iconClass));
+
+        el.addEventListener('click', (event) => {
+            event.preventDefault();
+            playClip(src, el);
+        });
+
+        el.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                playClip(src, el);
+            }
+        });
+    }
+
     function attach(container, lessonId) {
         stop();
         if (!container || !lessonId) return;
@@ -100,38 +165,34 @@
         const lessonClips = LESSON_AUDIO_MANIFEST[lessonId];
         if (!lessonClips) return;
 
-        const phraseEls = container.querySelectorAll('.nepali-font');
-        phraseEls.forEach((el) => {
-            if (el.dataset.audioBound === '1') return;
+        // 1. Alphabet cards (.alphabet-cell containing .nepali-char)
+        container.querySelectorAll('.alphabet-cell').forEach((cell) => {
+            const charEl = cell.querySelector('.nepali-char');
+            if (!charEl) return;
+            const phrase = normalizePhrase(charEl.textContent);
+            const src = lessonClips[phrase];
+            if (!src) return;
+            bindInteractive(cell, phrase, src, 'alphabet-audio-playable', 12, 'nepali-audio-icon-corner');
+        });
 
+        // 2. Barakhari full matrix cells (.barakhari-full-table td)
+        container.querySelectorAll('.barakhari-full-table td').forEach((td) => {
+            const span = td.querySelector('.nepali-font');
+            if (!span) return;
+            const phrase = normalizePhrase(span.textContent);
+            const src = lessonClips[phrase];
+            if (!src) return;
+            span.dataset.audioBound = '1'; // Handled at cell level
+            bindInteractive(td, phrase, src, 'barakhari-cell-playable', 11, 'nepali-audio-icon-corner');
+        });
+
+        // 3. Inline .nepali-font phrases
+        container.querySelectorAll('.nepali-font').forEach((el) => {
+            if (el.dataset.audioBound === '1') return;
             const phrase = normalizePhrase(el.textContent);
             const src = lessonClips[phrase];
             if (!src) return;
-
-            el.dataset.audioBound = '1';
-            el.classList.add('nepali-audio-playable');
-            el.setAttribute('role', 'button');
-            el.setAttribute('tabindex', '0');
-            el.setAttribute('title', 'Click to listen');
-            el.setAttribute('aria-label', `Listen to ${phrase}`);
-
-            const icon = document.createElement('span');
-            icon.className = 'nepali-audio-icon';
-            icon.setAttribute('aria-hidden', 'true');
-            icon.innerHTML = SPEAKER_SVG;
-            el.appendChild(icon);
-
-            el.addEventListener('click', (event) => {
-                event.preventDefault();
-                playClip(src, el);
-            });
-
-            el.addEventListener('keydown', (event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    playClip(src, el);
-                }
-            });
+            bindInteractive(el, phrase, src, 'nepali-audio-playable', 14, '');
         });
     }
 

@@ -304,9 +304,82 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .nepali-font.nepali-audio-playable.is-playing .nepali-audio-icon {
+    .nepali-font.nepali-audio-playable.is-playing .nepali-audio-icon,
+    .alphabet-cell.alphabet-audio-playable.is-playing .nepali-audio-icon,
+    .barakhari-full-table td.barakhari-cell-playable.is-playing .nepali-audio-icon {
         animation: none;
     }
+}
+
+/* Alphabet cards & Barakhari matrix audio cues */
+.alphabet-cell.alphabet-audio-playable {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+}
+
+.alphabet-cell.alphabet-audio-playable .nepali-audio-icon-corner {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    opacity: 0.45;
+    transform: none;
+}
+
+.alphabet-cell.alphabet-audio-playable:hover .nepali-audio-icon-corner,
+.alphabet-cell.alphabet-audio-playable:focus-visible .nepali-audio-icon-corner,
+.alphabet-cell.alphabet-audio-playable.is-playing .nepali-audio-icon-corner {
+    opacity: 1;
+}
+
+.alphabet-cell.alphabet-audio-playable.is-playing {
+    border-color: var(--link-color);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--link-color) 22%, transparent);
+}
+
+.alphabet-cell.alphabet-audio-playable.is-playing .nepali-char {
+    color: var(--link-color);
+}
+
+.alphabet-cell.alphabet-audio-playable.is-playing .nepali-audio-icon-corner {
+    animation: nepaliAudioPulse 0.9s ease-in-out infinite;
+}
+
+.barakhari-full-table td.barakhari-cell-playable {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.barakhari-full-table td.barakhari-cell-playable .nepali-audio-icon-corner {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    opacity: 0.25;
+    transform: none;
+}
+
+.barakhari-full-table td.barakhari-cell-playable:hover,
+.barakhari-full-table td.barakhari-cell-playable:focus-visible {
+    background-color: var(--bg-surface-hover);
+    color: var(--link-color);
+    outline: none;
+}
+
+.barakhari-full-table td.barakhari-cell-playable:hover .nepali-audio-icon-corner,
+.barakhari-full-table td.barakhari-cell-playable:focus-visible .nepali-audio-icon-corner {
+    opacity: 0.95;
+}
+
+.barakhari-full-table td.barakhari-cell-playable.is-playing {
+    background-color: color-mix(in srgb, var(--link-color) 12%, transparent);
+    color: var(--link-color);
+}
+
+.barakhari-full-table td.barakhari-cell-playable.is-playing .nepali-audio-icon-corner {
+    opacity: 1;
+    animation: nepaliAudioPulse 0.9s ease-in-out infinite;
 }
 
 /* Topbar */
