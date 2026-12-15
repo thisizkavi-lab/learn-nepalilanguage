@@ -52,7 +52,7 @@
             'सन्चै?': 'assets/audio/lesson-01/sanchai.mp3',
             'नमस्ते': 'assets/audio/lesson-01/namaste.mp3',
             'नमस्कार': 'assets/audio/lesson-01/namaskar.mp3',
-            'शुभ प्रभात': 'assets/audio/lesson-01/subha-prabhat.mp3?v=3',
+            'शुभ प्रभात': 'assets/audio/lesson-01/subha-prabhat.mp3?v=4',
             'शुभ बिहानी': 'assets/audio/lesson-01/subha-bihani.mp3',
             'के गर्दै छौ?': 'assets/audio/lesson-01/ke-gardai-chau.mp3',
             'के गर्दै हुनुहुन्छ?': 'assets/audio/lesson-01/ke-gardai-hunuhuncha.mp3',
