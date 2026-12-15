@@ -163,7 +163,8 @@
         stop();
         if (!container || !lessonId) return;
 
-        const lessonClips = LESSON_AUDIO_MANIFEST[lessonId];
+        const lessonClips = LESSON_AUDIO_MANIFEST[lessonId] ||
+            (/^lesson-/.test(lessonId) ? window.LESSON_AUDIO_PHRASES : null);
         if (!lessonClips) return;
 
         // 1. Alphabet cards (.alphabet-cell containing .nepali-char)
