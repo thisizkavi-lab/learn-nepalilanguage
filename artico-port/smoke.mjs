@@ -38,6 +38,7 @@ try{
     await chapter.waitFor()
     const images=chapter.locator('.history-illustration img')
     assert.equal(await images.count(),10)
+    assert.equal(await chapter.locator('img[src$="king_mahendra_illustration.png"],img[src$="prithvi_narayan_shah_unification_illustration.png"]').count(),2)
     assert.equal(await page.locator('#course-language-controls').isVisible(),false)
     for(let i=0;i<10;i++){
       const img=images.nth(i)
@@ -48,9 +49,10 @@ try{
         return {src:element.currentSrc,width:element.naturalWidth,height:element.naturalHeight,ratio:rect.width/rect.height}
       })
       assert(info.src.endsWith('.png'),'History image is not PNG: '+info.src)
-      assert.equal(info.width,900)
-      assert.equal(info.height,600)
-      assert(Math.abs(info.ratio-1.5)<0.02,'History image layout is not landscape')
+      const authored=info.src.endsWith('king_mahendra_illustration.png')||info.src.endsWith('prithvi_narayan_shah_unification_illustration.png')
+      assert.equal(info.width,authored?1536:900)
+      assert.equal(info.height,authored?512:600)
+      assert(Math.abs(info.ratio-info.width/info.height)<0.03,'History image is not displayed at its native landscape ratio')
     }
     await page.setViewportSize({width:390,height:844})
     const bounds=await images.first().boundingBox()

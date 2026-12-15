@@ -1396,17 +1396,15 @@ body,
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 2;
     margin: 0 auto;
     border-radius: 8px;
     background: #ffffff;
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-    object-fit: cover;
+    object-fit: contain;
 }
 /* Preserve full portraits when previewing the raw, unbuilt source. */
-.history-illustration img[src$="jung_bahadur_rana.webp"],
-.history-illustration img[src$="king_mahendra.webp"] {
+.history-illustration img[src$="jung_bahadur_rana.webp"] {
     object-fit: contain;
     background: #ece8e1;
 }

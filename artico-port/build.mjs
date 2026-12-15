@@ -27,9 +27,7 @@ const historyFraming = {
   manjushri_drains_the_kathmandu_valley_lake: 0.23,
   ancient_kathmandu_market_square: 0.65,
   malla_era_kathmandu_courtyard_festival: 0.55,
-  prithvi_narayan_shah_overlooks_kathmandu_valley: 0.18,
   jung_bahadur_rana: 'portrait',
-  king_mahendra: 'portrait',
   jana_andolan_1990: 0.45,
   nepal_united_for_democracy: 0.72,
   modern_kathmandu_street: 0.53,
@@ -53,7 +51,15 @@ for(const [name,framing] of Object.entries(historyFraming)){
   historyData=historyData.replace(oldRef,'src="'+relative+'.png"')
 }
 await fs.writeFile(historyDataFile,historyData)
-console.log('Generated 10 landscape history PNGs (900 x 600)')
+// The authored illustrations are already native landscape PNGs. Never run
+// them through the legacy crop/pad pipeline.
+for(const name of ['king_mahendra_illustration','prithvi_narayan_shah_unification_illustration']){
+  const filename='assets/history/'+name+'.png'
+  const image=await fs.readFile(path.join(site,filename))
+  assert(image.subarray(0,8).toString('hex')==='89504e470d0a1a0a' && image.readUInt32BE(16)===1536 && image.readUInt32BE(20)===512,'Invalid original illustration: '+name)
+  assert(historyData.includes('src="'+filename+'"'),'Missing original illustration reference: '+name)
+}
+console.log('History: 8 legacy landscape PNGs, 2 newly authored 1536 x 512 illustrations (unchanged)')
 
 const digest=value=>createHash('sha256').update(value).digest('hex').slice(0,32)
 const validNepali=value=>typeof value==='string'&&/[\u0900-\u097F]/u.test(value)

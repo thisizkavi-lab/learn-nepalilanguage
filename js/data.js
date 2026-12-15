@@ -105,7 +105,7 @@ const courseData = [
                             <p>King of the small hill state of Gorkha.</p>
                             <p>He saw the wealthy but divided valley kingdoms — and moved strategically. Through siege, diplomacy, blockades, and force, he conquered the Kathmandu Valley by 1769.</p>
                             <figure class="history-illustration">
-                                <img src="assets/history/prithvi_narayan_shah_overlooks_kathmandu_valley.webp" loading="lazy" decoding="async" alt="A symbolic illustration of Prithvi Narayan Shah and Gorkhali soldiers overlooking the Kathmandu Valley during unification.">
+                                <img src="assets/history/prithvi_narayan_shah_unification_illustration.png" loading="lazy" decoding="async" alt="A symbolic illustration of Prithvi Narayan Shah and Gorkhali soldiers overlooking the Kathmandu Valley during unification.">
                                 <figcaption>The Gorkha unification campaign — a symbolic reconstruction.</figcaption>
                             </figure>
                             <p>Modern Nepal begins here.</p>
@@ -132,8 +132,8 @@ const courseData = [
                             <p>In 1951, King Tribhuvan aligned with political forces to end Rana rule. The monarchy regained authority. Democratic experiments followed — unstable and short-lived.</p>
                             <p>In 1960, King Mahendra dismissed the elected government and introduced the Panchayat system — a partyless political structure where the king held ultimate power.</p>
                             <figure class="history-illustration">
-                                <img src="assets/history/king_mahendra.webp" loading="lazy" decoding="async" alt="King Mahendra of Nepal, architect of the Panchayat system.">
-                                <figcaption>King Mahendra of Nepal, who introduced the partyless Panchayat system in 1960.</figcaption>
+                                <img src="assets/history/king_mahendra_illustration.png" loading="lazy" decoding="async" alt="An artistic reconstruction of King Mahendra in ceremonial regalia in a palace courtyard.">
+                                <figcaption>King Mahendra of Nepal, who introduced the partyless Panchayat system in 1960 — artistic reconstruction. <a href="assets/history/king_mahendra.webp" target="_blank" rel="noopener">Original archival portrait</a>.</figcaption>
                             </figure>
                             <p>National identity was centralized. Diversity was downplayed. Political dissent was suppressed.</p>
                             
