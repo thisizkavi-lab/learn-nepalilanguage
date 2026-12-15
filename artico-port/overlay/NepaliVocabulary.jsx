@@ -8,6 +8,7 @@ export const nepaliEntry = (term, lesson) => corpus.entries[lesson + ':' + key(t
 export const topicNepali = lesson => corpus.topics[lesson] || ''
 export const countryEntry = code => corpus.countries[code]
 export const audioFor = value => corpus.audio[value] || null
+export const audioQuality = corpus.audioQuality || {gemini:0,fallback:Object.keys(corpus.audio).length,total:Object.keys(corpus.audio).length}
 export const supportTopic = (topic, japanese) => japanese ? topic.ja : topic.topic
 const Prefs = createContext({language:'en', audioLanguage:'ne', roman:false})
 export const useNepaliPreferences = () => useContext(Prefs)

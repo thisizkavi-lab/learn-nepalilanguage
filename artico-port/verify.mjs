@@ -11,8 +11,16 @@ assert.equal(report.totals.unmappedArticoTerms,0,"Unmapped Artico terms: "+JSON.
 assert.equal(report.totals.mappedArticoTerms,report.totals.articoTerms)
 assert(report.englishClips>0)
 assert(report.nepaliAudio>0)
+assert.equal(report.geminiNepaliAudio+report.fallbackNepaliAudio,report.nepaliAudio)
+const geminiJobs=JSON.parse(await fs.readFile(path.join(root,'nepali-audio-jobs.json'),'utf8'))
+assert.equal(geminiJobs.version,1)
+assert.equal(geminiJobs.settings.language,'ne-NP')
+assert.equal(geminiJobs.jobs.length,report.uniqueGeminiJobs)
+assert.equal(new Set(geminiJobs.jobs.map(job=>job.file)).size,geminiJobs.jobs.length)
+console.log('Gemini / fallback pronunciation coverage:',report.geminiNepaliAudio,report.fallbackNepaliAudio)
 const clips=await fs.readdir(path.join(root,'nepali-audio'))
 assert(clips.length>0)
+if(report.geminiNepaliAudio>0)assert(clips.some(file=>/^gemini-[a-f0-9]{32}\.mp3$/.test(file)))
 for(const file of clips)assert((await fs.stat(path.join(root,'nepali-audio',file))).size>250)
 for(let i=1;i<=78;i++){
   const group='vocab-'+String(i).padStart(2,'0')+'.json'

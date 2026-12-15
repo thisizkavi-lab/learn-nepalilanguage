@@ -6,6 +6,7 @@ import {execFile,spawn} from 'node:child_process'
 import {promisify} from 'node:util'
 import vm from 'node:vm'
 import {topicLabels,countries,numberNepali,manual,localMonths} from './editorial.mjs'
+import {GEMINI,spokenNepali,geminiFilename,isMp3,audioJobs} from './gemini-tts.mjs'
 const run=promisify(execFile)
 const project=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const artico=path.resolve(process.argv[2]||path.join(project,'.artico-upstream'))
@@ -149,7 +150,10 @@ console.log('Copied Artico English recordings:',englishClips.size)
 const audioDir=path.join(publicDir,'nepali-audio')
 await fs.mkdir(audioDir,{recursive:true})
 const values=[...new Set([...Object.values(entries).map(x=>x.ne),...Object.values(extras).flat().map(x=>x.ne)].filter(validNepali))]
-function spoken(text){return text.normalize('NFC').replace(/\([^)]*[A-Za-z][^)]*\)/g,'').replace(/\s*[/;]\s*/g,'। ').trim()}
+const geminiDir=path.join(project,'artico-port','gemini-audio')
+const geminiJobs=audioJobs(entries,extras)
+await fs.writeFile(path.join(publicDir,'nepali-audio-jobs.json'),JSON.stringify({version:1,settings:GEMINI,jobs:geminiJobs},null,2))
+let geminiCount=0
 function encode(wav,dest){
   return new Promise((resolve,reject)=>{
     const child=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-i','pipe:0','-ac','1','-ar','22050','-codec:a','libmp3lame','-b:a','32k',dest],{stdio:['pipe','ignore','pipe']})
@@ -160,12 +164,24 @@ function encode(wav,dest){
   })
 }
 let cursor=0
-const jobs=values.map(ne=>({ne,spoken:spoken(ne)}))
+const jobs=values.map(ne=>({ne,spoken:spokenNepali(ne)}))
 await Promise.all(Array.from({length:Math.min(6,jobs.length)},async()=>{
   for(;;){
     const index=cursor++
     if(index>=jobs.length)return
     const {ne,spoken:sentence}=jobs[index]
+    const geminiFile=geminiFilename(sentence)
+    const cloudAudio=await fs.readFile(path.join(geminiDir,geminiFile)).catch(error=>{if(error.code==='ENOENT')return null;throw error})
+    if(cloudAudio){
+      assert(isMp3(cloudAudio),'Invalid cached Gemini MP3: '+geminiFile)
+      const target=path.join(audioDir,geminiFile)
+      const staging=target+'.'+index+'.tmp'
+      await fs.writeFile(staging,cloudAudio)
+      await fs.rename(staging,target)
+      audio[ne]=geminiFile
+      geminiCount++
+      continue
+    }
     const filename=digest('espeak-ng-ne-140-v1:'+sentence)+'.mp3'
     const dest=path.join(audioDir,filename),tmp=path.join(audioDir,filename+'.'+index+'.mp3')
     let reused=false
@@ -190,9 +206,13 @@ await Promise.all(Array.from({length:Math.min(6,jobs.length)},async()=>{
   }
 }))
 for(const ne of values)assert(audio[ne],'Missing generated pronunciation')
-const result={sourcePin,topics:topicData,countries:countryData,entries,extras,audio}
+const audioQuality={gemini:geminiCount,fallback:values.length-geminiCount,total:values.length}
+console.log('Nepali audio quality:',JSON.stringify(audioQuality))
+// The staged site only needs the selected audio copies, not the source cache.
+await fs.rm(path.join(site,'artico-port','gemini-audio'),{recursive:true,force:true})
+const result={sourcePin,topics:topicData,countries:countryData,entries,extras,audio,audioQuality}
 await fs.writeFile(path.join(web,'nepali-vocabulary.generated.json'),JSON.stringify(result))
-await fs.writeFile(path.join(publicDir,'vocabulary-coverage.json'),JSON.stringify({sourcePin,totals,coverage,englishClips:englishClips.size,nepaliAudio:values.length},null,2))
+await fs.writeFile(path.join(publicDir,'vocabulary-coverage.json'),JSON.stringify({sourcePin,totals,coverage,englishClips:englishClips.size,nepaliAudio:values.length,geminiNepaliAudio:geminiCount,fallbackNepaliAudio:values.length-geminiCount,uniqueGeminiJobs:geminiJobs.length},null,2))
 await fs.copyFile(path.join(web,'RecordedVocabularyButton.jsx'),path.join(web,'EnglishRecordingButton.jsx'))
 const overlay=path.join(project,'artico-port','overlay')
 for(const file of await fs.readdir(overlay)){

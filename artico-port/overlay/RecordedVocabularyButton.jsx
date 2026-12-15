@@ -1,5 +1,5 @@
 // Keep Artico's original recording player for the optional English audio mode.
-// Nepali uses pre-generated eSpeak NG clips and the same playback controller.
+// Nepali uses cached Gemini TTS clips where available, otherwise pre-generated eSpeak NG.
 import {createContext, useContext, useEffect, useRef, useState} from 'react'
 import EnglishRecordingButton, {VocabularyAudioScope as EnglishScope} from './EnglishRecordingButton'
 import {speak, stopSpeech, recordedSpeechPosition} from './social-fluency/lib/speech'

@@ -2,7 +2,7 @@ import React,{useState,useEffect,useLayoutEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import Vocabulary from './web/Vocabulary'
 import {CurriculumIcon} from './web/CurriculumIcon'
-import {NepaliPreferences,topicNepali} from './web/NepaliVocabulary'
+import {NepaliPreferences,topicNepali,audioQuality} from './web/NepaliVocabulary'
 import {stopSpeech} from './web/social-fluency/lib/speech'
 import './styles.css'
 import './web/artico.css'
@@ -98,7 +98,9 @@ function App(){
         </header>
         {fallback&&<p className="nepali-language-notice" role="status">This teaching-language edition is not yet available for vocabulary. Showing English support; Nepali remains the learning language.</p>}
         <main id="aw-content" ref={viewport} className="aw-viewport" tabIndex={-1}>
-          <div className="nepali-audio-notice">{japanese?'ネパール語の音声は合成音声（暫定版）です。':'Nepali pronunciation uses provisional synthetic audio. English recordings are optional reference audio.'}</div>
+          <div className="nepali-audio-notice">{audioQuality.gemini>0
+            ? (japanese?'Gemini TTS のネパール語音声を使用しています。':'Nepali audio uses Google Gemini TTS where available.')+(audioQuality.fallback>0?(japanese?' 残りは暫定合成音声です。':' Remaining clips use provisional synthetic audio.'):'')
+            : (japanese?'ネパール語の音声は合成音声（暫定版）です。':'Nepali pronunciation uses provisional synthetic audio. English recordings are optional reference audio.')}</div>
           <Vocabulary route={route}/>
         </main>
         <nav className="aw-mobile-nav" aria-label="Mobile navigation">{renderNav()}</nav>
