@@ -39,7 +39,7 @@ try{
     const images=chapter.locator('.history-illustration img')
     assert.equal(await images.count(),10)
     assert.equal(await chapter.locator('img[src$="king_mahendra_illustration.png"],img[src$="prithvi_narayan_shah_unification_illustration.png"]').count(),2)
-    assert.equal(await page.locator('#course-language-controls').isVisible(),false)
+    assert.equal(await page.locator('#course-language-controls').count(),0)
     for(let i=0;i<10;i++){
       const img=images.nth(i)
       await img.scrollIntoViewIfNeeded()
@@ -58,6 +58,13 @@ try{
     const bounds=await images.first().boundingBox()
     assert(bounds&&bounds.width<=390&&Math.abs(bounds.width/bounds.height-1.5)<0.02,'Mobile history image is not responsive')
     await page.setViewportSize({width:1280,height:900})
+  })
+  await check('No language selector strip on checkpoint or course lessons',async()=>{
+    for(const lesson of ['checkpoint','lesson-01']){
+      await page.goto(base+'index.html?learn=en#'+lesson,{waitUntil:'domcontentloaded'})
+      await page.locator('#main-content-inner[data-lesson-id="'+lesson+'"]').waitFor()
+      assert.equal(await page.locator('#course-language-controls, #course-language-select').count(),0)
+    }
   })
   await page.goto(base+'index.html#lesson-01',{waitUntil:'domcontentloaded'})
   const sidebar=page.locator('#vocabulary-library-link')
@@ -127,7 +134,8 @@ try{
   })
   await check('Language changes reuse the same frame',async()=>{
     const oldFrame=await page.locator('#embedded-vocabulary').elementHandle()
-    await page.locator('#course-language-select').selectOption('ja')
+    assert.equal(await page.locator('#course-language-controls').count(),0)
+    await page.evaluate(() => window.CourseLanguage.setLocale('ja'))
     await frame.locator('.nepali-support[lang="ja"]:visible').first().waitFor({timeout:30000})
     assert(await oldFrame.evaluate(node=>node===document.getElementById('embedded-vocabulary')))
   })
