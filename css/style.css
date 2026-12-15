@@ -382,6 +382,88 @@ a:hover {
     animation: nepaliAudioPulse 0.9s ease-in-out infinite;
 }
 
+/* Inline SVG chat dialogue bubbles (clickable audio + corner speaker badge) */
+.svg-chat-bubble-playable {
+    cursor: pointer;
+    outline: none;
+}
+
+.svg-chat-bubble-playable .svg-bubble-hit {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 2;
+    transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.svg-chat-bubble-playable:hover .svg-bubble-hit,
+.svg-chat-bubble-playable:focus-visible .svg-bubble-hit {
+    fill: rgba(26, 115, 232, 0.08);
+    stroke: var(--link-color);
+}
+
+.svg-chat-bubble-playable.is-playing .svg-bubble-hit {
+    fill: rgba(26, 115, 232, 0.14);
+    stroke: var(--link-color);
+    stroke-width: 2.5;
+}
+
+.svg-chat-bubble-playable .svg-audio-badge-bg {
+    fill: rgba(255, 255, 255, 0.92);
+    stroke: rgba(26, 115, 232, 0.28);
+    stroke-width: 1;
+    transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.svg-chat-bubble-playable .svg-audio-badge-icon {
+    stroke: #1a73e8;
+    transition: stroke 0.15s ease;
+}
+
+.svg-chat-bubble-playable:hover .svg-audio-badge-bg,
+.svg-chat-bubble-playable:focus-visible .svg-audio-badge-bg,
+.svg-chat-bubble-playable.is-playing .svg-audio-badge-bg {
+    fill: #1a73e8;
+    stroke: #1a73e8;
+}
+
+.svg-chat-bubble-playable:hover .svg-audio-badge-icon,
+.svg-chat-bubble-playable:focus-visible .svg-audio-badge-icon,
+.svg-chat-bubble-playable.is-playing .svg-audio-badge-icon {
+    stroke: #ffffff;
+}
+
+[data-theme="dark"] .svg-chat-bubble-playable .svg-audio-badge-bg {
+    fill: rgba(30, 31, 34, 0.9);
+    stroke: rgba(88, 101, 242, 0.45);
+}
+
+[data-theme="dark"] .svg-chat-bubble-playable .svg-audio-badge-icon {
+    stroke: #8ea1ff;
+}
+
+[data-theme="dark"] .svg-chat-bubble-playable:hover .svg-audio-badge-bg,
+[data-theme="dark"] .svg-chat-bubble-playable:focus-visible .svg-audio-badge-bg,
+[data-theme="dark"] .svg-chat-bubble-playable.is-playing .svg-audio-badge-bg {
+    fill: #5865f2;
+    stroke: #5865f2;
+}
+
+[data-theme="dark"] .svg-chat-bubble-playable:hover .svg-audio-badge-icon,
+[data-theme="dark"] .svg-chat-bubble-playable:focus-visible .svg-audio-badge-icon,
+[data-theme="dark"] .svg-chat-bubble-playable.is-playing .svg-audio-badge-icon {
+    stroke: #ffffff;
+}
+
+.svg-text-audio-playable {
+    cursor: pointer;
+}
+
+.svg-text-audio-playable:hover,
+.svg-text-audio-playable.is-playing {
+    fill: var(--link-color) !important;
+    text-decoration: underline;
+}
+
 /* Topbar */
 .topbar {
     position: fixed;

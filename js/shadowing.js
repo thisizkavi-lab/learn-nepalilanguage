@@ -290,6 +290,34 @@
                         state.allPhrasesByKey.set(key, item);
                     });
 
+                    // Also include inline SVG chat dialogue bubbles (e.g. WhatsApp/mistri chats)
+                    if (window.LessonAudio && typeof window.LessonAudio.extractSvgBubbles === 'function') {
+                        Array.from(doc.querySelectorAll('svg')).forEach((svg) => {
+                            const bubbles = window.LessonAudio.extractSvgBubbles(svg);
+                            bubbles.forEach((b) => {
+                                const nepali = normalizePhrase(b.nepali);
+                                if (!nepali || seen.has(nepali)) return;
+                                const audioSrc = resolveAudioSrc(lesson.id, nepali);
+                                if (!audioSrc) return;
+                                seen.add(nepali);
+
+                                const key = `${lesson.id}::${nepali}`;
+                                const item = {
+                                    key,
+                                    lessonId: lesson.id,
+                                    lessonTitle: lesson.title,
+                                    nepali,
+                                    roman: '',
+                                    english: b.english || '',
+                                    audioSrc,
+                                    essential: phrases.length < ESSENTIAL_LIMIT
+                                };
+                                phrases.push(item);
+                                state.allPhrasesByKey.set(key, item);
+                            });
+                        });
+                    }
+
                     if (phrases.length === 0) return;
 
                     const numMatch = lesson.id.match(/lesson-(\d+)/);
