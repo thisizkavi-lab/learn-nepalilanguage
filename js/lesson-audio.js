@@ -33,8 +33,9 @@
             map[v] = `assets/audio/script/vowels/v${pad2(i)}.mp3`;
         });
         CONSONANTS.forEach((c, r) => {
+            const suffix = r === 23 ? '?v=2' : '';
             MATRAS.forEach((m, col) => {
-                map[c + m] = `assets/audio/script/barakhari/r${pad2(r)}_c${pad2(col)}.mp3`;
+                map[c + m] = `assets/audio/script/barakhari/r${pad2(r)}_c${pad2(col)}.mp3${suffix}`;
             });
         });
         return map;
