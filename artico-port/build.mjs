@@ -205,6 +205,19 @@ const audioDir=path.join(publicDir,'nepali-audio')
 await fs.mkdir(audioDir,{recursive:true})
 const values=[...new Set([...Object.values(entries).map(x=>x.ne),...Object.values(extras).flat().map(x=>x.ne)].filter(validNepali))]
 const geminiDir=path.join(project,'artico-port','gemini-audio')
+const vocabAudioDir=path.join(project,'assets','audio','vocab')
+let vocabManifestFiles={}
+try{
+  const manifestCtx={window:{}}
+  vm.runInNewContext(await fs.readFile(path.join(project,'js','vocab-audio-manifest.js'),'utf8'),manifestCtx,{timeout:5000})
+  vocabManifestFiles=manifestCtx.window?.VOCAB_AUDIO_MANIFEST?.files||{}
+}catch(error){if(error.code!=='ENOENT')throw error}
+const resolveCuratedVocabMp3=(ne,sentence)=>{
+  const raw=String(ne||'').trim()
+  const cleaned=raw.replace(/\(.*?\)/g,'').split(';')[0].split('/')[0].trim()
+  const stripped=raw.replace(/[।.!?]+$/,'').trim()
+  return vocabManifestFiles[raw]||vocabManifestFiles[sentence]||vocabManifestFiles[cleaned]||vocabManifestFiles[stripped]||null
+}
 const geminiJobs=audioJobs(entries,extras)
 await fs.writeFile(path.join(publicDir,'nepali-audio-jobs.json'),JSON.stringify({version:1,settings:GEMINI,jobs:geminiJobs},null,2))
 let geminiCount=0
@@ -225,7 +238,13 @@ await Promise.all(Array.from({length:Math.min(6,jobs.length)},async()=>{
     if(index>=jobs.length)return
     const {ne,spoken:sentence}=jobs[index]
     const geminiFile=geminiFilename(sentence)
-    const cloudAudio=await fs.readFile(path.join(geminiDir,geminiFile)).catch(error=>{if(error.code==='ENOENT')return null;throw error})
+    let cloudAudio=await fs.readFile(path.join(geminiDir,geminiFile)).catch(error=>{if(error.code==='ENOENT')return null;throw error})
+    if(!cloudAudio){
+      const curatedFile=resolveCuratedVocabMp3(ne,sentence)
+      if(curatedFile){
+        cloudAudio=await fs.readFile(path.join(vocabAudioDir,curatedFile)).catch(error=>{if(error.code==='ENOENT')return null;throw error})
+      }
+    }
     if(cloudAudio){
       assert(isMp3(cloudAudio),'Invalid cached Gemini MP3: '+geminiFile)
       const target=path.join(audioDir,geminiFile)
