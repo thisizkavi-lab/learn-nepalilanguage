@@ -10,8 +10,11 @@
 [data-nepali-font="yatra"] :is([lang="en"], [lang="ne-Latn"], .roman-sub, .vocab-en) {
   font-family: 'Inter', system-ui, sans-serif;
 }
-[data-nepali-font="rajdhani"] :is([lang="ne"], [lang="ne-NP"], .nepali-font, .vocab-nepali-anchor, .vocab-row-nepali, .vocab-detail-nepali-hero > span, .vocab-pairing-nepali, .vocab-map-pin-nepali, .vocab-flag-card-nepali, .vocab-number-nepali-word, .vocab-month-nepali, .vocab-family-card-nepali, .vocab-writeon-input, .vocab-number-writeon-input) {
-  font-family: 'Rajdhani', 'Noto Sans Devanagari', 'Kalimati', sans-serif;
+[data-nepali-font="noto"] :is([lang="ne"], [lang="ne-NP"], .nepali-font, .vocab-nepali-anchor, .vocab-row-nepali, .vocab-detail-nepali-hero > span, .vocab-pairing-nepali, .vocab-map-pin-nepali, .vocab-flag-card-nepali, .vocab-number-nepali-word, .vocab-month-nepali, .vocab-family-card-nepali, .vocab-writeon-input, .vocab-number-writeon-input) {
+  font-family: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Kalimati', sans-serif;
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.55;
   letter-spacing: normal;
 }
 [data-nepali-font="yatra"] .vocab-np {

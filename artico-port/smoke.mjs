@@ -110,7 +110,7 @@ try{
       const style=await card.locator('.nepali-primary').evaluate(el=>({size:parseFloat(getComputedStyle(el).fontSize),weight:parseInt(getComputedStyle(el).fontWeight),family:getComputedStyle(el).fontFamily}))
       assert(style.size>=16&&style.size<=21,'Oversized Nepali text: '+english+' '+style.size)
       assert.equal(style.weight,500)
-      assert(style.family.includes('Rajdhani'))
+      assert(style.family.includes('Noto Sans Devanagari'))
     }
     const clock=cards.filter({hasText:'against the clock'}).first()
     await clock.scrollIntoViewIfNeeded()

@@ -1,15 +1,19 @@
-/* The original Artico CSS remains the design system. These additions only handle
-   Devanagari typography, the Nepali-site navigation, and the support controls. */
-.nepali-artico {font-family:'Hanken Grotesk','Rajdhani','Noto Sans Devanagari','Noto Sans JP',Arial,sans-serif}
-.nepali-artico :is(.nepali-primary,[lang="ne"]) {font-family:'Rajdhani','Noto Sans Devanagari','Kohinoor Devanagari','Mangal',sans-serif;line-height:1.5;overflow-wrap:break-word;word-break:normal;letter-spacing:0}
-.nepali-artico .vlt-term.nepali-primary {font-size:clamp(17px,1.55vw,21px);font-weight:500;line-height:1.5;letter-spacing:0}
-.nepali-artico .vlt-term.nepali-primary.is-nepali-long {font-size:clamp(16px,1.35vw,18px);line-height:1.55}
-.nepali-artico .vlt-card-copy {min-width:0}
+/* The original Artico CSS remains the design system. These additions handle
+   readable Devanagari typography, the Nepali-site navigation, and the support controls. */
+.nepali-artico {font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans JP',Arial,sans-serif}
+.nepali-artico :is(.nepali-primary,[lang="ne"]) {font-family:'Noto Sans Devanagari','Kohinoor Devanagari','Kalimati','Mangal',sans-serif;font-synthesis:none;line-height:1.6;overflow-wrap:break-word;word-break:normal;letter-spacing:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.nepali-artico .vlt-term.nepali-primary {font-size:clamp(18px,1.6vw,21px);font-weight:500;line-height:1.55;letter-spacing:0;color:#162338}
+.nepali-artico .vlt-term.nepali-primary.is-nepali-long {font-size:clamp(16.5px,1.4vw,18.5px);line-height:1.6}
+.nepali-artico .vlt-card-copy {min-width:0;gap:5px}
 .nepali-artico .vlt-card-copy .nepali-primary {max-width:100%}
+.nepali-artico .vl-lesson-titles strong[lang="ne"] {font-size:17px;font-weight:500;line-height:1.55;color:#162338}
+.nepali-artico .vl-detail-heading h1[lang="ne"] {font-weight:600;line-height:1.35}
+.nepali-artico :is(.vl01-country-card,.vl01-phrase-card) .nepali-primary {font-size:clamp(17px,1.4vw,19px);font-weight:500;line-height:1.55;color:#162338}
+.nepali-artico :is(.vl02-vocab-table,.vlt-week-day-name,.vlt-month-name) .nepali-primary {font-size:16.5px;font-weight:500;line-height:1.55;color:#162338}
 .nepali-artico .vlt-visual:has(img[data-visual-failed]) {display:none}
 .nepali-artico .vlt-hero-preview:has(img[data-visual-failed]) {display:none}
-.nepali-artico .vlt-card-copy .nepali-support {font-size:13px;color:#66758b}
-.nepali-artico .nepali-roman {display:block;font:400 12px/1.5 'Hanken Grotesk',sans-serif;color:#65748a}
+.nepali-artico .vlt-card-copy .nepali-support {font-size:13.5px;line-height:1.5;color:#4f627c}
+.nepali-artico .nepali-roman {display:block;font:400 12.5px/1.5 'Hanken Grotesk',sans-serif;color:#55667e}
 .nepali-pending {font:500 13px/1.5 sans-serif;color:#66758b}
 .nepali-fallback {font-size:11px;color:#66758b}
 .nepali-artico .nepali-archive-link {font-size:12px;color:#65748a;margin-top:auto;line-height:1.5;text-decoration:underline}
@@ -38,7 +42,7 @@
 html[data-nepali-embedded-theme="dark"] .is-nepali-embedded {color-scheme:dark;--paper:#313338;--surface:#363940;--ink:#e1e4e9;--muted:#b5bac1;--line:#50535b}
 html[data-nepali-embedded-theme="dark"] .is-nepali-embedded .nepali-topbar {background:#2b2d31;color:#e1e4e9}
 html[data-nepali-embedded-theme="dark"] .is-nepali-embedded .aw-viewport {background:#313338}
-html[data-nepali-embedded-theme="dark"] .is-nepali-embedded :is(.vl-heading h1,.vl-directory-heading h2,.vl-lesson-titles strong,.vl-back,.vl-heading p,.vl-lesson-titles small,.vl-section-label,.vl-bottom-nav a,.nepali-audio-notice,.nepali-language-notice) {color:#e1e4e9}
+html[data-nepali-embedded-theme="dark"] .is-nepali-embedded :is(.vl-heading h1,.vl-directory-heading h2,.vl-lesson-titles strong,.vl-lesson-titles strong[lang="ne"],.vl-back,.vl-heading p,.vl-lesson-titles small,.vl-section-label,.vl-bottom-nav a,.nepali-audio-notice,.nepali-language-notice) {color:#e1e4e9}
 html[data-nepali-embedded-theme="dark"] .is-nepali-embedded .vl-lesson-link:hover {background:#41434a}
 html[data-nepali-embedded-theme="dark"] .is-nepali-embedded .nepali-settings select {color:#e1e4e9;background:#313338;border-color:#50535b}
-@media(max-width:600px){.nepali-artico.is-nepali-embedded .nepali-topbar{padding:6px 14px;gap:6px}.nepali-artico.is-nepali-embedded .nepali-settings{width:100%;margin:0}.nepali-artico.is-nepali-embedded .vl-page{padding-top:16px}}
+@media(max-width:600px){.nepali-artico.is-nepali-embedded .nepali-topbar{padding:6px 14px;gap:6px}.nepali-artico.is-nepali-embedded .nepali-settings{width:100%;margin:0}.nepali-artico.is-nepali-embedded .vl-page{padding-top:16px}.nepali-artico .vlt-term.nepali-primary{font-size:17.5px}.nepali-artico .vlt-term.nepali-primary.is-nepali-long{font-size:16px}}
