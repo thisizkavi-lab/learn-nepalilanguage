@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The People of Nepal (Plain Text Prototype)</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --text-body: #33373b;
+      --muted: #666c72;
+      --border: #e5e7eb;
+    }
+
+    [data-theme="dark"] {
+      --bg: #313338;
+      --text: #f2f3f5;
+      --text-body: #cfd4da;
+      --muted: #949ba4;
+      --border: #3f4147;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-bar {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .theme-btn:hover { color: var(--text); }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 22px 100px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 48px 0 14px;
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 28px 0 8px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--text-body);
+      margin-bottom: 16px;
+    }
+
+    strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    ul {
+      margin: 12px 0 22px 20px;
+      color: var(--text-body);
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <span>Prototype v4 (Plain Text)</span>
+    <button class="theme-btn" id="themeBtn" type="button">Dark mode</button>
+  </div>
+
+  <main>
+    <h1>The Software (The People: Who Is Nepal?)</h1>
+
+    <p>Okay. You have the land in your head now. Mountains at the top, hills in the middle, flat plains at the bottom.</p>
+
+    <p>Now let's talk about the people who actually live on it.</p>
+
+    <p>If a country is flat, one empire usually rolls through and turns everyone into roughly the same culture. Nepal is the exact opposite of flat. Valley after valley, ridge after ridge, people walked in from every direction over thousands of years and stayed in their own pockets. They kept their own languages, their own clothes, their own food, and even their own New Year dates.</p>
+
+    <p>Today Nepal has roughly 30 million people, well over a hundred ethnic groups, and more than a hundred living languages. And here is the first thing that surprises almost everyone: the whole world pictures snow and yaks, yet more than half of Nepal actually lives down in the flat, hot southern plains (the Tarai). Only a small fraction lives up in the high snow.</p>
+
+    <h2>Why Nepalis Don't All Look the Same</h2>
+
+    <p>Let's just talk about the first thing every foreigner notices within ten minutes of landing in Kathmandu (and is usually a little shy to ask).</p>
+
+    <p>Walk down one street in Nepal, or meet a group of Nepalis living abroad in Tokyo, London, or Sydney. One Nepali friend looks like they could be from China, Korea, Japan, or Tibet. The person standing next to them looks like they could be from North India. A third person looks somewhere right in between. All of them are 100% Nepali, speaking Nepali to each other like cousins.</p>
+
+    <p>The reason is simple. Look at the map. Nepal sits right where East Asia and South Asia meet.</p>
+
+    <p>Over thousands of years, people migrated in from both sides:</p>
+
+    <ul>
+      <li><strong>From the north and east:</strong> Groups like Gurung, Magar, Tamang, Rai, Limbu, Sherpa, and Thakali trace their roots back toward Tibet and the eastern Asian corridors. That is why many of them have East Asian facial features, their own Sino-Tibetan ancestral languages, and even foods that feel surprisingly East Asian. For example, in the eastern hills people eat fermented soybeans called <em>kinema</em>, which is basically Nepal's cousin to Japanese <em>natto</em>.</li>
+      <li><strong>From the west and south:</strong> Groups like Chhetri and Bahun (Hill Brahmans) came along the western Himalayan hills, bringing the early form of the Nepali language with them. Down in the flat southern plains, Madhesi communities settled with deep South Asian roots, languages, and culture shared across the plains.</li>
+      <li><strong>And right in the mix:</strong> Communities like the Newars of Kathmandu Valley and the indigenous Tharu of the southern plains carry centuries of blended heritage that belongs completely to Nepal.</li>
+    </ul>
+
+    <p>Once you know that, Nepal clicks immediately. We are not mini-India and we are not mini-Tibet. We are the place where both worlds met, traded, intermarried, and became something else.</p>
+
+    <h2>Who Lives Where (and What People Wear)</h2>
+
+    <p>On a normal weekday in Kathmandu, young Nepalis wear jeans, hoodies, and sneakers just like anywhere else. Go to a wedding, a festival, or a village, though, and you will see how distinct each community's traditional dress is.</p>
+
+    <h3>Up in the high mountains (Himal)</h3>
+    <p>First myth to clear up: <strong>"Sherpa" is not a job title for a mountain guide.</strong> It is an ethnic group. The word literally means "people of the east," and their ancestors came from eastern Tibet into the Everest region centuries ago, alongside other mountain groups like the Thakali of Mustang and the people of Dolpo. Long before climbing tourism existed, they ran the salt trade over high passes, herded yaks, and drank salty butter tea. Traditionally they wear heavy wool wrap coats called <em>bakhu</em> built for freezing wind, and married women wear a rainbow-striped wool apron called a <em>pangden</em>.</p>
+
+    <h3>Inside Kathmandu Valley</h3>
+    <p>For a long time, "Nepal" literally just meant this one valley. Its original people are the <strong>Newars</strong>, the builders behind Kathmandu's tiered pagoda temples, carved wooden windows, stone waterspouts, and massive neighborhood feasts. Traditional Newar women wear the <em>Haku Patasi</em>, a pitch-black handwoven sari with a bold red border. You can spot it from a block away.</p>
+
+    <h3>Across the mid-hills (Pahad)</h3>
+    <p>This is where the Nepali language itself grew up. The hills are home to Chhetri and Bahun families, skilled artisan communities (like the Gandharva musicians who used to travel from village to village singing news on a four-stringed <em>sarangi</em>), and major indigenous hill groups: Magar, Gurung, Tamang, and the eastern Kirat peoples (Rai and Limbu). Many Gurung, Magar, Rai, and Limbu families also carry the famous Gurkha military history.</p>
+    <p>Clothing here varies a lot by community. Across the hills, men wear the <em>Daura Suruwal</em> (a wrap tunic tied with eight strings over fitted trousers) with a patterned <em>Dhaka Topi</em> cap, and women wear red saris or <em>Gunyo Cholo</em>. Gurung, Magar, and Tamang women wear a velvet <em>ghalek</em> draped diagonally over the shoulder with coral beads and gold coin necklaces. Out east, Limbu and Rai communities are famous for bold handwoven <em>Dhaka</em> textiles and huge flat gold disc earrings called <em>cheptesun</em>.</p>
+
+    <h3>Down in the flat south (Tarai)</h3>
+    <p>Drop below the hills and it gets warm, wide, and flat. This is home to the indigenous <strong>Tharu</strong> people (who lived around the southern forests of Chitwan and Bardiya for centuries when malaria kept hill armies away), <strong>Madhesi</strong> communities speaking Maithili, Bhojpuri, and Awadhi (famous for Mithila painting and the historic city of Janakpur), and most of Nepal's <strong>Muslim</strong> community. Clothes here are built for 40-degree summer heat: light cotton saris, bright <em>lehengas</em>, crisp <em>kurta-pajamas</em>, and silver jewelry.</p>
+
+    <h2>What People Actually Eat</h2>
+
+    <p>If someone tells you Nepali food is just Indian food, they haven't really eaten in Nepal. Sitting between India and Tibet, the kitchen pulled spices from the south, dumplings and noodles from the north, and added wild mountain herbs like citrusy <em>timur</em> pepper and fermented greens.</p>
+
+    <p><strong>Dal Bhat</strong> is the daily anchor. Steamed rice, lentil soup, vegetable curry, sautéed greens, and spicy <em>achar</em> pickle, eaten twice a day (usually around 10 in the morning and 8 at night) with your right hand. Trekkers joke about "Dal Bhat Power, 24 Hour," and honestly, most Nepalis genuinely feel like they haven't had a real meal until they've eaten rice.</p>
+
+    <p><strong>Momo</strong> is the real national obsession. Juicy dumplings filled with buffalo, chicken, or veggies. You can get them steamed, pan-fried, tossed in chili sauce, or swimming in a tangy sesame-tomato soup called <em>jhol momo</em>. Everyone in Nepal has strong opinions about where the best momo in town is.</p>
+
+    <p>Beyond those two, every community has its own favorites:</p>
+
+    <ul>
+      <li><strong>Newari Khaja (Kathmandu Valley):</strong> Crunchy beaten rice (<em>chiura</em>), smoky spiced grilled meat (<em>chhoila</em>), crispy lentil pancakes (<em>bara</em>), black soybeans, and sweet steamed rice dumplings called <em>yomari</em> filled with melted molasses and sesame.</li>
+      <li><strong>Dhido and Gundruk (Mid-Hills):</strong> Thick buckwheat or millet porridge (traditionally swallowed in small bites without chewing) paired with tangy soup made from sun-dried fermented mustard greens.</li>
+      <li><strong>Kinema and Tongba (Eastern Rai and Limbu hills):</strong> Fermented soybeans cooked into rich curries, alongside <em>tongba</em>, which is warm fermented millet beer sipped through a bamboo straw from a wooden mug.</li>
+      <li><strong>Thakali Khana (Mustang):</strong> Widely considered the best version of <em>dal bhat</em> in the country, with black lentils tempered in ghee and a wild Himalayan herb called <em>jimbu</em>.</li>
+      <li><strong>Tharu Dhikri and Ghonghi (Tarai):</strong> Steamed rice-flour dumplings and spiced freshwater mud snails that you suck right out of the shell.</li>
+      <li><strong>Sel Roti and Chiya (Everywhere):</strong> Ring-shaped sweet fried rice bread made during big festivals, and sweet cardamom milk tea on practically every street corner.</li>
+    </ul>
+
+    <h2>The Festivals (Why Something Is Always Happening)</h2>
+
+    <p>First fun quirk: Nepal doesn't even use the Western calendar. Officially we run on <strong>Bikram Sambat</strong>, which is roughly 57 years ahead of the Gregorian calendar, with New Year landing in mid-April. On top of that, we have the Newar calendar, three different lunar Lhosars, Tharu New Year, and Islamic lunar holidays. So it genuinely feels like there is a festival every few weeks.</p>
+
+    <p>Foreigners are almost always fascinated by two of them first: <strong>Holi</strong> and <strong>Tihar</strong>.</p>
+
+    <h3>Holi (Fagu Purnima)</h3>
+    <p>Every March, Nepal welcomes spring by turning the streets into a giant color fight. People smear bright powder (<em>abir</em>) on each other's faces and drop water balloons (<em>lola</em>) from rooftops. Fun detail: Kathmandu and the hills celebrate on Day 1, and the southern Tarai celebrates on Day 2. If you ever visit during Holi, wear clothes you are ready to throw away, put your phone in a ziplock bag, and just go with it.</p>
+
+    <h3>Tihar (Five Days of Lights, Including Dog Day)</h3>
+    <p>In autumn, every balcony glows with oil lamps and marigold garlands, and groups of kids and friends go door-to-door singing <em>Deusi-Bhailo</em> late into the night. What blows outsiders away is how each of the five days honors a different bond:</p>
+
+    <ul>
+      <li><strong>Day 1 (Kaag Tihar):</strong> Crows get fed on rooftops as the messengers of Yama, the god of death.</li>
+      <li><strong>Day 2 (Kukur Tihar):</strong> Dogs. Every dog in Nepal, whether it is a spoiled house pet, a police dog, or a random street dog, gets a marigold garland around its neck, a red <em>tika</em> on its forehead, and a feast of meat, eggs, and treats.</li>
+      <li><strong>Day 3 (Gai Tihar and Laxmi Puja):</strong> Cows are blessed in the morning, and at night every house lights up to welcome Laxmi, the goddess of prosperity.</li>
+      <li><strong>Day 4 (Goru Puja and Mha Puja):</strong> Oxen are honored, and Newars celebrate Nepal Sambat New Year with <em>Mha Puja</em>, where you literally worship your own body and soul.</li>
+      <li><strong>Day 5 (Bhai Tika):</strong> Sisters bless their brothers with a seven-color vertical <em>tika</em> and eternal purple <em>makhamali</em> flower garlands.</li>
+    </ul>
+
+    <h3>Dashain</h3>
+    <p>Right before Tihar is <strong>Dashain</strong>, Nepal's biggest festival of the year. It lasts fifteen days and celebrates Goddess Durga's victory over evil. Kathmandu practically empties out as millions pack onto buses and bikes to go home to their villages. Families grow sacred yellow barley shoots (<em>jamara</em>) in the dark, kids fly kites from rooftops, villages build giant bamboo swings (<em>linge ping</em>), and on the main day elders put red <em>tika</em> on younger foreheads and hand out crisp new cash.</p>
+
+    <h3>The rest of the year</h3>
+    <p>Once you spend a year in Nepal, you realize those three are just the start:</p>
+
+    <ul>
+      <li><strong>Gai Jatra (August):</strong> Probably the most thoughtful festival we have. Every Kathmandu Valley family that lost someone in the past year parades a decorated cow (or a young kid dressed as one) through town. It started when a grieving king wanted to show his queen she wasn't alone, and over time it turned into a national day of comedy and political satire. Grief turned into laughter.</li>
+      <li><strong>Indra Jatra (September):</strong> Eight days of street chaos in old Kathmandu. Massive wooden chariots pull the Living Goddess Kumari, Ganesh, and Bhairab through narrow alleys while red-masked <em>Lakhe</em> dancers leap through the crowd and a giant mask of Swet Bhairav pours free rice beer from its mouth.</li>
+      <li><strong>Teej (August or September):</strong> Women dress in bright red saris, feast with their mothers and sisters, fast the next day, and take over temple courtyards with non-stop folk singing and dancing.</li>
+      <li><strong>Maha Shivaratri (February or March):</strong> Hundreds of thousands of pilgrims and ash-covered <em>sadhus</em> pack into Pashupatinath Temple for bonfires, temple bells, and all-night chanting.</li>
+      <li><strong>The Three Lhosars (December to February):</strong> Gurung (<em>Tamu</em>), Tamang (<em>Sonam</em>), and Sherpa (<em>Gyalpo</em>) communities each celebrate their own lunar New Year across winter with prayer flags, crispy <em>khapse</em> pastries, and group dances.</li>
+      <li><strong>Chhath (Autumn, Tarai):</strong> Families stand waist-deep in rivers and ponds at sunset and sunrise, lighting thousands of clay lamps to thank the Sun. One of the most beautiful nights in Nepal.</li>
+      <li><strong>Maghi / Maghe Sankranti (Mid-January):</strong> New Year for the Tharu community with feasts and stick dances, and the turning point of winter in the hills where everyone eats molasses (<em>chaku</em>), sesame sweets, and yams.</li>
+      <li><strong>Bisket Jatra (Mid-April, Bhaktapur):</strong> A wild medieval New Year tug-of-war where two halves of the old brick city pull a giant wooden chariot through the streets.</li>
+      <li><strong>Ubhauli and Udhauli (Spring and Winter):</strong> Eastern Kirat (Rai and Limbu) planting and harvest festivals danced in huge <em>Sakela</em> circles that mimic birds and farming.</li>
+      <li><strong>Buddha Jayanti and Eid:</strong> Butter lamps glowing across Lumbini (the Buddha's birthplace) and Boudhanath in May, and community prayers and sweet <em>sewaiyan</em> feasts for Eid across the Tarai and Kathmandu.</li>
+    </ul>
+
+    <h2>Faith, Language, and Real Life Today</h2>
+
+    <p><strong>Religion:</strong> Roughly four out of five Nepalis identify as Hindu, alongside Buddhists, Muslims, Kirat followers (who carry the ancient oral <em>Mundhum</em> tradition), and Christians. Officially Nepal is a secular country. In everyday life, people don't draw hard walls between faiths. Go to Swayambhunath in the morning and you will see Hindus spinning Buddhist prayer wheels and Buddhists bowing at Hindu shrines ten steps away. Nobody thinks twice about it.</p>
+
+    <p><strong>Language:</strong> With over a hundred mother tongues across four completely unrelated language families, less than half of Nepal speaks Nepali as their first language. Yet almost everyone (roughly nine out of ten people) speaks it as a first or second language. So learning Nepali doesn't replace all those other tongues. It is simply the shared bridge that lets you talk to almost the entire country.</p>
+
+    <p><strong>An honest word on caste and modern Nepal:</strong> Postcards leave this out, so it is worth saying plainly. Back in 1854, the old Rana rulers tried to rank Nepal's diverse communities into one legal caste hierarchy (the <em>Muluki Ain</em>). Caste discrimination was outlawed decades ago, and younger Nepalis increasingly marry across old lines and push back against them, though surnames still carry history and social debates are very much alive.</p>
+
+    <p>At the same time, Nepal is not stuck in 1950. Kathmandu has specialty coffee shops, indie bands, startups, and terrible traffic. Meanwhile, over two million Nepalis live, study, and work abroad in Japan, Australia, the Gulf, Europe, and the US. A grandmother in a hill village might video-call her grandson in Kyoto or Sydney before cooking dinner over firewood.</p>
+
+    <h2>Four Everyday Habits Before You Learn Your First Word</h2>
+
+    <ul>
+      <li><strong>Namaste (नमस्ते):</strong> Press your palms together with a slight nod. It literally means "I bow to the divine in you," and it replaces handshakes with elders.</li>
+      <li><strong>Dai and Didi (दाइ / दिदी):</strong> Almost nobody is just a "stranger" in Nepal. You call an older guy <em>Dai</em> (older brother), an older woman <em>Didi</em> (older sister), and younger people <em>Bhai</em> or <em>Bahini</em>. Calling a taxi driver <em>Dai</em> or a shopkeeper <em>Didi</em> is instant warmth.</li>
+      <li><strong>Khana khanubhayo? (खाना खानुभयो?):</strong> Literally "Have you eaten?" That is our real version of "How are you?"</li>
+      <li><strong>Tapai vs. Timi (तपाईं / तिमी):</strong> Nepali has different levels of "you" depending on respect and closeness, and the verb at the end of the sentence changes to match. Knowing how people relate makes the grammar make sense right away.</li>
+    </ul>
+
+    <p style="margin-top: 32px;"><strong>Now you have the land, and you have the people. Next, let's get into the language itself.</strong></p>
+  </main>
+
+  <script>
+    const html = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('nepali-proto-theme');
+    if (saved === 'dark' || saved === 'light') html.setAttribute('data-theme', saved);
+    const sync = () => {
+      btn.textContent = html.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('nepali-proto-theme', next);
+      sync();
+    });
+  </script>
+</body>
+</html>
