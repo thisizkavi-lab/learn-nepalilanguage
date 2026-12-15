@@ -254,18 +254,22 @@ a:hover {
 
 .nepali-font.nepali-audio-playable {
     cursor: pointer;
-    transition: color 0.15s ease;
+    text-decoration: underline dotted color-mix(in srgb, var(--link-color) 55%, transparent);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 .nepali-font.nepali-audio-playable:hover,
 .nepali-font.nepali-audio-playable:focus-visible {
     color: var(--link-color);
+    text-decoration-color: var(--link-color);
     outline: none;
 }
 
 .nepali-font.nepali-audio-playable.is-playing {
     color: var(--link-color);
-    text-decoration: underline;
+    text-decoration: underline solid var(--link-color);
     text-underline-offset: 4px;
 }
 
