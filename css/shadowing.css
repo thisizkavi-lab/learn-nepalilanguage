@@ -724,10 +724,12 @@ body.shadowing-body {
 }
 
 .expr-nepali {
-    font-family: 'Kalimati', 'Noto Sans Devanagari', sans-serif;
+    font-family: 'Noto Sans Devanagari', 'Kalimati', sans-serif;
     font-size: 1.28rem;
-    font-weight: 600;
-    line-height: 1.38;
+    font-weight: 500;
+    font-synthesis: none;
+    letter-spacing: normal;
+    line-height: 1.55;
     color: var(--text-main);
     margin-bottom: 4px;
     word-break: break-word;
@@ -978,13 +980,16 @@ body.shadowing-body {
 }
 
 .card-nepali-text {
-    font-family: 'Kalimati', 'Noto Sans Devanagari', sans-serif;
+    font-family: 'Noto Sans Devanagari', 'Kalimati', sans-serif;
     font-size: clamp(1.9rem, 4vw, 2.6rem);
-    font-weight: 700;
-    line-height: 1.35;
+    font-weight: 500;
+    font-synthesis: none;
+    letter-spacing: normal;
+    line-height: 1.55;
     color: var(--text-main);
     margin-bottom: 10px;
-    max-width: 18ch;
+    max-width: min(100%, 24ch);
+    overflow-wrap: break-word;
 }
 
 .card-support-wrap {
