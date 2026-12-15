@@ -220,7 +220,7 @@
     border-radius: 6px;
     background: var(--bg-surface);
     color: var(--text-main);
-    font-size: 1.25rem;
+    font-size: 1.4rem;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -294,14 +294,14 @@
 }
 
 .char-btn-small {
-    font-size: 0.875rem;
+    font-size: 1rem;
     border-radius: 4px;
     aspect-ratio: auto;
     padding: 4px 2px;
 }
 
 .char-btn-word {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     border-radius: 4px;
     aspect-ratio: auto;
     padding: 4px 6px;
