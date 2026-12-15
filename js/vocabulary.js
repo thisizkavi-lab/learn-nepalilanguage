@@ -143,10 +143,12 @@
         }
     };
 
-    // ── 2. Audio Controller & Web Speech Synthesis ──
+    // ── 2. Audio Controller (Curated Female Voice MP3s + Web Speech Fallback) ──
     const VocabularyAudio = {
         synth: window.speechSynthesis || null,
         nepaliVoice: null,
+        audioEl: null,
+        sequenceTimer: null,
         isPlayingSequence: false,
         sequenceQueue: [],
         currentIndex: -1,
@@ -155,6 +157,8 @@
         activeCardEl: null,
 
         init() {
+            this.audioEl = new Audio();
+            this.audioEl.preload = 'auto';
             if (!this.synth) return;
             const findVoice = () => {
                 const voices = this.synth.getVoices();
@@ -166,13 +170,7 @@
             }
         },
 
-        playSingle(entryOrText) {
-            if (!this.synth) {
-                alert('Audio synthesis is not supported on this browser.');
-                return;
-            }
-            this.synth.cancel();
-
+        cleanText(entryOrText) {
             let textToSpeak = '';
             if (typeof entryOrText === 'string') {
                 textToSpeak = entryOrText;
@@ -181,17 +179,89 @@
             } else if (entryOrText && entryOrText.nep) {
                 textToSpeak = entryOrText.nep;
             }
+            let clean = String(textToSpeak || '').replace(/\(.*?\)/g, '').trim();
+            if (clean.includes(';')) clean = clean.split(';')[0].trim();
+            if (clean.includes('/')) clean = clean.split('/')[0].trim();
+            return clean;
+        },
 
-            let cleanText = textToSpeak.replace(/\(.*?\)/g, '').trim();
-            if (cleanText.includes(';')) cleanText = cleanText.split(';')[0].trim();
-            if (cleanText.includes('/')) cleanText = cleanText.split('/')[0].trim();
+        getAudioUrl(cleanText) {
+            const manifest = window.VOCAB_AUDIO_MANIFEST;
+            if (!manifest || !manifest.files || !cleanText) return null;
+            const file = manifest.files[cleanText];
+            if (!file) return null;
+            return `${manifest.basePath || 'assets/audio/vocab/'}${file}`;
+        },
 
+        stopCurrentPlayback() {
+            if (this.sequenceTimer) {
+                clearTimeout(this.sequenceTimer);
+                this.sequenceTimer = null;
+            }
+            if (this.audioEl) {
+                this.audioEl.onended = null;
+                this.audioEl.onerror = null;
+                try {
+                    this.audioEl.pause();
+                    this.audioEl.currentTime = 0;
+                } catch (_) {}
+            }
+            if (this.synth) {
+                try { this.synth.cancel(); } catch (_) {}
+            }
+        },
+
+        playClip(cleanText, onComplete) {
+            this.stopCurrentPlayback();
+            if (!cleanText) {
+                if (onComplete) onComplete();
+                return;
+            }
+
+            const url = this.getAudioUrl(cleanText);
+            if (url && this.audioEl) {
+                this.audioEl.src = url;
+                this.audioEl.playbackRate = this.playbackSpeed;
+                this.audioEl.onended = () => {
+                    if (onComplete) onComplete();
+                };
+                this.audioEl.onerror = () => {
+                    this.speakFallback(cleanText, onComplete);
+                };
+                const playPromise = this.audioEl.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {
+                        this.speakFallback(cleanText, onComplete);
+                    });
+                }
+                return;
+            }
+
+            this.speakFallback(cleanText, onComplete);
+        },
+
+        speakFallback(cleanText, onComplete) {
+            if (!this.synth) {
+                if (onComplete) onComplete();
+                return;
+            }
+            try { this.synth.cancel(); } catch (_) {}
             const utter = new SpeechSynthesisUtterance(cleanText);
             utter.lang = 'ne-NP';
             utter.rate = this.playbackSpeed;
             if (this.nepaliVoice) utter.voice = this.nepaliVoice;
-
+            utter.onend = () => { if (onComplete) onComplete(); };
+            utter.onerror = () => { if (onComplete) onComplete(); };
             this.synth.speak(utter);
+        },
+
+        playSingle(entryOrText) {
+            if (this.isPlayingSequence) {
+                this.pauseSequence();
+            }
+            const cleanText = this.cleanText(entryOrText);
+            if (!cleanText) return;
+            this.playClip(cleanText, null);
         },
 
         playModule(moduleId) {
@@ -217,7 +287,7 @@
 
         pauseSequence() {
             this.isPlayingSequence = false;
-            if (this.synth) this.synth.cancel();
+            this.stopCurrentPlayback();
             this.updatePlayerUI();
             this.clearActiveHighlight();
         },
@@ -248,36 +318,15 @@
             this.highlightCard(entry.id);
             this.updatePlayerUI();
 
-            if (!this.synth) return;
-            this.synth.cancel();
-
-            let cleanText = entry.nepaliText.replace(/\(.*?\)/g, '').trim();
-            if (cleanText.includes(';')) cleanText = cleanText.split(';')[0].trim();
-            if (cleanText.includes('/')) cleanText = cleanText.split('/')[0].trim();
-
-            const utter = new SpeechSynthesisUtterance(cleanText);
-            utter.lang = 'ne-NP';
-            utter.rate = this.playbackSpeed;
-            if (this.nepaliVoice) utter.voice = this.nepaliVoice;
-
-            utter.onend = () => {
+            const cleanText = this.cleanText(entry);
+            this.playClip(cleanText, () => {
                 if (this.isPlayingSequence) {
-                    setTimeout(() => {
+                    this.sequenceTimer = setTimeout(() => {
+                        this.sequenceTimer = null;
                         this.playNextInSequence();
-                    }, 800);
+                    }, 700);
                 }
-            };
-
-            utter.onerror = (err) => {
-                console.warn('SpeechSynthesis error:', err);
-                if (this.isPlayingSequence) {
-                    setTimeout(() => {
-                        this.playNextInSequence();
-                    }, 1000);
-                }
-            };
-
-            this.synth.speak(utter);
+            });
         },
 
         highlightCard(id) {
@@ -302,6 +351,10 @@
             const statusText = document.getElementById('player-status-text');
             const repeatBtn = document.getElementById('player-repeat-btn');
             const speedBtn = document.getElementById('player-speed-btn');
+
+            if (this.audioEl) {
+                this.audioEl.playbackRate = this.playbackSpeed;
+            }
 
             if (playBtn) {
                 if (this.isPlayingSequence) {
