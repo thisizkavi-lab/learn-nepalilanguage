@@ -67,7 +67,7 @@ async function boot(t, { hash = '#library', seed = {}, beforeScripts } = {}) {
 test('Existing authored stories and vocabulary remain byte-identical', () => {
     for (const [file, expected] of [
         ['js/reading-stories.js', '46c822b55dee66ec9f3a7be7080815e18668892c'],
-        ['js/vocabulary-data.js', '6749eb2af759cfcacf05690899df31843161956e'],
+        ['js/vocabulary-data.js', '90702edda11a20e15b1ceff5d2dbbc241a86783f'],
     ]) {
         const data = fs.readFileSync(path.join(root, file));
         const digest = crypto.createHash('sha1').update(`blob ${data.length}\0`).update(data).digest('hex');

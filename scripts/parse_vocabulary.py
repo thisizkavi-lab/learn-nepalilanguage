@@ -251,26 +251,26 @@ NUMBERS_MAP = {
 }
 
 COUNTRY_NATIONALITY_PAIRS = [
-    {"country": "United States of America", "countryNepali": "संयुक्त राज्य अमेरिका", "nationality": "American", "nationalityNepali": "अमेरिकी", "flag": "🇺🇸"},
+    {"country": "United States of America", "countryNepali": "अमेरिका", "nationality": "American", "nationalityNepali": "अमेरिकी", "flag": "🇺🇸"},
     {"country": "Argentina", "countryNepali": "अर्जेन्टिना", "nationality": "Argentinian", "nationalityNepali": "अर्जेन्टिनी", "flag": "🇦🇷"},
     {"country": "Brazil", "countryNepali": "ब्राजिल", "nationality": "Brazilian", "nationalityNepali": "ब्राजिलियन", "flag": "🇧🇷"},
-    {"country": "Canada", "countryNepali": "क्यानडा", "nationality": "Canadian", "nationalityNepali": "क्यानाडेली", "flag": "🇨🇦"},
+    {"country": "Canada", "countryNepali": "क्यानडा", "nationality": "Canadian", "nationalityNepali": "क्यानेडियन", "flag": "🇨🇦"},
     {"country": "China", "countryNepali": "चीन", "nationality": "Chinese", "nationalityNepali": "चिनियाँ", "flag": "🇨🇳"},
-    {"country": "Egypt", "countryNepali": "इजिप्ट", "nationality": "Egyptian", "nationalityNepali": "इजिप्टेली; मिस्री", "flag": "🇪🇬"},
+    {"country": "Egypt", "countryNepali": "इजिप्ट", "nationality": "Egyptian", "nationalityNepali": "इजिप्सियन", "flag": "🇪🇬"},
     {"country": "France", "countryNepali": "फ्रान्स", "nationality": "French", "nationalityNepali": "फ्रान्सेली", "flag": "🇫🇷"},
     {"country": "Germany", "countryNepali": "जर्मनी", "nationality": "German", "nationalityNepali": "जर्मन", "flag": "🇩🇪"},
-    {"country": "Greece", "countryNepali": "ग्रीस", "nationality": "Greek", "nationalityNepali": "ग्रिक; ग्रीसको नागरिक", "flag": "🇬🇷"},
+    {"country": "Greece", "countryNepali": "ग्रिस", "nationality": "Greek", "nationalityNepali": "ग्रिक", "flag": "🇬🇷"},
     {"country": "India", "countryNepali": "भारत", "nationality": "Indian", "nationalityNepali": "भारतीय", "flag": "🇮🇳"},
     {"country": "Japan", "countryNepali": "जापान", "nationality": "Japanese", "nationalityNepali": "जापानी", "flag": "🇯🇵"},
     {"country": "Mexico", "countryNepali": "मेक्सिको", "nationality": "Mexican", "nationalityNepali": "मेक्सिकन", "flag": "🇲🇽"},
-    {"country": "Mongolia", "countryNepali": "मङ्गोलिया", "nationality": "Mongolian", "nationalityNepali": "मङ्गोलियाली", "flag": "🇲🇳"},
+    {"country": "Mongolia", "countryNepali": "मङ्गोलिया", "nationality": "Mongolian", "nationalityNepali": "मङ्गोलियन", "flag": "🇲🇳"},
     {"country": "Pakistan", "countryNepali": "पाकिस्तान", "nationality": "Pakistani", "nationalityNepali": "पाकिस्तानी", "flag": "🇵🇰"},
-    {"country": "Poland", "countryNepali": "पोल्यान्ड", "nationality": "Polish", "nationalityNepali": "पोलिस; पोल्यान्डको", "flag": "🇵🇱"},
+    {"country": "Poland", "countryNepali": "पोल्यान्ड", "nationality": "Polish", "nationalityNepali": "पोलिस", "flag": "🇵🇱"},
     {"country": "Portugal", "countryNepali": "पोर्चुगल", "nationality": "Portuguese", "nationalityNepali": "पोर्चुगिज", "flag": "🇵🇹"},
     {"country": "Russia", "countryNepali": "रुस", "nationality": "Russian", "nationalityNepali": "रुसी", "flag": "🇷🇺"},
-    {"country": "Spain", "countryNepali": "स्पेन", "nationality": "Spanish", "nationalityNepali": "स्पेनी", "flag": "🇪🇸"},
-    {"country": "Turkey", "countryNepali": "टर्की", "nationality": "Turkish", "nationalityNepali": "टर्किस; टर्कीको", "flag": "🇹🇷"},
-    {"country": "United Kingdom", "countryNepali": "संयुक्त अधिराज्य; बेलायत", "nationality": "British", "nationalityNepali": "बेलायती", "flag": "🇬🇧"}
+    {"country": "Spain", "countryNepali": "स्पेन", "nationality": "Spanish", "nationalityNepali": "स्पेनिस", "flag": "🇪🇸"},
+    {"country": "Turkey", "countryNepali": "टर्की", "nationality": "Turkish", "nationalityNepali": "टर्किस", "flag": "🇹🇷"},
+    {"country": "United Kingdom", "countryNepali": "बेलायत", "nationality": "British", "nationalityNepali": "बेलायती", "flag": "🇬🇧"}
 ]
 
 vowels = {
