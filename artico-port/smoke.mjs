@@ -32,6 +32,31 @@ try{
   const page=await browser.newPage({viewport:{width:1280,height:900}})
   page.on('pageerror',error=>errors.push(String(error.stack||error)))
   await page.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort())
+  await check('History has ten landscape PNGs and no language selector strip',async()=>{
+    await page.goto(base+'index.html?learn=en#history',{waitUntil:'domcontentloaded'})
+    const chapter=page.locator('#main-content-inner[data-lesson-id="history"]')
+    await chapter.waitFor()
+    const images=chapter.locator('.history-illustration img')
+    assert.equal(await images.count(),10)
+    assert.equal(await page.locator('#course-language-controls').isVisible(),false)
+    for(let i=0;i<10;i++){
+      const img=images.nth(i)
+      await img.scrollIntoViewIfNeeded()
+      const info=await img.evaluate(async element=>{
+        await element.decode()
+        const rect=element.getBoundingClientRect()
+        return {src:element.currentSrc,width:element.naturalWidth,height:element.naturalHeight,ratio:rect.width/rect.height}
+      })
+      assert(info.src.endsWith('.png'),'History image is not PNG: '+info.src)
+      assert.equal(info.width,900)
+      assert.equal(info.height,600)
+      assert(Math.abs(info.ratio-1.5)<0.02,'History image layout is not landscape')
+    }
+    await page.setViewportSize({width:390,height:844})
+    const bounds=await images.first().boundingBox()
+    assert(bounds&&bounds.width<=390&&Math.abs(bounds.width/bounds.height-1.5)<0.02,'Mobile history image is not responsive')
+    await page.setViewportSize({width:1280,height:900})
+  })
   await page.goto(base+'index.html#lesson-01',{waitUntil:'domcontentloaded'})
   const sidebar=page.locator('#vocabulary-library-link')
   await sidebar.waitFor()
