@@ -192,8 +192,11 @@
         container.querySelectorAll('.nepali-font').forEach((el) => {
             if (el.dataset.audioBound === '1') return;
             const phrase = normalizePhrase(el.textContent);
-            const src = lessonClips[phrase];
+            let src = lessonClips[phrase];
             if (!src) return;
+            if (src.startsWith('assets/audio/lessons/') && !src.includes('?')) {
+                src += '?v=2';
+            }
             bindInteractive(el, phrase, src, 'nepali-audio-playable', 14, '');
         });
     }
