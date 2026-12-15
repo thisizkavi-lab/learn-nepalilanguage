@@ -1388,25 +1388,33 @@ body,
 /* Short History — editorial illustrations & archival photography */
 .history-illustration {
     margin: 1.25rem auto 1.85rem;
-    max-width: 440px;
+    max-width: 740px;
     width: 100%;
     text-align: center;
 }
 .history-illustration img {
     display: block;
-    max-width: 100%;
-    max-height: 340px;
-    width: auto;
+    width: 100%;
     height: auto;
+    aspect-ratio: 3 / 2;
     margin: 0 auto;
     border-radius: 8px;
     background: #ffffff;
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    object-fit: cover;
+}
+/* Preserve full portraits when previewing the raw, unbuilt source. */
+.history-illustration img[src$="jung_bahadur_rana.webp"],
+.history-illustration img[src$="king_mahendra.webp"] {
     object-fit: contain;
+    background: #ece8e1;
+}
+.content:has(> #main-content-inner[data-lesson-id="history"]) #course-language-controls {
+    display: none;
 }
 .history-illustration figcaption {
-    max-width: 420px;
+    max-width: 680px;
     margin: 0.55rem auto 0;
     font-size: 0.8rem;
     line-height: 1.45;
@@ -1428,7 +1436,6 @@ body,
         max-width: 100%;
     }
     .history-illustration img {
-        max-height: 280px;
         border-radius: 6px;
     }
     .history-illustration figcaption {
