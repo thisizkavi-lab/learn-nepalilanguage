@@ -3,6 +3,10 @@ on:
   push:
     branches: [main, feature/artico-nepali-vocabulary]
   workflow_dispatch:
+# Cancel superseded builds before they can publish an older revision.
+concurrency:
+  group: nepali-learning-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
   actions: read
