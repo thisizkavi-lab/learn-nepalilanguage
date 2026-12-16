@@ -821,24 +821,8 @@
       svgEl.appendChild(line);
     }
 
-    // Render the built-in geometry directly, without an unrelated font outline.
-    const construction = svgEl.id === 'stroke-studio-svg' && highlightIdx === -1 && !opts.playing;
-    const known = !strokes.some(st => st.label.startsWith('Trace "'));
-    if (showGuide && construction && known) {
-      const grid = document.createElementNS(ns, 'g');
-      grid.setAttribute('data-construction-grid', '');
-      for (let at = 10; at <= 90; at += 10) {
-        for (const pts of [[at, 10, at, 90], [8, at, 92, at]]) {
-          const line = document.createElementNS(ns, 'line');
-          ['x1', 'y1', 'x2', 'y2'].forEach((key, i) => line.setAttribute(key, pts[i]));
-          line.setAttribute('stroke', isDark ? '#38414f' : '#e2e8f0');
-          line.setAttribute('stroke-width', '0.26');
-          grid.appendChild(line);
-        }
-      }
-      svgEl.insertBefore(grid, svgEl.children[1] || null);
-    }
-    if (showGuide && (!construction || !known)) {
+    // The Name Studio keeps its existing stroke preview.
+    if (showGuide) {
       const ghost = document.createElementNS(ns, 'text');
       ghost.setAttribute('x', '50');
       ghost.setAttribute('y', '67');
@@ -848,16 +832,15 @@
       ghost.setAttribute('font-size', charStr.length > 2 ? '50' : '58');
       ghost.setAttribute('fill', 'currentColor');
       ghost.setAttribute('opacity', '0.55');
-      if (!construction) ghost.setAttribute('mask', `url(#${maskId})`);
+      ghost.setAttribute('mask', `url(#${maskId})`);
       ghost.textContent = charStr;
       svgEl.appendChild(ghost);
     }
 
-    if (!showGuide || (construction && !known)) return [];
+    if (!showGuide) return [];
 
     // Draw stroke paths with start numbers + directional arrows
     const pathEls = [];
-    const anchors = [];
     strokes.forEach((st, idx) => {
       const isFocused = highlightIdx === -1 || highlightIdx === idx;
       const col = st.top ? topCol : accentCol;
@@ -871,7 +854,7 @@
       path.setAttribute('stroke-linecap', 'round');
       path.setAttribute('stroke-linejoin', 'round');
       path.setAttribute('opacity', isFocused ? '0.88' : '0.32');
-      if (!construction && !st.d.includes('A ')) {
+      if (!st.d.includes('A ')) {
         path.setAttribute('marker-end', isFocused ? markerId : 'url(#arrow-muted)');
       }
       svgEl.appendChild(path);
@@ -879,18 +862,6 @@
 
       const start = st.d.match(/^M\s*([-\d.]+)[\s,]+([-\d.]+)/i);
       const pt = start ? { x: Number(start[1]), y: Number(start[2]) } : { x: 0, y: 0 };
-      if (construction) {
-        const point = document.createElementNS(ns, 'circle');
-        point.setAttribute('cx', pt.x);
-        point.setAttribute('cy', pt.y);
-        point.setAttribute('r', '1.05');
-        point.setAttribute('fill', isDark ? '#161b23' : '#fff');
-        point.setAttribute('stroke', col);
-        point.setAttribute('stroke-width', '0.48');
-        point.setAttribute('data-stroke-anchor', 'start');
-        anchors.push(point);
-        return;
-      }
       // Numbered starts remain available in the existing step/play view.
       const g = document.createElementNS(ns, 'g');
       g.setAttribute('opacity', isFocused ? '1' : '0.35');
@@ -912,7 +883,6 @@
       svgEl.appendChild(g);
     });
 
-    anchors.forEach(point => svgEl.appendChild(point));
     return pathEls;
   }
 
@@ -981,66 +951,41 @@
     let currentRoman = 'a';
     let currentTag = 'Vowel · स्वर';
     let showGuide = true;
-    let activeStep = -1;
-
-    const svgEl = document.getElementById('stroke-studio-svg');
+    const template = document.getElementById('stroke-font-template');
     const canvasEl = document.getElementById('stroke-studio-canvas');
     const titleEl = document.getElementById('stroke-char-title');
     const romanEl = document.getElementById('stroke-char-roman');
     const tagEl = document.getElementById('stroke-char-tag');
-    const stepsEl = document.getElementById('stroke-steps-list');
-
     const drawer = createDrawingCanvas(canvasEl);
+
+    function fitTemplate() {
+      template.removeAttribute('transform');
+      const b = template.getBBox?.();
+      if (!b?.width || !b.height) return;
+      // A single uniform transform fits longer words without stretching the font.
+      const scale = Math.min(1, 84 / b.width, 84 / b.height);
+      template.setAttribute('transform', `translate(50 50) scale(${scale}) translate(${-b.x - b.width / 2} ${-b.y - b.height / 2})`);
+    }
+
+    document.fonts?.load('65px "Stroke Kalam"', 'अक').then(fitTemplate, () => {});
 
     function loadCharacter(ch, roman, tag) {
       currentChar = ch;
       currentRoman = roman || romanizeAkshara(ch);
       currentTag = tag || 'Devanagari';
-      activeStep = -1;
-
       titleEl.textContent = currentChar;
       romanEl.textContent = currentRoman;
       tagEl.textContent = currentTag;
-
-      const strokes = getStrokesForChar(currentChar);
-      renderStrokeSVG(svgEl, currentChar, strokes, { showGuide, highlightIdx: -1 });
+      template.textContent = currentChar;
+      fitTemplate();
       drawer.clear();
-
-      stepsEl.innerHTML = '';
-      strokes.forEach((st, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'stroke-step-item' + (st.top ? ' is-shirorekha' : '');
-        btn.innerHTML = `<span class="stroke-step-num">${idx + 1}</span><span>${st.label}</span>`;
-        btn.addEventListener('click', () => {
-          activeStep = idx;
-          stepsEl.querySelectorAll('.stroke-step-item').forEach((el, i) => el.classList.toggle('is-active', i === idx));
-          renderStrokeSVG(svgEl, currentChar, strokes, { showGuide: true, highlightIdx: idx });
-        });
-        stepsEl.appendChild(btn);
-      });
     }
 
-    document.getElementById('stroke-play-btn').addEventListener('click', () => {
-      const strokes = getStrokesForChar(currentChar);
-      showGuide = true;
-      document.getElementById('stroke-guide-btn').textContent = 'Hide Guide';
-      animateStrokesOnSVG(svgEl, currentChar, strokes, (idx) => {
-        stepsEl.querySelectorAll('.stroke-step-item').forEach((el, i) => el.classList.toggle('is-active', i === idx));
-      });
-    });
-
-    document.getElementById('stroke-step-btn').addEventListener('click', () => {
-      const strokes = getStrokesForChar(currentChar);
-      activeStep = (activeStep + 1) % strokes.length;
-      stepsEl.querySelectorAll('.stroke-step-item').forEach((el, i) => el.classList.toggle('is-active', i === activeStep));
-      renderStrokeSVG(svgEl, currentChar, strokes, { showGuide: true, highlightIdx: activeStep });
-    });
-
-    document.getElementById('stroke-guide-btn').addEventListener('click', (e) => {
+    document.getElementById('stroke-guide-btn').addEventListener('click', (event) => {
       showGuide = !showGuide;
-      e.currentTarget.textContent = showGuide ? 'Hide Guide' : 'Show Guide';
-      renderStrokeSVG(svgEl, currentChar, getStrokesForChar(currentChar), { showGuide, highlightIdx: -1 });
+      template.classList.toggle('is-hidden', !showGuide);
+      canvasEl.setAttribute('aria-label', showGuide ? 'Trace the character here' : 'Draw the character here');
+      event.currentTarget.textContent = showGuide ? 'Hide Guide' : 'Show Guide';
     });
 
     document.getElementById('stroke-undo-btn').addEventListener('click', () => drawer.undo());

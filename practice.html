@@ -21,6 +21,15 @@
             } catch (_) { /* Keep the default theme when browser storage is unavailable. */ }
         })();
     </script>
+    <link rel="preload" href="assets/fonts/stroke-kalam/Kalam-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <style>
+      @font-face{font-family:"Stroke Kalam";src:url("assets/fonts/stroke-kalam/Kalam-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:block}
+      #stroke-studio-host .stroke-studio-body{display:block}
+      #stroke-studio-host .stroke-canvas-stage{width:min(100%,26rem);height:auto;aspect-ratio:1;margin-inline:auto}
+      #stroke-font-template{font-family:"Stroke Kalam";font-weight:400;fill:#8999ae;opacity:.56}
+      #stroke-font-template.is-hidden{visibility:hidden}
+      #stroke-font-caption{margin:.6rem 0 0;text-align:center;color:var(--ed-muted);font-size:.82rem}
+    </style>
 </head>
 
 <body data-nepali-font="kalam" class="ed-polished ed-writing">
@@ -113,7 +122,7 @@
     <div class="practice-layout" id="section-characters" role="tabpanel" aria-labelledby="tab-btn-practice">
         <div class="practice-main">
             <!-- Interactive Geometric Stroke Studio -->
-            <section class="stroke-studio-card" id="stroke-studio-host" aria-label="Interactive geometric stroke writing studio">
+            <section class="stroke-studio-card" id="stroke-studio-host" aria-label="Devanagari tracing studio">
                 <div class="stroke-studio-top">
                     <div class="stroke-char-meta">
                         <span class="stroke-char-title" id="stroke-char-title" lang="ne">अ</span>
@@ -121,8 +130,6 @@
                         <span class="stroke-char-tag" id="stroke-char-tag">Vowel · स्वर</span>
                     </div>
                     <div class="stroke-controls-row">
-                        <button type="button" class="ed-pill-btn is-primary" id="stroke-play-btn">▶ Play Strokes</button>
-                        <button type="button" class="ed-pill-btn" id="stroke-step-btn">Next Step</button>
                         <button type="button" class="ed-pill-btn" id="stroke-guide-btn">Hide Guide</button>
                         <button type="button" class="ed-pill-btn" id="stroke-speak-btn">🔊 Listen</button>
                         <button type="button" class="ed-pill-btn" id="stroke-undo-btn">Undo</button>
@@ -131,13 +138,10 @@
                 </div>
                 <div class="stroke-studio-body">
                     <div class="stroke-canvas-stage">
-                        <svg class="stroke-svg-layer" id="stroke-studio-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
-                        <canvas class="stroke-draw-canvas" id="stroke-studio-canvas" aria-label="Draw the character here"></canvas>
+                        <svg class="stroke-svg-layer" id="stroke-studio-svg" viewBox="0 0 100 100" aria-hidden="true"><text id="stroke-font-template" x="50" y="68" text-anchor="middle" font-size="65" lang="ne">अ</text></svg>
+                        <canvas class="stroke-draw-canvas" id="stroke-studio-canvas" aria-label="Trace the character here"></canvas>
                     </div>
-                    <div class="stroke-guide-panel">
-                        <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ed-muted);">Stroke order</div>
-                        <div class="stroke-steps-list" id="stroke-steps-list"></div>
-                    </div>
+                    <p id="stroke-font-caption">Kalam · handwriting-style Devanagari</p>
                 </div>
             </section>
 
@@ -146,7 +150,6 @@
                 <div class="empty-state">
                     <div class="empty-icon">लेख्नुहोस्</div>
                     <p>Select characters from the sidebar to build a printable tracing sheet below.</p>
-                    <p class="empty-hint">Click any letter to study its strokes above and add it to your worksheet.</p>
                 </div>
             </main>
         </div>
@@ -404,7 +407,7 @@
 
     <!-- Scripts -->
     <script src="js/practice.js"></script>
-    <script src="js/stroke-engine.js?v=4"></script>
+    <script src="js/stroke-engine.js?v=5"></script>
     <script src="js/writing-prompts-data.js"></script>
     <script src="js/writing-prompts.js?v=2"></script>
 </body>
