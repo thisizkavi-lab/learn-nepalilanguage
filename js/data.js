@@ -180,138 +180,130 @@ const courseData = [
                         id: "the-people",
                         title: "The People",
                         content: `
-<div class="people-cultures-page people-portrait">
-    <p>Nepal is small on the map.<br>It is not small in diversity.</p>
-    <p>People often imagine Nepal as a country of mountains, temples and villages. All of that exists. So do the crowded cities, the flat southern plains, the languages you may never have heard, and the millions of families connected to life abroad.</p>
-    <div class="pc-stats">
-        <div class="pc-stat"><strong>29.2M</strong><span>people</span></div>
-        <div class="pc-stat"><strong>142</strong><span>caste and ethnic groups</span></div>
-        <div class="pc-stat"><strong>124</strong><span>mother tongues</span></div>
-        <div class="pc-stat"><strong>10</strong><span>recorded religions</span></div>
-    </div>
-    <p class="pc-mosaic-caption">National census, 2021. These are recorded identities, not fixed divisions between people.</p>
-    <p>There is no single Nepali ethnicity. No single Nepali language that everyone grows up speaking. No single way to be Nepali.</p>
+<h2>The Software (The People: Who Is Nepal?)</h2>
 
-    <hr class="section-divider">
-    <h2>Many histories, one country</h2>
-    <p>Before Nepal was one country, it was already many cultural worlds. The plains in the south connect with northern India. The high valleys in the north connect with Tibet. Between them lie the hills and the Kathmandu Valley, where people developed their own kingdoms, languages and ways of life.</p>
-    <p>Those worlds have mixed for centuries. The communities below have historical roots in particular regions, but people now live throughout Nepal and beyond.</p>
+    <p>Okay. You have the land in your head now. Mountains at the top, hills in the middle, flat plains at the bottom.</p>
 
-    <h3>The hills</h3>
-    <p><strong>Khas-Arya (खस आर्य)</strong> includes Chhetri, Bahun (hill Brahman), Thakuri and Sanyasi/Dasnami communities. The old Khas kingdoms of western Nepal helped shape the language that became modern Nepali. Historically, Bahuns were associated with religious and scholarly roles, and Chhetris and Thakuris with military and ruling traditions. These are historical associations, not descriptions of individuals today.</p>
-    <p><strong>Magar (मगर)</strong> communities have long histories in the central and western hills. They have several languages and traditions, and were prominent in the history of the Gurkha regiments.</p>
-    <p><strong>Tamang (तामाङ)</strong> communities have deep roots in the hills around Kathmandu. Buddhism, local ritual traditions, Tamang languages and the Sonam Lhosar festival are important parts of their cultural heritage.</p>
-    <p><strong>Gurung (गुरुङ)</strong>, also called Tamu, have historical roots around the Annapurna and Gandaki region. Tamu Lhosar marks their traditional New Year. Gurungs and Magars are strongly associated with Gurkha military history, but Gurkha itself is not an ethnicity.</p>
-    <div class="pc-photo-pair"><figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Tamang_Sonam_Losar_2019.jpg/1280px-Tamang_Sonam_Losar_2019.jpg" alt="People taking part in the Tamang Sonam Lhosar celebration."><figcaption class="pc-credit">Sonam Lhosar, Kathmandu, 2019. <a href="https://commons.wikimedia.org/wiki/File:Tamang_Sonam_Losar_2019.jpg" target="_blank" rel="noopener">S Pakhrin</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption></figure><figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Gurung_Tamu_Lhosar_2018_01.jpg/1280px-Gurung_Tamu_Lhosar_2018_01.jpg" alt="Participants at the Gurung Tamu Lhosar celebration."><figcaption class="pc-credit">Tamu Lhosar, Kathmandu, 2018. <a href="https://commons.wikimedia.org/wiki/File:Gurung_Tamu_Lhosar_2018_01.jpg" target="_blank" rel="noopener">S Pakhrin</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption></figure></div>
-    <p>In the eastern hills are <strong>Rai (राई)</strong>, <strong>Limbu / Yakthung (लिम्बू / याक्थुङ)</strong>, Yakkha and Sunuwar communities, among others. Their histories are often connected with the Kirat world. Mundhum is a living body of oral stories, rituals and ancestral knowledge. Rai is an umbrella identity with many different languages.</p>
-    <p>There are also smaller communities such as Chepang, Majhi, Kumal and Raute, each with its own history. Being small in number does not make a culture less important.</p>
+    <p>Now let's talk about the people who actually live on it.</p>
 
-    <h3>Kathmandu Valley</h3>
-    <p>The <strong>Newar / Newa (नेवार / नेवाः)</strong> communities shaped much of the valley's historic urban life. Their architecture, festivals, metalwork, trade, music and food are still visible throughout Kathmandu, Patan and Bhaktapur.</p>
-    <figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Indra_Jatra,_Kathmandu_Durbar_Square.jpg/1280px-Indra_Jatra,_Kathmandu_Durbar_Square.jpg" alt="A crowd gathered at Kathmandu Durbar Square for Indra Jatra."><figcaption class="pc-credit">Indra Jatra, Kathmandu Durbar Square. <a href="https://commons.wikimedia.org/wiki/File:Indra_Jatra,_Kathmandu_Durbar_Square.jpg" target="_blank" rel="noopener">Shadow Ayush</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
-    <p>Newar culture contains both Hindu and Buddhist traditions, as well as its own social groups. Its historic language, Nepal Bhasa (नेपाल भाषा), is different from Nepali.</p>
+    <p>If a country is flat, one empire usually rolls through and turns everyone into roughly the same culture. Nepal is the exact opposite of flat. Valley after valley, ridge after ridge, people walked in from every direction over thousands of years and stayed in their own pockets. They kept their own languages, their own clothes, their own food, and even their own New Year dates.</p>
 
-    <h3>The Himalaya</h3>
-    <p>In the north are <strong>Sherpa (शेर्पा)</strong> communities, especially in the Khumbu region, with strong ties to Tibetan Buddhist culture. Sherpa is the name of a people, not another word for mountain guide.</p>
-    <p>Thakali, Lopa, Dolpo, Hyolmo and other Himalayan communities have distinct histories. In different valleys, farming, herding, monasteries and trade across the mountains shaped everyday life.</p>
-    <figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Tengboche_Buddhist_Monastery,_Nepal.jpg/1280px-Tengboche_Buddhist_Monastery,_Nepal.jpg" alt="Tengboche Buddhist monastery in the Himalaya."><figcaption class="pc-credit">Tengboche monastery, Khumbu. <a href="https://commons.wikimedia.org/wiki/File:Tengboche_Buddhist_Monastery,_Nepal.jpg" target="_blank" rel="noopener">Vyacheslav Argenberg</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+    <p>Today Nepal has roughly 30 million people, well over a hundred ethnic groups, and more than a hundred living languages. And here is the first thing that surprises almost everyone: the whole world pictures snow and yaks, yet more than half of Nepal actually lives down in the flat, hot southern plains (the Tarai). Only a small fraction lives up in the high snow.</p>
 
-    <h3>The southern plains</h3>
-    <p>South of the hills lies the Tarai (तराई). Its fertile plains are home to many communities and languages.</p>
-    <p><strong>Tharu (थारू)</strong> communities have deep roots across the plains. They include distinct regional groups with their own languages, dances, food and festivals. Maghi is an important celebration for many Tharu families.</p>
-    <p><strong>Madhesi (मधेसी)</strong> describes a broad regional and cultural identity, not a single caste or ethnic group. The southern plains include Yadav, Teli, Kurmi, Kushwaha, Kayastha, Brahman, Dalit and Muslim communities, among many others. Maithili, Bhojpuri, Bajjika and Awadhi cultures extend across the Nepal–India border. Many Tharu and other communities identify separately rather than as Madhesi.</p>
-    <div class="pc-photo-pair"><figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Tharu_Dance_during_Maghi.jpg/1280px-Tharu_Dance_during_Maghi.jpg" alt="Tharu dancers celebrating Maghi in Rautahat."><figcaption class="pc-credit">Maghi celebration, Rautahat. <a href="https://commons.wikimedia.org/wiki/File:Tharu_Dance_during_Maghi.jpg" target="_blank" rel="noopener">Sussidip</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure><figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Janaki_Mandir_Janakpur_Nepal.jpg/1280px-Janaki_Mandir_Janakpur_Nepal.jpg" alt="Janaki Mandir temple in Janakpur."><figcaption class="pc-credit">Janaki Mandir, Janakpur. <a href="https://commons.wikimedia.org/wiki/File:Janaki_Mandir_Janakpur_Nepal.jpg" target="_blank" rel="noopener">Baap8969</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></figcaption></figure></div>
-    <p>Nepali Muslims have lived in Nepal for centuries. Many live in the Tarai, but Muslim communities also exist elsewhere. Rajbanshi, Dhimal and Santhal communities are among the other peoples with long histories in the eastern plains.</p>
+    <h2>Why Nepalis Don't All Look the Same</h2>
 
-    <hr class="section-divider">
-    <h2>What do these labels mean?</h2>
-    <p>A nationality, an ethnicity, a caste, a language and a religion are different things. A person can be Nepali, identify as Tamang, speak Nepali at work and practise Buddhism. None of these identities cancels the others.</p>
-    <div class="people-labels">
-        <div><strong>Janajati · जनजाति</strong><p>A broad term for Indigenous nationalities, including many of the peoples described above. They do not share one language or culture.</p></div>
-        <div><strong>Dalit · दलित</strong><p>An umbrella identity for communities historically subjected to caste-based exclusion, in both the hills and plains. Not a single caste.</p></div>
-        <div><strong>Madhesi · मधेसी</strong><p>A broad regional and cultural identity connected with the southern plains. It is not interchangeable with every resident of the Tarai.</p></div>
-    </div>
-    <p>To understand caste in Nepal, it helps to know one date: 1854. The Muluki Ain, a national legal code, formally ranked many communities within a caste hierarchy. Restrictions affected social contact, marriage and work. The legal order was reformed in 1963; caste discrimination and untouchability are prohibited today.</p>
-    <p>Hill Dalit communities include Bishwokarma, Pariyar and Mijar. In the Tarai, examples include Musahar, Chamar/Ram and Dusadh/Paswan. Historical discrimination remains relevant to people's lives, but no person's occupation, character or worth follows from their caste.</p>
-    <p>A law can change in a day. Social habits take longer. Caste and ethnicity still matter in some families and institutions, while their importance varies greatly across people and places.</p>
+    <p>Let's just talk about the first thing every foreigner notices within ten minutes of landing in Kathmandu (and is usually a little shy to ask).</p>
 
-    <hr class="section-divider">
-    <h2>Many languages, one shared language</h2>
-    <p>Nepali is the official language of the federation and a common language between communities. Yet in the 2021 census, fewer than half of the population reported it as their mother tongue.</p>
-    <div class="people-language-chart" aria-label="Selected mother tongues, national census 2021">
-        <div class="people-lang-row"><span>Nepali <small>नेपाली</small></span><div class="people-lang-track"><div style="width:44.9%"></div></div><b>44.9%</b></div><div class="people-lang-row"><span>Maithili <small>मैथिली</small></span><div class="people-lang-track"><div style="width:11.1%"></div></div><b>11.1%</b></div><div class="people-lang-row"><span>Bhojpuri <small>भोजपुरी</small></span><div class="people-lang-track"><div style="width:6.2%"></div></div><b>6.2%</b></div><div class="people-lang-row"><span>Tharu <small>थारू</small></span><div class="people-lang-track"><div style="width:5.9%"></div></div><b>5.9%</b></div><div class="people-lang-row"><span>Tamang <small>तामाङ</small></span><div class="people-lang-track"><div style="width:4.9%"></div></div><b>4.9%</b></div><div class="people-lang-row"><span>Bajjika <small>बज्जिका</small></span><div class="people-lang-track"><div style="width:3.9%"></div></div><b>3.9%</b></div><div class="people-lang-row"><span>Other languages <small>अन्य भाषा</small></span><div class="people-lang-track"><div style="width:23.1%"></div></div><b>23.1%</b></div>
-    </div>
-    <p class="pc-mosaic-caption">Selected mother tongues; rounded. “Other” includes Awadhi, Nepal Bhasa, Magar languages, Doteli and many more.</p>
-    <p>Most languages in Nepal belong to two large families. Indo-Aryan includes Nepali, Maithili and Bhojpuri. Sino-Tibetan includes Tamang, Sherpa, Nepal Bhasa and many languages of the eastern hills. Nepal also has languages outside these two families, including Kusunda, which has no established relatives.</p>
-    <p>At home, a person may speak Tharu. In the market, Nepali. At school, English. Across the border, Maithili or Hindi. The combination varies, but multilingual life is common.</p>
-    <p>When you learn Nepali, you are learning a bridge between communities, not a replacement for their languages.</p>
+    <p>Walk down one street in Nepal, or meet a group of Nepalis living abroad in Tokyo, London, or Sydney. One Nepali friend looks like they could be from China, Korea, Japan, or Tibet. The person standing next to them looks like they could be from North India. A third person looks somewhere right in between. All of them are 100% Nepali, speaking Nepali to each other like cousins.</p>
 
-    <hr class="section-divider">
-    <h2>Religion and festivals</h2>
-    <p>Nepal was once officially a Hindu kingdom. Today it is a secular state. Its religious traditions remain deeply woven into everyday life.</p>
-    <div class="people-religion-bar" aria-label="2021 census: Hindu 81.2 percent, Buddhist 8.2 percent, Muslim 5.1 percent, Kirat 3.2 percent, Christian 1.8 percent, other 0.5 percent">
-        <span style="flex:81.2;background:#c88d4d"></span><span style="flex:8.2;background:#6b9b89"></span><span style="flex:5.1;background:#6a88b2"></span><span style="flex:3.2;background:#ad7597"></span><span style="flex:1.8;background:#a4a86c"></span><span style="flex:.5;background:#999"></span>
-    </div>
-    <div class="people-religion-key"><span>Hindu 81.2%</span><span>Buddhist 8.2%</span><span>Muslim 5.1%</span><span>Kirat 3.2%</span><span>Christian 1.8%</span><span>Other 0.5%</span></div>
-    <p class="pc-mosaic-caption">Religious identification in the 2021 census, rounded.</p>
-    <p>In Kathmandu, a shrine may be important to both Hindus and Buddhists. Kirat traditions preserve knowledge through rituals and oral stories. Families may share celebrations across religious boundaries. The census tells us what people identify as; it cannot fully describe what they practise.</p>
-    <p>Here are some of the celebrations you are likely to hear about:</p>
-    <div class="table-responsive"><table class="nepali-table people-festivals"><thead><tr><th>Festival</th><th>What it means in daily life</th></tr></thead><tbody>
-        <tr><td><strong>दशैं · Dashain</strong></td><td>Family reunions, blessings, tika and jamara, especially in Hindu traditions.</td></tr>
-        <tr><td><strong>तिहार · Tihar</strong></td><td>Lamps, flowers, songs, Bhai Tika and rituals honouring animals and deities.</td></tr>
-        <tr><td><strong>छठ · Chhath</strong></td><td>Offerings to the setting and rising sun, especially in the southern plains.</td></tr>
-        <tr><td><strong>ल्होसार · Lhosar</strong></td><td>New Year celebrations on different dates, including Tamang, Gurung and Himalayan traditions.</td></tr>
-        <tr><td><strong>साकेला · Sakela</strong></td><td>Rai community celebrations connected with seasonal cycles, dance and nature.</td></tr>
-        <tr><td><strong>माघी · Maghi</strong></td><td>An important Tharu festival associated with the New Year and community gatherings.</td></tr>
-        <tr><td><strong>इन्द्र जात्रा · Indra Jatra</strong></td><td>A major festival of Kathmandu, with processions, chariots and masked dances.</td></tr>
-        <tr><td><strong>बुद्ध जयन्ती · Buddha Jayanti</strong></td><td>Commemorates the Buddha, with observances at Buddhist sacred places.</td></tr>
-        <tr><td><strong>ईद · Eid</strong></td><td>Muslim prayers, family gatherings and celebration.</td></tr>
-    </tbody></table></div>
-    <p>Not every Nepali celebrates the same festivals. Even when families celebrate the same one, their rituals may differ.</p>
+    <p>The reason is simple. Look at the map. Nepal sits right where East Asia and South Asia meet.</p>
 
-    <hr class="section-divider">
-    <h2>Inside everyday life</h2>
-    <p>Culture is not only what people wear at festivals. It is also how they greet you, invite you into their home, speak to an elder and share a meal.</p>
-    <h3>Family and respect</h3>
-    <p>Kinship words extend beyond the family. You may hear someone call a shopkeeper दाइ (older brother) or a woman दिदी (older sister), even when they are strangers. The words make the relationship warmer and more familiar.</p>
-    <p>Even the word “you” has levels of closeness and respect:</p>
-    <div class="people-labels people-address">
-        <div><strong>तपाईं · tapāī̃</strong><p>Polite or respectful. A good default with strangers.</p></div>
-        <div><strong>तिमी · timī</strong><p>Familiar. Often used with friends or younger people.</p></div>
-        <div><strong>तँ · tã</strong><p>Very intimate; can sound rude or disrespectful outside close relationships.</p></div>
-    </div>
-    <p>These differences also change the verbs you use. Language tells you something about the relationship, not just the sentence.</p>
-    <h3>Hospitality and food</h3>
-    <p>Being offered tea or food is a familiar form of hospitality. A common greeting is खाना खानुभयो? — “Have you eaten?” Sometimes the question is less about food than care.</p>
-    <p>Dal bhat is widely eaten, but meals change from home to home. Rice, lentils, vegetables, roti, dhindo and many regional dishes reflect geography, farming and family traditions. In some households, people eat with the right hand; in others, they use spoons. Ask before entering a sacred place, taking photos or assuming what someone eats.</p>
-    <h3>Clothing and relationships</h3>
-    <p>Daura suruwal, Dhaka topi, sari and regional dress remain part of public and family celebrations. Everyday clothes often look much like those elsewhere in the world. Marriage may involve families, individual choice or both. Generational expectations, religion and community can shape those decisions differently.</p>
-    <p>Do not confuse one household's habits with the habits of a whole country.</p>
+    <p>Over thousands of years, people migrated in from both sides:</p>
 
-    <hr class="section-divider">
-    <h2>Nepal beyond the postcard</h2>
-    <figure class="pc-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Thamel_Kathmandu_(1).jpg/1280px-Thamel_Kathmandu_(1).jpg" alt="A contemporary street scene in Thamel, Kathmandu."><figcaption class="pc-credit">An ordinary street in Thamel, 2023. <a href="https://commons.wikimedia.org/wiki/File:Thamel_Kathmandu_(1).jpg" target="_blank" rel="noopener">Radosław Botev / Fundacja Nomos</a> · <a href="https://creativecommons.org/licenses/by/3.0/pl/" target="_blank" rel="noopener">CC BY 3.0 PL</a></figcaption></figure>
-    <p>Temples and old villages are not the whole of Nepali life. There are university students, office workers, farmers, software developers, drivers and shopkeepers. There are cafés, smartphones, film songs, football and late-night conversations with relatives abroad.</p>
-    <p>In 2021, about 2.19 million household members were recorded as absent abroad. Nearly one in four households had someone living overseas. For many families, work and study in another country are part of ordinary life.</p>
-    <p>Migration, education and cities bring people and languages together. Some traditions change; others are deliberately revived. A young person can listen to Korean music, wear traditional clothes at a festival and speak three languages in one day. There is no contradiction.</p>
+    <ul>
+      <li><strong>From the north and east:</strong> Groups like Gurung, Magar, Tamang, Rai, Limbu, Sherpa, and Thakali trace their roots back toward Tibet and the eastern Asian corridors. That is why many of them have East Asian facial features, their own Sino-Tibetan ancestral languages, and even foods that feel surprisingly East Asian. For example, in the eastern hills people eat fermented soybeans called <em>kinema</em>, which is basically Nepal's cousin to Japanese <em>natto</em>.</li>
+      <li><strong>From the west and south:</strong> Groups like Chhetri and Bahun (Hill Brahmans) came along the western Himalayan hills, bringing the early form of the Nepali language with them. Down in the flat southern plains, Madhesi communities settled with deep South Asian roots, languages, and culture shared across the plains.</li>
+      <li><strong>And right in the mix:</strong> Communities like the Newars of Kathmandu Valley and the indigenous Tharu of the southern plains carry centuries of blended heritage that belongs completely to Nepal.</li>
+    </ul>
 
-    <hr class="section-divider">
-    <h2>Words that help you understand Nepali life</h2>
-    <div class="table-responsive"><table class="nepali-table people-words"><thead><tr><th>Nepali</th><th>Pronunciation</th><th>Meaning</th></tr></thead><tbody>
-    <tr><td>नमस्ते</td><td>namaste</td><td>A respectful greeting</td></tr>
-    <tr><td>हजुर</td><td>hajur</td><td>Respectful address; also a polite response</td></tr>
-    <tr><td>दाइ / दिदी</td><td>dāi / didī</td><td>Older brother / sister</td></tr>
-    <tr><td>भाइ / बहिनी</td><td>bhāi / bahinī</td><td>Younger brother / sister</td></tr>
-    <tr><td>घर / परिवार</td><td>ghar / parivār</td><td>Home / family</td></tr>
-    <tr><td>गाउँ / सहर</td><td>gāũ / sahar</td><td>Village / city</td></tr>
-    <tr><td>जात / समुदाय</td><td>jāt / samudāya</td><td>Caste or social group / community</td></tr>
-    <tr><td>मातृभाषा</td><td>mātṛbhāṣā</td><td>Mother tongue</td></tr>
-    <tr><td>संस्कार / परम्परा</td><td>saṃskār / paramparā</td><td>Inherited customs and rituals / tradition</td></tr>
-    <tr><td>चाडपर्व</td><td>chāḍparva</td><td>Festivals</td></tr>
-    <tr><td>विदेश</td><td>videsh</td><td>Abroad</td></tr>
-    </tbody></table></div>
-    <p>Being Nepali is a shared identity, not a requirement to be the same.</p>
-</div>`
+    <p>Once you know that, Nepal clicks immediately. We are not mini-India and we are not mini-Tibet. We are the place where both worlds met, traded, intermarried, and became something else.</p>
+
+    <h2>Who Lives Where (and What People Wear)</h2>
+
+    <p>On a normal weekday in Kathmandu, young Nepalis wear jeans, hoodies, and sneakers just like anywhere else. Go to a wedding, a festival, or a village, though, and you will see how distinct each community's traditional dress is.</p>
+
+    <h3>Up in the high mountains (Himal)</h3>
+    <p>First myth to clear up: <strong>"Sherpa" is not a job title for a mountain guide.</strong> It is an ethnic group. The word literally means "people of the east," and their ancestors came from eastern Tibet into the Everest region centuries ago, alongside other mountain groups like the Thakali of Mustang and the people of Dolpo. Long before climbing tourism existed, they ran the salt trade over high passes, herded yaks, and drank salty butter tea. Traditionally they wear heavy wool wrap coats called <em>bakhu</em> built for freezing wind, and married women wear a rainbow-striped wool apron called a <em>pangden</em>.</p>
+
+    <h3>Inside Kathmandu Valley</h3>
+    <p>For a long time, "Nepal" literally just meant this one valley. Its original people are the <strong>Newars</strong>, the builders behind Kathmandu's tiered pagoda temples, carved wooden windows, stone waterspouts, and massive neighborhood feasts. Traditional Newar women wear the <em>Haku Patasi</em>, a pitch-black handwoven sari with a bold red border. You can spot it from a block away.</p>
+
+    <h3>Across the mid-hills (Pahad)</h3>
+    <p>This is where the Nepali language itself grew up. The hills are home to Chhetri and Bahun families, skilled artisan communities (like the Gandharva musicians who used to travel from village to village singing news on a four-stringed <em>sarangi</em>), and major indigenous hill groups: Magar, Gurung, Tamang, and the eastern Kirat peoples (Rai and Limbu). Many Gurung, Magar, Rai, and Limbu families also carry the famous Gurkha military history.</p>
+    <p>Clothing here varies a lot by community. Across the hills, men wear the <em>Daura Suruwal</em> (a wrap tunic tied with eight strings over fitted trousers) with a patterned <em>Dhaka Topi</em> cap, and women wear red saris or <em>Gunyo Cholo</em>. Gurung, Magar, and Tamang women wear a velvet <em>ghalek</em> draped diagonally over the shoulder with coral beads and gold coin necklaces. Out east, Limbu and Rai communities are famous for bold handwoven <em>Dhaka</em> textiles and huge flat gold disc earrings called <em>cheptesun</em>.</p>
+
+    <h3>Down in the flat south (Tarai)</h3>
+    <p>Drop below the hills and it gets warm, wide, and flat. This is home to the indigenous <strong>Tharu</strong> people (who lived around the southern forests of Chitwan and Bardiya for centuries when malaria kept hill armies away), <strong>Madhesi</strong> communities speaking Maithili, Bhojpuri, and Awadhi (famous for Mithila painting and the historic city of Janakpur), and most of Nepal's <strong>Muslim</strong> community. Clothes here are built for 40-degree summer heat: light cotton saris, bright <em>lehengas</em>, crisp <em>kurta-pajamas</em>, and silver jewelry.</p>
+
+    <h2>What People Actually Eat</h2>
+
+    <p>If someone tells you Nepali food is just Indian food, they haven't really eaten in Nepal. Sitting between India and Tibet, the kitchen pulled spices from the south, dumplings and noodles from the north, and added wild mountain herbs like citrusy <em>timur</em> pepper and fermented greens.</p>
+
+    <p><strong>Dal Bhat</strong> is the daily anchor. Steamed rice, lentil soup, vegetable curry, sautéed greens, and spicy <em>achar</em> pickle, eaten twice a day (usually around 10 in the morning and 8 at night) with your right hand. Trekkers joke about "Dal Bhat Power, 24 Hour," and honestly, most Nepalis genuinely feel like they haven't had a real meal until they've eaten rice.</p>
+
+    <p><strong>Momo</strong> is the real national obsession. Juicy dumplings filled with buffalo, chicken, or veggies. You can get them steamed, pan-fried, tossed in chili sauce, or swimming in a tangy sesame-tomato soup called <em>jhol momo</em>. Everyone in Nepal has strong opinions about where the best momo in town is.</p>
+
+    <p>Beyond those two, every community has its own favorites:</p>
+
+    <ul>
+      <li><strong>Newari Khaja (Kathmandu Valley):</strong> Crunchy beaten rice (<em>chiura</em>), smoky spiced grilled meat (<em>chhoila</em>), crispy lentil pancakes (<em>bara</em>), black soybeans, and sweet steamed rice dumplings called <em>yomari</em> filled with melted molasses and sesame.</li>
+      <li><strong>Dhido and Gundruk (Mid-Hills):</strong> Thick buckwheat or millet porridge (traditionally swallowed in small bites without chewing) paired with tangy soup made from sun-dried fermented mustard greens.</li>
+      <li><strong>Kinema and Tongba (Eastern Rai and Limbu hills):</strong> Fermented soybeans cooked into rich curries, alongside <em>tongba</em>, which is warm fermented millet beer sipped through a bamboo straw from a wooden mug.</li>
+      <li><strong>Thakali Khana (Mustang):</strong> Widely considered the best version of <em>dal bhat</em> in the country, with black lentils tempered in ghee and a wild Himalayan herb called <em>jimbu</em>.</li>
+      <li><strong>Tharu Dhikri and Ghonghi (Tarai):</strong> Steamed rice-flour dumplings and spiced freshwater mud snails that you suck right out of the shell.</li>
+      <li><strong>Sel Roti and Chiya (Everywhere):</strong> Ring-shaped sweet fried rice bread made during big festivals, and sweet cardamom milk tea on practically every street corner.</li>
+    </ul>
+
+    <h2>The Festivals (Why Something Is Always Happening)</h2>
+
+    <p>First fun quirk: Nepal doesn't even use the Western calendar. Officially we run on <strong>Bikram Sambat</strong>, which is roughly 57 years ahead of the Gregorian calendar, with New Year landing in mid-April. On top of that, we have the Newar calendar, three different lunar Lhosars, Tharu New Year, and Islamic lunar holidays. So it genuinely feels like there is a festival every few weeks.</p>
+
+    <p>Foreigners are almost always fascinated by two of them first: <strong>Holi</strong> and <strong>Tihar</strong>.</p>
+
+    <h3>Holi (Fagu Purnima)</h3>
+    <p>Every March, Nepal welcomes spring by turning the streets into a giant color fight. People smear bright powder (<em>abir</em>) on each other's faces and drop water balloons (<em>lola</em>) from rooftops. Fun detail: Kathmandu and the hills celebrate on Day 1, and the southern Tarai celebrates on Day 2. If you ever visit during Holi, wear clothes you are ready to throw away, put your phone in a ziplock bag, and just go with it.</p>
+
+    <h3>Tihar (Five Days of Lights, Including Dog Day)</h3>
+    <p>In autumn, every balcony glows with oil lamps and marigold garlands, and groups of kids and friends go door-to-door singing <em>Deusi-Bhailo</em> late into the night. What blows outsiders away is how each of the five days honors a different bond:</p>
+
+    <ul>
+      <li><strong>Day 1 (Kaag Tihar):</strong> Crows get fed on rooftops as the messengers of Yama, the god of death.</li>
+      <li><strong>Day 2 (Kukur Tihar):</strong> Dogs. Every dog in Nepal, whether it is a spoiled house pet, a police dog, or a random street dog, gets a marigold garland around its neck, a red <em>tika</em> on its forehead, and a feast of meat, eggs, and treats.</li>
+      <li><strong>Day 3 (Gai Tihar and Laxmi Puja):</strong> Cows are blessed in the morning, and at night every house lights up to welcome Laxmi, the goddess of prosperity.</li>
+      <li><strong>Day 4 (Goru Puja and Mha Puja):</strong> Oxen are honored, and Newars celebrate Nepal Sambat New Year with <em>Mha Puja</em>, where you literally worship your own body and soul.</li>
+      <li><strong>Day 5 (Bhai Tika):</strong> Sisters bless their brothers with a seven-color vertical <em>tika</em> and eternal purple <em>makhamali</em> flower garlands.</li>
+    </ul>
+
+    <h3>Dashain</h3>
+    <p>Right before Tihar is <strong>Dashain</strong>, Nepal's biggest festival of the year. It lasts fifteen days and celebrates Goddess Durga's victory over evil. Kathmandu practically empties out as millions pack onto buses and bikes to go home to their villages. Families grow sacred yellow barley shoots (<em>jamara</em>) in the dark, kids fly kites from rooftops, villages build giant bamboo swings (<em>linge ping</em>), and on the main day elders put red <em>tika</em> on younger foreheads and hand out crisp new cash.</p>
+
+    <h3>The rest of the year</h3>
+    <p>Once you spend a year in Nepal, you realize those three are just the start:</p>
+
+    <ul>
+      <li><strong>Gai Jatra (August):</strong> Probably the most thoughtful festival we have. Every Kathmandu Valley family that lost someone in the past year parades a decorated cow (or a young kid dressed as one) through town. It started when a grieving king wanted to show his queen she wasn't alone, and over time it turned into a national day of comedy and political satire. Grief turned into laughter.</li>
+      <li><strong>Indra Jatra (September):</strong> Eight days of street chaos in old Kathmandu. Massive wooden chariots pull the Living Goddess Kumari, Ganesh, and Bhairab through narrow alleys while red-masked <em>Lakhe</em> dancers leap through the crowd and a giant mask of Swet Bhairav pours free rice beer from its mouth.</li>
+      <li><strong>Teej (August or September):</strong> Women dress in bright red saris, feast with their mothers and sisters, fast the next day, and take over temple courtyards with non-stop folk singing and dancing.</li>
+      <li><strong>Maha Shivaratri (February or March):</strong> Hundreds of thousands of pilgrims and ash-covered <em>sadhus</em> pack into Pashupatinath Temple for bonfires, temple bells, and all-night chanting.</li>
+      <li><strong>The Three Lhosars (December to February):</strong> Gurung (<em>Tamu</em>), Tamang (<em>Sonam</em>), and Sherpa (<em>Gyalpo</em>) communities each celebrate their own lunar New Year across winter with prayer flags, crispy <em>khapse</em> pastries, and group dances.</li>
+      <li><strong>Chhath (Autumn, Tarai):</strong> Families stand waist-deep in rivers and ponds at sunset and sunrise, lighting thousands of clay lamps to thank the Sun. One of the most beautiful nights in Nepal.</li>
+      <li><strong>Maghi / Maghe Sankranti (Mid-January):</strong> New Year for the Tharu community with feasts and stick dances, and the turning point of winter in the hills where everyone eats molasses (<em>chaku</em>), sesame sweets, and yams.</li>
+      <li><strong>Bisket Jatra (Mid-April, Bhaktapur):</strong> A wild medieval New Year tug-of-war where two halves of the old brick city pull a giant wooden chariot through the streets.</li>
+      <li><strong>Ubhauli and Udhauli (Spring and Winter):</strong> Eastern Kirat (Rai and Limbu) planting and harvest festivals danced in huge <em>Sakela</em> circles that mimic birds and farming.</li>
+      <li><strong>Buddha Jayanti and Eid:</strong> Butter lamps glowing across Lumbini (the Buddha's birthplace) and Boudhanath in May, and community prayers and sweet <em>sewaiyan</em> feasts for Eid across the Tarai and Kathmandu.</li>
+    </ul>
+
+    <h2>Faith, Language, and Real Life Today</h2>
+
+    <p><strong>Religion:</strong> Roughly four out of five Nepalis identify as Hindu, alongside Buddhists, Muslims, Kirat followers (who carry the ancient oral <em>Mundhum</em> tradition), and Christians. Officially Nepal is a secular country. In everyday life, people don't draw hard walls between faiths. Go to Swayambhunath in the morning and you will see Hindus spinning Buddhist prayer wheels and Buddhists bowing at Hindu shrines ten steps away. Nobody thinks twice about it.</p>
+
+    <p><strong>Language:</strong> With over a hundred mother tongues across four completely unrelated language families, less than half of Nepal speaks Nepali as their first language. Yet almost everyone (roughly nine out of ten people) speaks it as a first or second language. So learning Nepali doesn't replace all those other tongues. It is simply the shared bridge that lets you talk to almost the entire country.</p>
+
+    <p><strong>An honest word on caste and modern Nepal:</strong> Postcards leave this out, so it is worth saying plainly. Back in 1854, the old Rana rulers tried to rank Nepal's diverse communities into one legal caste hierarchy (the <em>Muluki Ain</em>). Caste discrimination was outlawed decades ago, and younger Nepalis increasingly marry across old lines and push back against them, though surnames still carry history and social debates are very much alive.</p>
+
+    <p>At the same time, Nepal is not stuck in 1950. Kathmandu has specialty coffee shops, indie bands, startups, and terrible traffic. Meanwhile, over two million Nepalis live, study, and work abroad in Japan, Australia, the Gulf, Europe, and the US. A grandmother in a hill village might video-call her grandson in Kyoto or Sydney before cooking dinner over firewood.</p>
+
+    <h2>Four Everyday Habits Before You Learn Your First Word</h2>
+
+    <ul>
+      <li><strong>Namaste (नमस्ते):</strong> Press your palms together with a slight nod. It literally means "I bow to the divine in you," and it replaces handshakes with elders.</li>
+      <li><strong>Dai and Didi (दाइ / दिदी):</strong> Almost nobody is just a "stranger" in Nepal. You call an older guy <em>Dai</em> (older brother), an older woman <em>Didi</em> (older sister), and younger people <em>Bhai</em> or <em>Bahini</em>. Calling a taxi driver <em>Dai</em> or a shopkeeper <em>Didi</em> is instant warmth.</li>
+      <li><strong>Khana khanubhayo? (खाना खानुभयो?):</strong> Literally "Have you eaten?" That is our real version of "How are you?"</li>
+      <li><strong>Tapai vs. Timi (तपाईं / तिमी):</strong> Nepali has different levels of "you" depending on respect and closeness, and the verb at the end of the sentence changes to match. Knowing how people relate makes the grammar make sense right away.</li>
+    </ul>
+
+    <p style="margin-top: 32px;"><strong>Now you have the land, and you have the people. Next, let's get into the language itself.</strong></p>
+`
                     },
                     {
                         id: "government-structure",
