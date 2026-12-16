@@ -1,0 +1,110 @@
+/* The book-like Reading layout is intentionally scoped to reading.html. */
+body.ed-reading {
+  --reader-ink: #152239;
+  --reader-muted: #596b83;
+  --reader-accent: #1557ac;
+  --reader-rule: #dce5f2;
+  --reader-panel: #f5f8fd;
+  --reader-paper: #faf5ea;
+  --reader-paper-rule: #e9dfcf;
+  --reader-paper-ink: #263649;
+}
+[data-theme="dark"] body.ed-reading {
+  --reader-ink: #ecf3ff;
+  --reader-muted: #a8bad3;
+  --reader-accent: #9fc8ff;
+  --reader-rule: #3c485d;
+  --reader-panel: #26334a;
+  --reader-paper: #26323f;
+  --reader-paper-rule: #495364;
+  --reader-paper-ink: #e7eef6;
+}
+.ed-reading [hidden] { display: none !important; }
+.ed-reading .reading-brand { display: flex; flex: none; align-items: center; }
+.ed-reading .reading-brand img { inline-size: clamp(112px, 16vw, 160px); block-size: auto; display: block; }
+.ed-reading .reading-topbar-left { min-width: 0; }
+.ed-reading .reading-topbar { gap: 10px; }
+.ed-reading .reading-sidebar #illustrated-navigation { margin: 0 0 17px; }
+.ed-reading .illustrated-side-link { display: flex; align-items: center; gap: 8px; padding: 6px 9px; margin: 0 13px 11px; border: 1px solid var(--reader-rule); border-radius: 7px; color: var(--reader-ink); }
+.ed-reading .illustrated-side-link img { width: 42px; height: 35px; border-radius: 4px; object-fit: cover; }
+.ed-reading .illustrated-side-link:is(:hover,[aria-current="page"]) { background: var(--reader-panel); border-color: var(--reader-accent); }
+.ed-reading #reading-picture-marks { display: grid; gap: 3px; margin: 1px 15px 0; }
+.ed-reading #reading-picture-marks a { color: var(--reader-accent); padding: 4px 5px; font-size: .76rem; }
+.ed-reading .library-illustrated { margin: 21px 0; }
+.ed-reading .illustrated-feature-link { display: grid; grid-template-columns: minmax(150px,.72fr) minmax(0,1fr) auto; align-items: center; gap: 0 14px; border: 1px solid var(--reader-rule); border-radius: 9px; overflow: hidden; color: var(--reader-ink); background: var(--reader-panel); }
+.ed-reading .illustrated-feature-link:is(:hover,:focus-visible) { border-color: var(--reader-accent); text-decoration: none; }
+.ed-reading .illustrated-feature-link img { width:100%; height:100%; min-height:120px; max-height:155px; display:block; object-fit:cover; }
+.ed-reading .illustrated-feature-caption { display:grid; gap:1px; padding-block:12px; }
+.ed-reading .illustrated-feature-caption .content-kicker { margin:0; font-size:.66rem; color:var(--reader-accent); }
+.ed-reading .illustrated-feature-caption .library-story-title { font-size:clamp(1.3rem,3vw,1.85rem); }
+.ed-reading .illustrated-feature-english { font-family:Georgia,serif; font-size:1.04rem; }
+.ed-reading .illustrated-feature-detail { font-size:.77rem; color:var(--reader-muted); }
+.ed-reading .illustrated-feature-arrow { margin-right:14px; font-size:.82rem; color:var(--reader-accent); white-space:nowrap; }
+.ed-reading .reading-story-open .reading-content { min-width:0; }
+.ed-reading .vocab-bar { border-color:var(--reader-rule); box-shadow:none; color:var(--reader-ink); }
+.ed-reading .reader-notes-title { font:600 1.06rem/1.2 Georgia,serif; margin:0; }
+.ed-reading #vocab-display { gap:5px 9px; }
+.ed-reading #vocab-display .word-lemma { flex-basis:100%; font-size:.76rem; color:var(--reader-muted); }
+.ed-reading #reading-word-context:not(:empty) { padding:6px 8px; margin-top:7px; border-left:2px solid var(--reader-rule); font-size:.82rem; line-height:1.55; color:var(--reader-muted); }
+.ed-reading .vocab-selected-actions :is(a,button) { min-height:32px; }
+.ed-reading #vocab-save-status:empty { display:none; }
+.ed-reading .picture-story-art { margin: 0 0 12px; }
+.ed-reading .picture-story-art img { display:block; width:100%; height:auto; aspect-ratio:5/2; border-radius:8px; object-fit:cover; }
+.ed-reading .picture-page-bar { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; padding:4px 0 12px; }
+.ed-reading .picture-page-label { font:600 1.12rem/1.4 Georgia,serif; color:var(--reader-ink); }
+.ed-reading .picture-page-count { color:var(--reader-muted); font-size:.76rem; }
+.ed-reading .picture-page-bar button { margin-inline-start:auto; }
+.ed-reading .reader-button,.ed-reading .picture-settings summary { border:1px solid var(--reader-rule); padding:6px 10px; min-height:34px; border-radius:6px; font:600 .8rem/1.35 Inter,sans-serif; font-size:.8rem; color:var(--reader-accent); background:var(--bg-color); cursor:pointer; }
+.ed-reading .reader-button:is(:hover,[aria-pressed="true"]) { border-color:var(--reader-accent); }
+.ed-reading .reader-button:disabled { opacity:.5; cursor:default; }
+.ed-reading .picture-reading-paper { background:var(--reader-paper); border:1px solid var(--reader-paper-rule); border-radius:8px; padding:clamp(14px,3vw,28px); color:var(--reader-paper-ink); }
+.ed-reading .picture-reading-tools { display:flex; align-items:start; flex-wrap:wrap; gap:7px; margin-bottom:14px; }
+.ed-reading .picture-settings { width:auto; max-width:100%; }
+.ed-reading .picture-settings[open] { flex:1 1 100%; }
+.ed-reading .picture-settings summary { display:inline-flex; align-items:center; }
+.ed-reading .picture-settings summary::before { content:'Aa'; font-size:.82rem; font-weight:600; margin-right:7px; }
+.ed-reading .picture-setting-list { display:flex; gap:8px 14px; flex-wrap:wrap; margin-top:8px; }
+.ed-reading .picture-setting { display:grid; gap:3px; font-size:.76rem; color:var(--reader-muted); }
+.ed-reading .picture-setting select { padding:5px 6px; background:var(--bg-color); color:var(--reader-ink); border:1px solid var(--reader-rule); border-radius:4px; }
+.ed-reading .story-reading .picture-story-text { margin:0 0 13px; font-size:calc(clamp(1.27rem,3vw,1.77rem)*var(--reader-text-scale,1)); line-height:1.87; color:var(--reader-paper-ink); }
+.ed-reading .picture-story-text .picture-roman { font: .77rem/1.4 Inter, sans-serif; color:var(--reader-muted); margin:0 0 3px; text-align:start; }
+.ed-reading .picture-translation { color:var(--reader-paper-ink); font-size:.9rem; line-height:1.6; margin:10px 0; }
+.ed-reading .picture-reading-paper .reading-audio-status { margin:.6rem 0 0; font-size:.71rem; color:var(--reader-muted); }
+.ed-reading .picture-pagination { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:12px 0 18px; }
+.ed-reading .picture-pagination>span { font-size:.77rem; color:var(--reader-muted); white-space:nowrap; }
+.ed-reading .picture-quiz-body { padding:9px 0 0; }
+.ed-reading .picture-quiz-answers { display:flex; gap:6px; margin-top:8px; }
+.ed-reading .picture-alternate-link { display:inline-block; margin:10px 0; color:var(--reader-accent); }
+@media (min-width: 1060px) {
+  .ed-reading .reading-main.reading-story-open { display:grid; grid-template-columns:minmax(0,1fr) minmax(186px,22%); grid-template-rows:auto auto; align-content:start; }
+  .ed-reading .reading-story-open .reading-content { grid-area:1/1; max-width:850px; width:100%; margin:0 auto; padding:30px clamp(18px,3vw,44px) 45px; }
+  .ed-reading .reading-story-open .vocab-bar { grid-area:1/2; align-self:start; flex-direction:column; gap:10px; top:calc(var(--topbar-height) + 26px); min-width:0; padding:9px 12px 15px; margin:24px 14px 0 0; background:var(--reader-panel); border:1px solid var(--reader-rule); border-radius:8px; }
+  .ed-reading .reading-story-open .vocab-controls { margin:0; }
+  .ed-reading .reading-story-open .progress-bar-container { grid-area:2/1; }
+}
+@media (max-width: 1059px) {
+  .ed-reading .reader-notes-title { display:none; }
+  .ed-reading .reading-story-open .vocab-bar:not(.has-word) { position:static; }
+  .ed-reading .reading-story-open .vocab-bar.has-word { z-index:40; top:var(--topbar-height); }
+}
+@media (max-width: 600px) {
+  .ed-reading .reading-brand img { width:112px; }
+  .ed-reading .illustrated-feature-link { grid-template-columns:minmax(80px,.7fr) minmax(0,1fr); gap:0 10px; }
+  .ed-reading .illustrated-feature-link img { min-height:109px; }
+  .ed-reading .illustrated-feature-caption { padding:8px 6px 6px 0; }
+  .ed-reading .illustrated-feature-arrow { display:none; }
+  .ed-reading .illustrated-feature-detail { font-size:.68rem; }
+  .ed-reading .picture-page-bar { gap:4px 8px; }
+  .ed-reading .picture-page-bar button { margin-inline-start:0; }
+  .ed-reading .picture-reading-tools button, .ed-reading .picture-pagination button { min-height:36px; }
+}
+@media print {
+  .ed-reading .reading-main.reading-story-open { display:block; }
+  .ed-reading .vocab-bar,.ed-reading .picture-reading-tools,.ed-reading .picture-page-bar button,.ed-reading .picture-pagination,.ed-reading .picture-translate,.ed-reading .picture-quiz { display:none; }
+}
+
+/* Match the selected reading face with a local copy, without relying on a font CDN. */
+@font-face { font-family:'Yatra One Reading'; src:url('../assets/reading/type/yatra-one-devanagari.woff2') format('woff2'); font-style:normal; font-weight:400; font-display:swap; }
+body.ed-reading[data-nepali-font="yatra"] :is([lang="ne"],[lang="ne-NP"],.reading-title,.reading-text,.hoverable-word,.library-story-title,.vocab-np) {
+  font-family:'Yatra One Reading','Yatra One','Noto Sans Devanagari','Kalimati',sans-serif; font-weight:400;
+}
