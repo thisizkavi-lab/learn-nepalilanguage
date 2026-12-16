@@ -16,8 +16,8 @@ async function boot(t, { hash = '#library', seed = {}, beforeScripts } = {}) {
     const errors = [];
     const virtualConsole = new VirtualConsole();
     virtualConsole.on('jsdomError', error => errors.push(error.message));
-    const dom = new JSDOM(read('reading.html'), {
-        url: `https://example.test/learn-nepalilanguage/reading.html${hash}`,
+    const dom = new JSDOM(read('reading-archive.html'), {
+        url: `https://example.test/learn-nepalilanguage/reading-archive.html${hash}`,
         runScripts: 'outside-only', virtualConsole,
     });
     t.after(() => dom.window.close());
@@ -40,7 +40,7 @@ async function boot(t, { hash = '#library', seed = {}, beforeScripts } = {}) {
         const src = script.getAttribute('src');
         if (src && /^https?:/.test(src)) continue;
         new vm.Script(src ? read(src.split('?')[0]) : script.textContent,
-            { filename: src || 'reading.html:inline' }).runInContext(dom.getInternalVMContext());
+            { filename: src || 'reading-archive.html:inline' }).runInContext(dom.getInternalVMContext());
     }
     d.dispatchEvent(new w.Event('DOMContentLoaded'));
     assert.deepEqual(errors, [], 'Reader initializes without errors');
