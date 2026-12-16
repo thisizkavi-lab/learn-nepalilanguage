@@ -1882,10 +1882,11 @@ const courseData = [
                         title: "0.2 the barakhari matrix",
                         content: `
                             <h2>0.2 The Barakhari Matrix: Hacking the Syllables</h2>
-                            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin-bottom: 0.5rem; border-radius: 8px; margin-top: 1.5rem;">
-                                <iframe src="https://www.youtube.com/embed/vQSvsW4rTb8?autoplay=1&mute=1" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <div style="margin-top: 1.5rem; margin-bottom: 1.5rem; border-radius: 8px; overflow: hidden; background: #FAF7F2;">
+                                <video controls playsinline preload="metadata" style="width: 100%; display: block; aspect-ratio: 16 / 9; background: #FAF7F2;">
+                                    <source src="assets/video/nepali-barakhari.mp4#t=0.8" type="video/mp4">
+                                </video>
                             </div>
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;"><em>Video credit: <a href="https://youtu.be/vQSvsW4rTb8" target="_blank" style="color: inherit; text-decoration: underline;">Original YouTube Owner</a></em></p>
                             <p>Set English spelling aside for a moment. Nepali builds written syllables in a different way. Barakhari makes the pattern visible.</p>
                             <p>Barakhari literally translates to "twelve letters." It’s basically a math formula for syllables:</p>
                             <p><strong>One Consonant + One Vowel Marker (Matra) = One Written Syllable.</strong></p>
