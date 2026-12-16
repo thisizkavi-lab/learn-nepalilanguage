@@ -161,7 +161,7 @@ try{
     assert.equal(await page.frameLocator('#embedded-vocabulary').locator('.aw-mobile-nav').isVisible(),false)
     assert.equal(new URL(page.url()).hash,'#vocabulary')
   })
-  await check('Reading uses Yatra One and writing uses Kalam handwriting typography',async()=>{
+  await check('Reading uses Yatra One, Writing traces with Mukta Light, and free-writing keeps Kalam',async()=>{
     await page.setViewportSize({width:1280,height:900})
     await page.goto(base+'reading.html#library',{waitUntil:'domcontentloaded'})
     const title=page.locator('.library-story-title').first()
@@ -170,11 +170,16 @@ try{
     await page.goto(base+'practice.html',{waitUntil:'domcontentloaded'})
     const character=page.locator('.char-btn').first()
     await character.waitFor({state:'visible',timeout:30000})
-    assert((await character.evaluate(el=>getComputedStyle(el).fontFamily)).startsWith('Kalam'))
+    const pickerFont=await character.evaluate(el=>({family:getComputedStyle(el).fontFamily,weight:getComputedStyle(el).fontWeight}))
+    assert.match(pickerFont.family,/^["']?Mukta["']?,/)
+    assert.equal(pickerFont.weight,'300')
     await character.click()
     const trace=page.locator('.cell-trace .cell-char').first()
     await trace.waitFor({state:'visible'})
-    assert((await trace.evaluate(el=>getComputedStyle(el).fontFamily)).startsWith('Kalam'))
+    const traceStyle=await trace.evaluate(el=>({family:getComputedStyle(el).fontFamily,weight:getComputedStyle(el).fontWeight,dots:getComputedStyle(el).maskImage}))
+    assert.match(traceStyle.family,/^["']?Mukta["']?,/)
+    assert.equal(traceStyle.weight,'300')
+    assert.match(traceStyle.dots,/radial-gradient/)
     assert((await page.locator('#drawer-textarea').evaluate(el=>getComputedStyle(el).fontFamily)).startsWith('Kalam'))
   })
   await check('Shadowing uses medium weight Noto Sans Devanagari',async()=>{
