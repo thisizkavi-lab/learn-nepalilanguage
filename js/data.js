@@ -1759,8 +1759,10 @@ const courseData = [
                             <hr class="section-divider">
 
                             <h3>1. The Vowels (The Independent Sounds)</h3>
-                            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin-bottom: 1.5rem; border-radius: 8px;">
-                                <iframe src="https://www.youtube.com/embed/7rGeVE9SxwY?autoplay=1&mute=1" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <div style="margin-bottom: 1.5rem; border-radius: 8px; overflow: hidden; background: #FAF7F2;">
+                                <video controls playsinline preload="metadata" style="width: 100%; display: block; aspect-ratio: 16 / 9; background: #FAF7F2;">
+                                    <source src="assets/video/nepali-vowels.mp4#t=0.8" type="video/mp4">
+                                </video>
                             </div>
                             <p>Vowels can stand on their own, without a consonant. The chart below also includes two traditional entries, अं and अः, made with added signs; they are not two extra pure vowels.</p>
                             <p><strong>The Standalones:</strong> An independent vowel has its own letter, as at the start of a word:</p>
@@ -1787,10 +1789,11 @@ const courseData = [
                             <hr class="section-divider">
 
                             <h3>2. The Consonants (The Building Blocks)</h3>
-                            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin-bottom: 0.5rem; border-radius: 8px;">
-                                <iframe src="https://www.youtube.com/embed/zDDRgtC2TF0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <div style="margin-bottom: 1.5rem; border-radius: 8px; overflow: hidden; background: #FAF7F2;">
+                                <video controls playsinline preload="metadata" style="width: 100%; display: block; aspect-ratio: 16 / 9; background: #FAF7F2;">
+                                    <source src="assets/video/nepali-consonants.mp4#t=0.8" type="video/mp4">
+                                </video>
                             </div>
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;"><em>Video credit: <a href="https://youtu.be/zDDRgtC2TF0" target="_blank" style="color: inherit; text-decoration: underline;">Original YouTube Owner</a></em></p>
                             <p>There are 33 basic consonant letters. This familiar 36-entry chart adds three common conjuncts: क्ष, त्र, and ज्ञ. Here’s the trick: a consonant letter normally carries a built-in "a" sound unless a vowel sign or halant changes it.</p>
                             
                             <div class="alphabet-grid">
