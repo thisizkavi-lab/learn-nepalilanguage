@@ -84,3 +84,9 @@ JavaScript syntax, unique IDs against the original collection, required attribut
 ## Leads left as links
 
 [E-Pustakalaya’s कति वटा रोटी?](https://pustakalaya.org/documents/detail/3a0954ed-3e9a-4c3e-83cc-74c2b3093ed3/) shows inconsistent rights signals across its pages, so it was not imported. The official Grade 1 textbook reserves reproduction/adaptation rights despite being free to read. StoryWeaver and Let’s Read need individual edition and translator checks before importing a selected book. Global ASP lists three CC BY Nepali translations, but their African-story origins are different from this Nepal-published starter collection; no claim of original Nepali literature was made for them.
+
+## The Thirsty Crow: illustrated learning edition
+
+`#illustrated/crow-picture-reader` is an additional three-page Learn Nepali retelling of the traditional crow-and-pitcher fable, transcribed from the Learn Nepali prototype. It does not replace the site's original guided `thirsty-crow` or any published text. The art was created for the prototype; it is not a page or illustration from the Nepal Grade 1 reader or another textbook. Nepali text, original study translations, and vocabulary aids are separate from the existing published editions.
+
+The 3 narration clips and 19 word clips are synthetic, not recordings of a native speaker or the author. They were generated from the retelling with the [Piper Chitwan voice](https://huggingface.co/rhasspy/piper-voices/tree/main/ne/ne_NP/chitwan/medium). Its [voice model card](https://huggingface.co/rhasspy/piper-voices/resolve/main/ne/ne_NP/chitwan/medium/MODEL_CARD) identifies the Chitwan dataset and base model as CC0; the model repository is MIT-labelled. Only the authored reading's generated MP3s are distributed here, not model weights or dataset audio.

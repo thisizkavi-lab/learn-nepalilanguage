@@ -3,7 +3,8 @@
 'use strict';
 const GUIDED_LEVELS = window.READING_STORY_LEVELS || [];
 const PUBLISHED_LEVELS = window.READING_OPEN_COLLECTIONS || [];
-const LEVELS = [...GUIDED_LEVELS, ...PUBLISHED_LEVELS];
+const ILLUSTRATED = window.READING_ILLUSTRATED_LEVEL;
+const LEVELS = [...GUIDED_LEVELS, ...PUBLISHED_LEVELS, ...(ILLUSTRATED ? [ILLUSTRATED] : [])];
 const SOURCES = window.READING_SOURCES || [];
 const REFERENCES = window.READING_REFERENCES || [];
 const byId = id => document.getElementById(id);
@@ -17,6 +18,8 @@ let selectedWord = null;
 let activeUtterance = null;
 let activeAudioButton = null;
 let nepaliVoice = null;
+let media = null;
+let picturePage = 0;
 
 function showStorageStatus() {
     const status = byId('reading-storage-status');
@@ -47,6 +50,18 @@ const COMMON={
 'भयो':['happened','bhayo'],'आफ्नो':['own','āphno'],'सबै':['all','sabai']
 };
 let showRoman = readSetting('nepali-show-roman') !== 'false';
+let pictureLanguage = readSetting('nepali-picture-reader-language', 'en');
+if (!['en','ja','ar'].includes(pictureLanguage)) pictureLanguage = 'en';
+let pictureSpeed = Number(readSetting('nepali-picture-reader-speed', '1'));
+if (![.75,1,1.15].includes(pictureSpeed)) pictureSpeed = 1;
+let pictureSize = Number(readSetting('nepali-picture-reader-size', '1'));
+if (![.9,1,1.15,1.3].includes(pictureSize)) pictureSize = 1;
+let showPictureTranslation = readSetting('nepali-picture-reader-translation', 'false') === 'true';
+let pictureMarks = new Set();
+try {
+    const saved = JSON.parse(readSetting('nepali-picture-reader-bookmarks', '[]'));
+    if (Array.isArray(saved)) pictureMarks = new Set(saved.filter(value => [0,1,2].includes(value)));
+} catch { /* Ignore malformed optional bookmark data. */ }
 let completed;
 try {
     const saved = JSON.parse(readSetting('nepali-reading-completed-v1', '[]'));
@@ -85,7 +100,7 @@ function glossInfo(value) {
     const meaning = Array.isArray(value) ? value[0] : value?.meaning;
     const roman = Array.isArray(value) ? value[1] : value?.roman;
     if (typeof meaning !== 'string' || !meaning.trim()) return null;
-    return { meaning, roman: typeof roman === 'string' ? roman : '' };
+    return Object.assign({ meaning, roman: typeof roman === 'string' ? roman : '' }, Array.isArray(value) ? {} : { lemma: value?.lemma, ja: value?.ja, ar: value?.ar, clip: value?.clip });
 }
 function lookup(story, word) {
     const clean = strip(word);
@@ -195,6 +210,11 @@ function resetVocab() {
     byId('vocab-save-word').hidden = true;
     byId('vocab-save-word').removeAttribute('data-reading-word-id');
     byId('vocab-save-status').textContent = '';
+    byId('reading-word-audio').hidden = true;
+    byId('reading-word-audio').onclick = null;
+    byId('reading-word-writing').hidden = true;
+    byId('reading-word-context').replaceChildren();
+    byId('vocab-bar').classList.remove('has-word');
 }
 function selectWord(story, raw, info, context, button) {
     document.querySelectorAll('.hoverable-word.word-active').forEach(node => node.classList.remove('word-active'));
@@ -206,7 +226,24 @@ function selectWord(story, raw, info, context, button) {
     roman.lang = 'ne-Latn'; roman.translate = false;
     roman.hidden = !showRoman || !info.roman;
     roman.style.display = roman.hidden ? 'none' : '';
-    display.replaceChildren(nepali(el('span', 'vocab-np', word)), roman, el('span', 'vocab-en', info.meaning));
+    const localized = story.pages && pictureLanguage !== 'en' ? (info[pictureLanguage] || info.meaning) : info.meaning;
+    const meaning = el('span', 'vocab-en', localized); meaning.dir = 'auto';
+    meaning.lang = story.pages && info[pictureLanguage] ? pictureLanguage : 'en';
+    display.replaceChildren(nepali(el('span', 'vocab-np', word)), roman, meaning);
+    if (info.lemma && info.lemma !== word) {
+        const root = el('span', 'word-lemma', 'Base form: ');
+        root.append(nepali(el('span', '', info.lemma))); display.append(root);
+    }
+    const bar = byId('vocab-bar'), clip = byId('reading-word-audio'), why = byId('reading-word-context');
+    bar.classList.add('has-word'); clip.hidden = !(story.audioBase && info.clip);
+    clip.onclick = clip.hidden ? null : () => playRecording(story.audioBase + info.clip, clip, 'this word');
+    byId('reading-word-writing').hidden = !story.pages;
+    const explanation = story.notes?.[word]?.[['en','ja','ar'].indexOf(pictureLanguage)];
+    if (explanation) {
+        const note = el('p', '', explanation); note.dir = 'auto'; note.lang = pictureLanguage; why.replaceChildren(note);
+    } else {
+        why.replaceChildren();
+    }
     const save = byId('vocab-save-word');
     const id = wordStore()?.idFor(selectedWord.storyRoute, word);
     save.hidden = !id;
@@ -231,8 +268,26 @@ function appendReadingText(parent, story, paragraph) {
 function stopAudio() {
     const button = activeAudioButton;
     activeUtterance = null; activeAudioButton = null;
+    if (media) { const previous = media; media = null; previous.pause(); }
     if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch { /* Text remains usable. */ } }
-    if (button) { button.textContent = 'Listen'; button.classList.remove('speak-active'); button.setAttribute('aria-pressed', 'false'); }
+    if (button) { button.textContent = button.dataset.restingLabel || 'Listen'; button.classList.remove('speak-active'); button.setAttribute('aria-pressed', 'false'); }
+}
+function playRecording(url, button, label) {
+    if (activeAudioButton === button) { stopAudio(); return; }
+    stopAudio();
+    const status = byId('reading-audio-status');
+    const player = new Audio(url); media = player; activeAudioButton = button; player.playbackRate = pictureSpeed;
+    button.dataset.restingLabel ||= button.textContent;
+    button.textContent = 'Stop'; button.classList.add('speak-active'); button.setAttribute('aria-pressed', 'true');
+    if (status) status.textContent = 'Playing ' + label + ' in Nepali · synthetic voice.';
+    const settled = error => {
+        if (media !== player) return;
+        stopAudio();
+        if (status) status.textContent = error ? 'The clip could not play. You can continue reading.' : 'Synthetic Nepali audio · Piper Chitwan.';
+    };
+    player.addEventListener('ended', () => settled(false), { once: true });
+    player.addEventListener('error', () => settled(true), { once: true });
+    try { Promise.resolve(player.play()).catch(() => settled(true)); } catch { settled(true); }
 }
 function refreshVoiceAvailability() {
     try {
@@ -241,7 +296,7 @@ function refreshVoiceAvailability() {
     } catch { nepaliVoice = null; }
     document.querySelectorAll('.paragraph-audio').forEach(button => { button.hidden = !nepaliVoice; button.disabled = !nepaliVoice; });
     const status = byId('reading-audio-status');
-    if (status && !activeUtterance) status.textContent = nepaliVoice
+    if (status && status.dataset.kind !== 'local' && !activeUtterance) status.textContent = nepaliVoice
         ? 'Optional browser audio · a synthetic Nepali voice, not a recording of the author.'
         : 'Text is ready to read. This browser does not currently provide a Nepali voice.';
 }
@@ -299,6 +354,20 @@ function sidebar() {
     populate(byId('level-list'), GUIDED_LEVELS, 0);
     populate(byId('published-level-list'), PUBLISHED_LEVELS, GUIDED_LEVELS.length);
     byId('published-navigation').hidden = !PUBLISHED_LEVELS.length;
+    const special = byId('illustrated-navigation'); special.hidden = !ILLUSTRATED;
+    if (!ILLUSTRATED) return;
+    const story = ILLUSTRATED.stories[0];
+    const link = readingLink(ILLUSTRATED, story, 'illustrated-side-link');
+    const img = el('img'); img.src = story.image; img.alt = ''; img.width = 72; img.height = 48;
+    link.prepend(img);
+    if (!viewingLibrary && LEVELS[levelIndex] === ILLUSTRATED) link.setAttribute('aria-current', 'page');
+    const anchor = byId('illustrated-side-list'); anchor.replaceChildren(link);
+    const marks = byId('reading-picture-marks'); marks.replaceChildren();
+    [...pictureMarks].sort().forEach(index => {
+        const a = el('a', '', 'Bookmark · Page ' + (index + 1));
+        a.href = routeFor(ILLUSTRATED, story, index); marks.append(a);
+    });
+    marks.hidden = !pictureMarks.size;
 }
 function progress() {
     const stories = LEVELS[levelIndex].stories;
@@ -307,27 +376,34 @@ function progress() {
     byId('progress-label').textContent = count + ' / ' + stories.length + ' readings completed';
     byId('progress-fill').style.width = (stories.length ? count / stories.length * 100 : 0) + '%';
 }
-function routeFor(level, story) { return '#' + level.id + '/' + story.id; }
+function routeFor(level, story, page = 0) { return '#' + level.id + '/' + story.id + (story.pages && page > 0 ? '/' + (page + 1) : ''); }
 function parsedRoute(hash = location.hash) {
     try {
         const route = decodeURIComponent(hash.replace(/^#/, '')).split('/');
         const li = LEVELS.findIndex(level => level.id === route[0]);
         if (li === -1 || !LEVELS[li].stories.length) return null;
         const si = route[1] ? LEVELS[li].stories.findIndex(story => story.id === route[1]) : 0;
-        return si === -1 ? null : [li, si];
+        if (si === -1) return null;
+        const pages = LEVELS[li].stories[si].pages;
+        if (!pages) return [li, si];
+        const page = route[2] === undefined ? 0 : Number(route[2]) - 1;
+        return [li, si, Number.isInteger(page) && page >= 0 && page < pages.length ? page : 0];
     } catch { return null; }
 }
 function focusReadingTitle() {
     byId('reading-view-title')?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
 }
-function setReading(li, si, modifyUrl = true) {
+function setReading(li, si, modifyUrl = true, page = 0) {
     const level = LEVELS[li], story = level?.stories[si];
     if (!story) { renderLibrary(); return; }
     stopAudio(); viewingLibrary = false; levelIndex = li; storyIndex = si;
+    picturePage = story.pages && story.pages[page] ? page : 0;
+    byId('reading-main').classList.add('reading-story-open');
+    byId('reading-main').classList.toggle('reading-picture-open', !!story.pages);
     byId('vocab-bar').hidden = false; byId('reading-content').classList.remove('is-library');
-    writeSetting('nepali-reading-last', level.id + '/' + story.id);
-    const route = routeFor(level, story);
+    const route = routeFor(level, story, picturePage);
+    writeSetting('nepali-reading-last', route.slice(1));
     if (modifyUrl && location.hash !== route) history.pushState(null, '', route);
     sidebar(); render(); closeMenu();
     if (modifyUrl) focusReadingTitle();
@@ -388,6 +464,130 @@ function appendGlossary(block, story) {
     });
     block.appendChild(glossary);
 }
+function pictureSelect(label, values, current, change) {
+    const wrapper = el('label', 'picture-setting', label);
+    const select = el('select');
+    values.forEach(([value, name]) => {
+        const option = el('option', '', name); option.value = value;
+        option.selected = String(value) === String(current); select.append(option);
+    });
+    select.addEventListener('change', () => change(select.value));
+    wrapper.append(select); return wrapper;
+}
+
+function renderPicturePage(block, story) {
+    const page = story.pages[picturePage];
+    const art = el('figure', 'picture-story-art'), image = el('img');
+    image.src = story.image;
+    image.alt = story.imageAlt; image.width = 1983; image.height = 793;
+    image.decoding = 'async';
+    art.append(image);
+    const bar = el('div', 'picture-page-bar');
+    const heading = el('span', 'picture-page-label', page.label);
+    const counter = el('span', 'picture-page-count', 'Page ' + (picturePage + 1) + ' of ' + story.pages.length);
+    const mark = el('button', 'reader-button');
+    mark.type = 'button';
+    const updateMark = () => {
+        const saved = pictureMarks.has(picturePage);
+        mark.textContent = saved ? 'Bookmarked' : 'Bookmark page';
+        mark.setAttribute('aria-pressed', String(saved));
+    };
+    updateMark();
+    mark.addEventListener('click', () => {
+        if (pictureMarks.has(picturePage)) pictureMarks.delete(picturePage); else pictureMarks.add(picturePage);
+        writeSetting('nepali-picture-reader-bookmarks', JSON.stringify([...pictureMarks]));
+        updateMark(); sidebar();
+    });
+    bar.append(heading, counter, mark);
+    const paper = el('section', 'picture-reading-paper');
+    paper.style.setProperty('--reader-text-scale', String(pictureSize));
+    paper.setAttribute('aria-label', page.label);
+    const tools = el('div', 'picture-reading-tools');
+    const listen = el('button', 'reader-button picture-listen', 'Listen to this page');
+    listen.type = 'button'; listen.setAttribute('aria-pressed', 'false');
+    listen.addEventListener('click', () => playRecording(story.audioBase + page.clip, listen, 'this page'));
+    const settings = el('details', 'picture-settings');
+    settings.append(el('summary', '', 'Reading settings'));
+    const choices = el('div', 'picture-setting-list');
+    const subtitles = block.querySelector('.story-english-title');
+    const translate = el('button', 'reader-button picture-translate');
+    translate.type = 'button'; translate.setAttribute('aria-controls', 'picture-translation');
+    const translated = el('p', 'picture-translation'); translated.id = 'picture-translation'; translated.dir = 'auto';
+    const updateTranslation = () => {
+        const label = { en:'English', ja:'Japanese', ar:'Arabic' }[pictureLanguage];
+        translate.textContent = (showPictureTranslation ? 'Hide ' : 'Show ') + label + ' translation';
+        translate.setAttribute('aria-expanded', String(showPictureTranslation));
+        translated.hidden = !showPictureTranslation;
+        translated.lang = pictureLanguage;
+        translated.textContent = page.translation[pictureLanguage];
+        if (subtitles) {
+            subtitles.textContent = story.titles?.[pictureLanguage] || story.englishTitle;
+            subtitles.lang = pictureLanguage; subtitles.dir = 'auto';
+        }
+    };
+    choices.append(
+        pictureSelect('Translation', [['en','English'],['ja','Japanese'],['ar','Arabic']], pictureLanguage, value => {
+            pictureLanguage = value; writeSetting('nepali-picture-reader-language', value); updateTranslation();
+            const current = block.querySelector('.hoverable-word.word-active');
+            const info = current && lookup(story, current.textContent);
+            if (info) selectWord(story, current.textContent, info, current.closest('.reading-paragraph')?.textContent, current);
+        }),
+        pictureSelect('Text size', [[.9,'Compact'],[1,'Standard'],[1.15,'Large'],[1.3,'Extra large']], pictureSize, value => {
+            pictureSize = Number(value); writeSetting('nepali-picture-reader-size', value);
+            paper.style.setProperty('--reader-text-scale', value);
+        }),
+        pictureSelect('Audio speed', [[.75,'0.75×'],[1,'1×'],[1.15,'1.15×']], pictureSpeed, value => {
+            pictureSpeed = Number(value); writeSetting('nepali-picture-reader-speed', value);
+            if (media) media.playbackRate = pictureSpeed;
+        })
+    );
+    settings.append(choices); tools.append(listen, settings);
+    const text = nepali(el('div', 'reading-text picture-story-text'));
+    page.paragraphs.forEach((paragraph, i) => {
+        const sentence = nepali(el('p', 'reading-paragraph'));
+        sentence.id = 'reading-paragraph-' + (i + 1);
+        appendReadingText(sentence, story, paragraph.text);
+        const roman = el('p', 'roman-sub picture-roman', paragraph.roman); roman.lang = 'ne-Latn'; roman.hidden = !showRoman;
+        text.append(sentence, roman);
+    });
+    translate.addEventListener('click', () => {
+        showPictureTranslation = !showPictureTranslation;
+        writeSetting('nepali-picture-reader-translation', String(showPictureTranslation)); updateTranslation();
+    });
+    updateTranslation();
+    const audioStatus = el('p', 'reading-audio-status', 'Synthetic Nepali audio · Piper Chitwan.');
+    audioStatus.id = 'reading-audio-status'; audioStatus.dataset.kind = 'local'; audioStatus.setAttribute('role', 'status');
+    paper.append(tools, text, translate, translated, audioStatus);
+    const pages = el('nav', 'picture-pagination'); pages.setAttribute('aria-label', 'Story pages');
+    const arrow = (label, next) => {
+        const button = el('button', 'reader-button', label); button.type = 'button';
+        button.disabled = next < 0 || next >= story.pages.length;
+        button.addEventListener('click', () => setReading(levelIndex, storyIndex, true, next));
+        return button;
+    };
+    pages.append(arrow('← Previous page', picturePage - 1), el('span', '', (picturePage + 1) + ' / ' + story.pages.length), arrow('Next page →', picturePage + 1));
+    block.append(art, bar, paper, pages);
+    if (picturePage === story.pages.length - 1) {
+        const check = el('details', 'story-question picture-quiz');
+        check.append(el('summary', '', 'Check reading'));
+        const quiz = el('div', 'picture-quiz-body');
+        quiz.append(el('p', '', 'What did the crow drop into the pitcher?'));
+        const answers = el('div', 'picture-quiz-answers');
+        const answer = el('p', 'story-answer'); answer.setAttribute('role', 'status');
+        for (const [label, correct] of [['फूल',false],['ढुङ्गा',true],['पात',false]]) {
+            const button = nepali(el('button', 'reader-button', label)); button.type = 'button';
+            button.addEventListener('click', () => {
+                answer.textContent = correct ? 'Yes. The stones raised the water high enough to drink.' : 'Try the word before हाल्यो in the first line.';
+            }); answers.append(button);
+        }
+        quiz.append(answers, answer); check.append(quiz); block.append(check);
+    }
+    const credit = el('details', 'story-provenance picture-credit');
+    credit.append(el('summary', '', 'About this illustrated edition'), el('p', '', story.licenseNote));
+    const model = externalLink('Piper Chitwan voice and model card ↗', story.modelUrl);
+    if (model) credit.append(model); block.append(credit);
+}
+
 function render() {
     const level = LEVELS[levelIndex], story = level.stories[storyIndex];
     const main = byId('reading-content'); main.replaceChildren(); resetVocab();
@@ -415,22 +615,25 @@ function render() {
     const credits = provenanceBlock(story); if (credits) block.appendChild(credits);
     if (story.supportNote) block.appendChild(el('p', 'story-support-note', story.supportNote));
     if (story.readingNote) block.appendChild(mixedText('p', 'story-reading-note', 'Reading note · ' + story.readingNote));
-    if (story.illustration) {
+    if (story.illustration && !story.pages) {
         const figure = el('figure', 'story-illustration'), image = el('img');
         image.src = 'assets/reading/' + story.illustration + '.png'; image.alt = 'Illustration for ' + story.title;
         image.loading = 'lazy'; image.decoding = 'async'; figure.appendChild(image);
         const art = el('details', 'story-art'); art.append(el('summary', '', 'View illustration'), figure); block.appendChild(art);
     }
-    const text = nepali(el('div', 'reading-text'));
-    story.paragraphs.forEach((paragraph, index) => {
-        const group = el('div', 'story-paragraph-group');
-        const p = nepali(el('p', 'reading-paragraph')); p.id = 'reading-paragraph-' + (index + 1);
-        appendReadingText(p, story, paragraph); group.append(p, speaker(paragraph, index + 1)); text.appendChild(group);
-    });
-    block.appendChild(text);
-    const audioStatus = el('p', 'reading-audio-status'); audioStatus.id = 'reading-audio-status'; audioStatus.setAttribute('role', 'status');
-    block.appendChild(audioStatus);
-    if (Array.isArray(story.translation) && story.translation.length) {
+    if (story.pages) renderPicturePage(block, story);
+    else {
+        const text = nepali(el('div', 'reading-text'));
+        story.paragraphs.forEach((paragraph, index) => {
+            const group = el('div', 'story-paragraph-group');
+            const p = nepali(el('p', 'reading-paragraph')); p.id = 'reading-paragraph-' + (index + 1);
+            appendReadingText(p, story, paragraph); group.append(p, speaker(paragraph, index + 1)); text.appendChild(group);
+        });
+        block.appendChild(text);
+        const audioStatus = el('p', 'reading-audio-status'); audioStatus.id = 'reading-audio-status'; audioStatus.setAttribute('role', 'status');
+        block.appendChild(audioStatus);
+    }
+    if (!story.pages && Array.isArray(story.translation) && story.translation.length) {
         const label = story.provenance ? 'English study aid' : 'English translation';
         const toggle = el('button', 'translation-toggle', 'Show ' + label); toggle.type = 'button';
         toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', 'story-translation');
@@ -442,7 +645,10 @@ function render() {
         });
         block.append(toggle, translation);
     }
-    appendGlossary(block, story);
+    if (story.pages) {
+        const pageTerms = new Set(story.pages[picturePage].paragraphs.flatMap(p => p.text.split(/\s+/u).map(strip)));
+        appendGlossary(block, { ...story, glossary: Object.fromEntries(Object.entries(story.glossary).filter(([word]) => pageTerms.has(word))) });
+    } else appendGlossary(block, story);
     if (Array.isArray(story.questions) && story.questions.length) {
         block.appendChild(el('h3', 'story-subhead', 'Check your understanding'));
         const questions = el('div', 'story-questions');
@@ -454,6 +660,10 @@ function render() {
             details.append(summary, answer); questions.appendChild(details);
         });
         block.appendChild(questions);
+    }
+    if (story.id === 'thirsty-crow' && ILLUSTRATED) {
+        const alternate = readingLink(ILLUSTRATED, ILLUSTRATED.stories[0], 'picture-alternate-link');
+        alternate.textContent = 'Open the short illustrated edition →'; block.append(alternate);
     }
     if (!story.provenance && story.source) {
         const source = externalLink('Story tradition / context ↗', story.source);
@@ -485,7 +695,7 @@ function render() {
         button.type = 'button'; if (storyIndex === index) button.setAttribute('aria-current', 'page');
         button.addEventListener('click', () => setReading(levelIndex, index)); tabs.appendChild(button);
     });
-    chooser.appendChild(tabs); main.appendChild(chooser);
+    chooser.appendChild(tabs); if (level.stories.length > 1) main.appendChild(chooser);
     progress(); refreshVoiceAvailability();
 }
 
@@ -577,6 +787,7 @@ function appendCollections(section, levels, published, savedLevel) {
 }
 function renderLibrary() {
     stopAudio(); viewingLibrary = true; document.title = 'Reading Library · Learn Nepali';
+    byId('reading-main').classList.remove('reading-story-open', 'reading-picture-open');
     byId('vocab-bar').hidden = true; byId('progress-bar-container').hidden = true;
     const main = byId('reading-content'); main.classList.add('is-library'); main.replaceChildren();
     const header = el('header', 'library-header'), heading = el('h2', '', 'Read Nepali');
@@ -604,6 +815,7 @@ function renderLibrary() {
     const savedLevel = last ? LEVELS[last[0]] : null, savedStory = last ? savedLevel.stories[last[1]] : null;
     if (savedStory) {
         const resume = readingLink(savedLevel, savedStory, 'library-resume');
+        resume.href = routeFor(savedLevel, savedStory, last?.[2]);
         resume.replaceChildren(el('span', 'resume-label', 'Last opened'), nepali(el('strong', '', savedStory.title)), el('span', 'resume-arrow', 'Read again →'));
         main.appendChild(resume);
     }
@@ -615,6 +827,20 @@ function renderLibrary() {
     const status = el('p', 'reading-search-status'); status.id = 'reading-search-status'; status.setAttribute('role', 'status');
     const empty = el('p', 'reading-search-empty', 'No readings match this search. The source links below are still available.'); empty.id = 'reading-search-empty'; empty.hidden = true;
     search.append(label, input, status, empty); main.appendChild(search);
+    if (ILLUSTRATED) {
+        const story = ILLUSTRATED.stories[0];
+        const feature = el('section', 'library-illustrated library-reading-row');
+        feature.dataset.search = searchText(ILLUSTRATED, story);
+        const link = readingLink(ILLUSTRATED, story, 'illustrated-feature-link');
+        const image = el('img'); image.src = story.image; image.alt = ''; image.width = 1983; image.height = 793;
+        image.decoding = 'async';
+        const caption = el('div', 'illustrated-feature-caption');
+        caption.append(el('span', 'content-kicker', 'START HERE · ILLUSTRATED'), link.firstChild,
+            el('span', 'illustrated-feature-english', story.englishTitle),
+            el('span', 'illustrated-feature-detail', '3 short pages · Listen and tap a word'));
+        link.append(image, caption, el('span', 'illustrated-feature-arrow', 'Read →'));
+        feature.append(link); main.append(feature);
+    }
     if (PUBLISHED_LEVELS.length) {
         const published = librarySection('Published Nepali editions', 'Main story text from published editions, with author, edition, and reuse credits. Any added learning help is labelled separately.', 'published-stories');
         appendCollections(published, PUBLISHED_LEVELS, true, savedLevel); main.appendChild(published);
@@ -633,7 +859,7 @@ function renderLibrary() {
 function loadRoute(focus = false) {
     if (location.hash === '#reading-main' && byId('reading-content').childNodes.length) return;
     const route = parsedRoute();
-    if (route) setReading(route[0], route[1], false); else renderLibrary();
+    if (route) setReading(route[0], route[1], false, route[2]); else renderLibrary();
     if (focus) focusReadingTitle();
 }
 
@@ -662,6 +888,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && byId('reading-sidebar').classList.contains('open')) { closeMenu(); menu.focus(); }
+        const pages = !viewingLibrary && LEVELS[levelIndex]?.stories[storyIndex]?.pages;
+        if (!pages || !['ArrowLeft','ArrowRight'].includes(event.key) || event.target?.closest?.('input,select,button,textarea,[contenteditable]')) return;
+        const next = picturePage + (event.key === 'ArrowLeft' ? -1 : 1);
+        if (next >= 0 && next < pages.length) { event.preventDefault(); setReading(levelIndex, storyIndex, true, next); }
     });
     document.querySelector('.reading-skip-link').addEventListener('click', event => {
         event.preventDefault(); closeMenu();

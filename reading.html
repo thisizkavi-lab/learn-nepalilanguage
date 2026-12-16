@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reading Library · Learn Nepali</title>
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=6">
     <link rel="stylesheet" href="css/reading.css?v=3">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&amp;display=swap">
     <link rel="stylesheet" href="css/nepali-fonts.css?v=1">
     <link rel="stylesheet" href="css/editorial-polish.css?v=2">
+    <link rel="stylesheet" href="css/reading-edition.css?v=1">
     <script>
         (function () {
             var t = 'light';
@@ -26,7 +26,7 @@
     <!-- Top Bar -->
     <header class="reading-topbar">
         <div class="reading-topbar-left">
-            <a href="index.html">← Learn Nepali</a>
+            <a href="index.html" class="reading-brand" aria-label="Learn Nepali home"><img src="assets/learn-nepali-brand.svg" width="160" height="30" alt="Learn Nepali"></a>
             <a href="shadowing.html" class="reading-writing-link">Shadowing</a>
             <a href="practice.html" class="reading-writing-link">Writing</a>
             <button type="button" id="reading-menu-toggle" class="reading-menu-toggle" aria-controls="reading-sidebar" aria-expanded="false" aria-label="Open reading navigation">☰</button>
@@ -61,6 +61,11 @@
         <aside class="reading-sidebar" id="reading-sidebar">
             <nav aria-label="Reading library and collections">
                 <a class="reading-library-link" href="#library" id="reading-library-link">Reading library <span aria-hidden="true">↗</span></a>
+                <div id="illustrated-navigation" hidden>
+                    <div class="sidebar-title">Illustrated reading</div>
+                    <div id="illustrated-side-list"></div>
+                    <div id="reading-picture-marks" hidden aria-label="Saved story pages"></div>
+                </div>
                 <div class="sidebar-title">Guided collections</div>
                 <ul class="level-list" id="level-list"></ul>
                 <div id="published-navigation" hidden>
@@ -75,16 +80,20 @@
         <!-- Main Content -->
         <main class="reading-main" id="reading-main" tabindex="-1">
             <!-- Vocab Bar -->
-            <div class="vocab-bar" id="vocab-bar">
+            <aside class="vocab-bar" id="vocab-bar" aria-label="Word notes" hidden>
+                <h2 class="reader-notes-title">Word notes</h2>
                 <div class="vocab-selection">
                     <div id="vocab-display" role="status" aria-live="polite" aria-atomic="true">
                         <span class="vocab-hint">Select an underlined word to see its meaning</span>
                     </div>
                     <div class="vocab-selected-actions">
+                        <button type="button" id="reading-word-audio" aria-pressed="false" hidden>Hear word</button>
                         <button type="button" id="vocab-save-word" hidden>Save word</button>
+                        <a id="reading-word-writing" href="practice.html" hidden>Writing practice ↗</a>
                         <a href="vocabulary.html#saved-reading">Saved words</a>
                         <button type="button" class="reading-export-words" hidden>Export saved words</button>
                     </div>
+                    <div id="reading-word-context"></div>
                     <p id="vocab-save-status" role="status" aria-live="polite"></p>
                 </div>
                 <div class="vocab-controls">
@@ -93,7 +102,7 @@
                         <span class="toggle-text">Word romanization</span>
                     </label>
                 </div>
-            </div>
+            </aside>
 
             <!-- Progress Bar -->
             <div class="progress-bar-container" id="progress-bar-container" hidden>
@@ -114,7 +123,8 @@
     <script src="js/reading-sources.js?v=2"></script>
     <script src="js/reading-open-stories.js?v=1"></script>
     <script src="js/reading-vocabulary.js?v=1"></script>
-    <script src="js/reading-reader.js?v=3"></script>
+    <script src="js/reading-illustrated.js?v=1"></script>
+    <script src="js/reading-reader.js?v=4"></script>
 </body>
 
 </html>

@@ -353,3 +353,51 @@ test('Audio requires a Nepali primary language tag and ignores stale utterance c
     assert.match(page.d.getElementById('reading-audio-status').textContent, /finished/i);
     assert.deepEqual(page.errors, []);
 });
+
+test('The additive illustrated reader has exact, working page routes, study controls, and contextual saves', async t => {
+    const page = await boot(t, { hash: '#illustrated/crow-picture-reader/2' });
+    const { w, d } = page;
+    assert.equal(d.querySelector('#reading-view-title').textContent, 'तिर्खाएको काग');
+    assert.equal(d.querySelector('.picture-page-count').textContent, 'Page 2 of 3');
+    assert.equal(d.querySelector('.picture-story-art img').getAttribute('src'), 'assets/reading/illustrated-crow/crow.webp');
+    assert.equal(d.querySelectorAll('.reading-paragraph').length, 2);
+    const word = Array.from(d.querySelectorAll('.hoverable-word')).find(node => node.textContent === 'गाग्रोमा');
+    word.click();
+    assert.match(d.querySelector('#vocab-display').textContent, /गाग्रोमा.*water pitcher/s);
+    assert.match(d.querySelector('#reading-word-context').textContent, /in the pot/);
+    assert.equal(d.querySelector('#reading-word-audio').hidden, false);
+    d.querySelector('#vocab-save-word').click();
+    assert.equal(w.ReadingVocabulary.list()[0].word, 'गाग्रोमा');
+    assert.equal(w.ReadingVocabulary.list()[0].storyRoute, '#illustrated/crow-picture-reader');
+    assert.match(w.ReadingVocabulary.list()[0].context, /^गाग्रोमा थोरै पानी थियो/);
+    const select = d.querySelector('.picture-setting select');
+    select.value = 'ja'; select.dispatchEvent(new w.Event('change', { bubbles: true }));
+    d.querySelector('.picture-translate').click();
+    assert.equal(d.querySelector('#picture-translation').lang, 'ja');
+    assert.match(d.querySelector('#picture-translation').textContent, /くちばし/);
+    d.querySelector('.picture-page-bar button').click();
+    assert.equal(d.querySelector('#reading-picture-marks a').hash, '#illustrated/crow-picture-reader/2');
+    d.querySelector('.picture-pagination button:last-child').click();
+    assert.equal(w.location.hash, '#illustrated/crow-picture-reader/3');
+    assert.equal(d.querySelector('.picture-page-count').textContent, 'Page 3 of 3');
+    assert.ok(d.querySelector('.picture-quiz'));
+    page.route('#library');
+    assert.equal(d.querySelector('.library-resume').hash, '#illustrated/crow-picture-reader/3');
+    assert.ok(d.querySelector('.illustrated-feature-link'));
+    page.route('#children/thirsty-crow');
+    assert.equal(d.querySelector('.reading-title').textContent, 'तिर्खाएको काग');
+    assert.ok(d.querySelector('.picture-alternate-link'));
+    assert.equal(d.querySelectorAll('.reading-paragraph').length, 4);
+    assert.deepEqual(page.errors, []);
+});
+
+test('Each illustrated page and word points to its own bundled nonempty source asset', async t => {
+    const { w } = await boot(t);
+    const story = w.READING_ILLUSTRATED_LEVEL.stories[0];
+    assert.equal(story.pages.length, 3);
+    const names = [...new Set([...story.pages.map(page => page.clip), ...Object.values(story.glossary).map(word => word.clip)])];
+    assert.equal(names.length, 22);
+    for (const name of names) assert.ok(fs.statSync(path.join(root, story.audioBase, name)).size > 450, name);
+    assert.ok(fs.statSync(path.join(root, story.image)).size > 1000);
+    assert.match(story.licenseNote, /synthetic Piper Chitwan voice/);
+});
