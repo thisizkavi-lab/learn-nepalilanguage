@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/practice.css?v=3">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400&amp;display=swap">
     <link rel="stylesheet" href="css/nepali-fonts.css?v=2">
+    <link rel="stylesheet" href="css/editorial-polish.css?v=1">
     <script>
         (function () {
             try {
@@ -21,7 +22,7 @@
     </script>
 </head>
 
-<body data-nepali-font="kalam">
+<body data-nepali-font="kalam" class="ed-polished ed-writing">
     <!-- Main Top Navigation Bar (Consistent with site) -->
     <header class="topbar">
         <div class="topbar-left">
@@ -34,8 +35,8 @@
         <div class="topbar-right">
             <a href="shadowing.html" class="icon-link"
                 style="font-size:0.8125rem; text-decoration:none; color:white; opacity:0.85; margin-right:8px;">Shadowing</a>
-            <a href="practice.html" class="icon-link"
-                style="font-size:0.8125rem; text-decoration:none; color:white; font-weight:700; opacity:1; border-bottom: 2px solid white; padding-bottom: 2px; margin-right:8px;">
+            <a href="practice.html" class="icon-link is-active" aria-current="page"
+                style="font-size:0.8125rem; text-decoration:none; margin-right:8px;">
                 Writing
             </a>
             <a href="reading.html" class="icon-link"
@@ -70,14 +71,21 @@
                 <button type="button" class="writing-mode-tab active" id="tab-btn-practice" role="tab" aria-selected="true" aria-controls="section-characters" data-mode="practice">
                     <span class="mode-tab-num">1</span>
                     <span class="mode-tab-content">
-                        <strong class="mode-tab-title">Practice Writing</strong>
-                        <span class="mode-tab-sub">अक्षर अभ्यास • Letters & Words</span>
+                        <strong class="mode-tab-title">Stroke Studio</strong>
+                        <span class="mode-tab-sub">अक्षर & बाह्रखरी • Study & Trace</span>
+                    </span>
+                </button>
+                <button type="button" class="writing-mode-tab" id="tab-btn-name" role="tab" aria-selected="false" aria-controls="section-name-studio" tabindex="-1" data-mode="name">
+                    <span class="mode-tab-num">2</span>
+                    <span class="mode-tab-content">
+                        <strong class="mode-tab-title">Write Your Name</strong>
+                        <span class="mode-tab-sub">तपाईंको नाम • Name & Sentences</span>
                     </span>
                 </button>
                 <button type="button" class="writing-mode-tab" id="tab-btn-more" role="tab" aria-selected="false" aria-controls="section-prompts" tabindex="-1" data-mode="more">
-                    <span class="mode-tab-num">2</span>
+                    <span class="mode-tab-num">3</span>
                     <span class="mode-tab-content">
-                        <strong class="mode-tab-title">More Writing</strong>
+                        <strong class="mode-tab-title">Writing Prompts</strong>
                         <span class="mode-tab-sub">विस्तृत लेखन • 215 Prompts</span>
                     </span>
                 </button>
@@ -102,14 +110,46 @@
 
     <!-- Character Practice Section -->
     <div class="practice-layout" id="section-characters" role="tabpanel" aria-labelledby="tab-btn-practice">
-        <!-- Main Worksheet Area -->
-        <main class="practice-main" id="worksheet">
-            <div class="empty-state">
-                <div class="empty-icon">लेख्नुहोस्</div>
-                <p>Select characters from the sidebar to generate your practice worksheet.</p>
-                <p class="empty-hint">Click individual characters, or use "Select All" to add a whole section.</p>
-            </div>
-        </main>
+        <div class="practice-main">
+            <!-- Interactive Geometric Stroke Studio -->
+            <section class="stroke-studio-card" id="stroke-studio-host" aria-label="Interactive geometric stroke writing studio">
+                <div class="stroke-studio-top">
+                    <div class="stroke-char-meta">
+                        <span class="stroke-char-title" id="stroke-char-title" lang="ne">अ</span>
+                        <span class="stroke-char-roman" id="stroke-char-roman">a</span>
+                        <span class="stroke-char-tag" id="stroke-char-tag">Vowel · स्वर</span>
+                    </div>
+                    <div class="stroke-controls-row">
+                        <button type="button" class="ed-pill-btn is-primary" id="stroke-play-btn">▶ Play Strokes</button>
+                        <button type="button" class="ed-pill-btn" id="stroke-step-btn">Next Step</button>
+                        <button type="button" class="ed-pill-btn" id="stroke-guide-btn">Hide Guide</button>
+                        <button type="button" class="ed-pill-btn" id="stroke-speak-btn">🔊 Listen</button>
+                        <button type="button" class="ed-pill-btn" id="stroke-undo-btn">Undo</button>
+                        <button type="button" class="ed-pill-btn" id="stroke-clear-btn">Clear</button>
+                    </div>
+                </div>
+                <div class="stroke-studio-body">
+                    <div class="stroke-canvas-stage">
+                        <svg class="stroke-svg-layer" id="stroke-studio-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                        <canvas class="stroke-draw-canvas" id="stroke-studio-canvas" aria-label="Draw the character here"></canvas>
+                    </div>
+                    <div class="stroke-guide-panel">
+                        <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ed-muted);">Stroke Order (click any step to highlight)</div>
+                        <div class="stroke-steps-list" id="stroke-steps-list"></div>
+                        <p style="margin:4px 0 0;font-size:0.82rem;color:var(--ed-muted);line-height:1.5;">Pick any Vowel, Consonant, or Barakhari syllable from the sidebar to study its geometric strokes and trace it directly on the canvas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Printable & Traceable Worksheet Area -->
+            <main id="worksheet">
+                <div class="empty-state">
+                    <div class="empty-icon">लेख्नुहोस्</div>
+                    <p>Select characters from the sidebar to build a printable tracing sheet below.</p>
+                    <p class="empty-hint">Click any letter to study its strokes above and add it to your worksheet.</p>
+                </div>
+            </main>
+        </div>
 
         <!-- Right Sidebar -->
         <aside class="practice-sidebar" id="practice-sidebar">
@@ -198,6 +238,72 @@
             </div>
         </aside>
     </div>
+
+        <!-- Write Your Name / Sentence Studio -->
+    <section id="section-name-studio" class="name-studio-layout" role="tabpanel" aria-labelledby="tab-btn-name" style="display: none;">
+        <div class="name-input-card">
+            <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ed-muted);">Write Your Name or Sentence in Nepali</div>
+            <div class="name-input-row">
+                <input type="text" id="name-studio-input" class="name-text-input" value="Kavi" placeholder="Type your name or a phrase (e.g. Maya, Kenji, Namaste, Mero naam Kavi ho)" autocomplete="off">
+                <button type="button" class="ed-pill-btn" id="name-speak-btn">🔊 Hear It</button>
+            </div>
+            <div class="name-presets">
+                <button type="button" class="name-preset-chip" data-sample="Kavi">Kavi</button>
+                <button type="button" class="name-preset-chip" data-sample="Maya">Maya</button>
+                <button type="button" class="name-preset-chip" data-sample="Kenji">Kenji</button>
+                <button type="button" class="name-preset-chip" data-sample="Sarah">Sarah</button>
+                <button type="button" class="name-preset-chip" data-sample="Namaste">Namaste</button>
+                <button type="button" class="name-preset-chip" data-sample="Mero naam Kavi ho">Mero naam Kavi ho</button>
+            </div>
+            <div class="name-result-hero">
+                <div>
+                    <div style="font-size:0.78rem;color:var(--ed-muted);margin-bottom:4px;">In Nepali (Devanagari)</div>
+                    <div class="name-nepali-output" id="name-nepali-output" lang="ne">कवि</div>
+                </div>
+                <div style="font-size:0.82rem;color:var(--ed-muted);max-width:300px;">Tap any syllable below to inspect its exact geometric strokes, then trace the full name on the wide pad.</div>
+            </div>
+            <div class="name-chips-row" id="name-akshara-chips"></div>
+        </div>
+
+        <div class="stroke-studio-card">
+            <div class="stroke-studio-top">
+                <div class="stroke-char-meta">
+                    <span class="stroke-char-title" id="name-single-title" lang="ne" style="font-size:1.75rem;">क (ka)</span>
+                    <span class="stroke-char-tag">Syllable Stroke Order</span>
+                </div>
+                <div class="stroke-controls-row">
+                    <button type="button" class="ed-pill-btn is-primary" id="name-single-play">▶ Play Strokes</button>
+                    <button type="button" class="ed-pill-btn" id="name-single-clear">Clear Pad</button>
+                </div>
+            </div>
+            <div class="stroke-studio-body">
+                <div class="stroke-canvas-stage">
+                    <svg class="stroke-svg-layer" id="name-single-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                    <canvas class="stroke-draw-canvas" id="name-single-canvas" aria-label="Trace selected syllable"></canvas>
+                </div>
+                <div class="stroke-guide-panel">
+                    <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ed-muted);">Step-by-step strokes</div>
+                    <div class="stroke-steps-list" id="name-single-steps"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stroke-studio-card">
+            <div class="stroke-studio-top">
+                <div class="stroke-char-meta">
+                    <span style="font-weight:600;font-size:1rem;color:var(--ed-ink);">Trace Your Full Name / Sentence</span>
+                </div>
+                <div class="stroke-controls-row">
+                    <button type="button" class="ed-pill-btn" id="name-wide-undo">Undo</button>
+                    <button type="button" class="ed-pill-btn" id="name-wide-clear">Clear</button>
+                </div>
+            </div>
+            <div class="stroke-canvas-stage is-wide">
+                <svg class="stroke-svg-layer" id="name-wide-svg" viewBox="0 0 228 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+                <canvas class="stroke-draw-canvas" id="name-wide-canvas" aria-label="Trace your full name or sentence in Nepali"></canvas>
+            </div>
+        </div>
+    </section>
 
     <!-- Existing prompt texts stay in writing-prompts-data.js. -->
     <div id="section-prompts" class="prompts-layout" role="tabpanel" aria-labelledby="tab-btn-more" style="display: none;">
@@ -298,6 +404,7 @@
 
     <!-- Scripts -->
     <script src="js/practice.js"></script>
+    <script src="js/stroke-engine.js?v=1"></script>
     <script src="js/writing-prompts-data.js"></script>
     <script src="js/writing-prompts.js?v=2"></script>
 </body>

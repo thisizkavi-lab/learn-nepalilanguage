@@ -1,0 +1,810 @@
+/* ==========================================================================
+   Learn Nepali — Unified Minimalistic Editorial Polish
+   Applies a calm, warm-paper aesthetic across Reading, Vocabulary, Writing,
+   and Shadowing while preserving every existing route, font contract, and ID.
+   ========================================================================== */
+
+:root {
+  --ed-paper: #FAF7F2;
+  --ed-surface: #FFFFFF;
+  --ed-surface-soft: #F3EFE8;
+  --ed-ink: #1F1A17;
+  --ed-muted: #766E67;
+  --ed-border: #E6E0D6;
+  --ed-border-strong: #D6CEC2;
+  --ed-accent: #C85A32;
+  --ed-accent-soft: #F9EAE3;
+  --ed-teal: #2A7D6E;
+  --ed-teal-soft: #E3F2EE;
+  --ed-radius: 14px;
+  --ed-radius-sm: 10px;
+  --ed-shadow-sm: 0 1px 2px rgba(31, 26, 23, 0.04);
+  --ed-shadow: 0 8px 24px rgba(31, 26, 23, 0.05);
+}
+
+[data-theme="dark"] {
+  --ed-paper: #131518;
+  --ed-surface: #1B1E23;
+  --ed-surface-soft: #22262D;
+  --ed-ink: #F2EFEA;
+  --ed-muted: #9B958D;
+  --ed-border: #2B3038;
+  --ed-border-strong: #3A404B;
+  --ed-accent: #E07A54;
+  --ed-accent-soft: rgba(224, 122, 84, 0.14);
+  --ed-teal: #4FB3A0;
+  --ed-teal-soft: rgba(79, 179, 160, 0.14);
+  --ed-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --ed-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+
+/* ---------- Shared Minimal Editorial Surface ---------- */
+body.ed-polished {
+  background: var(--ed-paper) !important;
+  color: var(--ed-ink) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.ed-polished .topbar,
+body.ed-polished .reading-topbar {
+  background: var(--ed-surface) !important;
+  color: var(--ed-ink) !important;
+  border-bottom: 1px solid var(--ed-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px);
+}
+
+body.ed-polished .topbar a,
+body.ed-polished .topbar .icon-link,
+body.ed-polished .reading-topbar a,
+body.ed-polished .reading-topbar h1 {
+  color: var(--ed-ink) !important;
+}
+
+body.ed-polished .topbar .icon-link {
+  opacity: 0.72 !important;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  border-bottom: none !important;
+  transition: background 150ms ease, opacity 150ms ease, color 150ms ease;
+}
+
+body.ed-polished .topbar .icon-link:hover {
+  opacity: 1 !important;
+  background: var(--ed-surface-soft) !important;
+}
+
+body.ed-polished .topbar .icon-link.is-active,
+body.ed-polished .topbar .icon-link[aria-current="page"] {
+  opacity: 1 !important;
+  background: var(--ed-accent-soft) !important;
+  color: var(--ed-accent) !important;
+  font-weight: 600 !important;
+}
+
+body.ed-polished .topbar-section-badge {
+  background: var(--ed-surface-soft) !important;
+  color: var(--ed-muted) !important;
+  border: 1px solid var(--ed-border) !important;
+  font-weight: 500 !important;
+  font-size: 0.78rem !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+}
+
+body.ed-polished .topbar .theme-toggle,
+body.ed-polished .reading-topbar .theme-toggle,
+body.ed-polished .topbar .menu-toggle {
+  color: var(--ed-ink) !important;
+  border-radius: 8px;
+}
+
+body.ed-polished .topbar .theme-toggle:hover,
+body.ed-polished .reading-topbar .theme-toggle:hover {
+  background: var(--ed-surface-soft) !important;
+}
+
+/* Fix logo visibility on light topbar */
+body.ed-polished[data-theme="light"] .brand-logo-base,
+html[data-theme="light"] body.ed-polished .brand-logo-base {
+  filter: invert(1) brightness(0.15);
+}
+html[data-theme="dark"] body.ed-polished .brand-logo-base {
+  filter: none;
+}
+
+/* ---------- Reading UI Polish ---------- */
+body.ed-reading .reading-topbar {
+  height: 58px;
+  padding: 0 24px;
+}
+
+body.ed-reading .reading-topbar-left a,
+body.ed-reading .reading-topbar-right a {
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ed-muted) !important;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+body.ed-reading .reading-topbar-left a:hover,
+body.ed-reading .reading-topbar-right a:hover {
+  background: var(--ed-surface-soft);
+  color: var(--ed-ink) !important;
+}
+
+body.ed-reading .reading-topbar-left h1 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ed-accent) !important;
+  background: var(--ed-accent-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin: 0;
+}
+
+body.ed-reading .reading-sidebar {
+  background: var(--ed-paper) !important;
+  border-right: 1px solid var(--ed-border) !important;
+  padding: 24px 18px !important;
+}
+
+body.ed-reading .reading-library-link {
+  background: var(--ed-surface) !important;
+  border: 1px solid var(--ed-border) !important;
+  border-radius: var(--ed-radius-sm) !important;
+  color: var(--ed-ink) !important;
+  font-weight: 600;
+  padding: 10px 14px !important;
+  box-shadow: var(--ed-shadow-sm);
+}
+
+body.ed-reading .reading-main {
+  background: var(--ed-paper) !important;
+  padding: 28px 36px 72px !important;
+}
+
+body.ed-reading .vocab-bar {
+  background: var(--ed-surface) !important;
+  border: 1px solid var(--ed-border) !important;
+  border-radius: var(--ed-radius) !important;
+  box-shadow: var(--ed-shadow-sm) !important;
+  padding: 12px 18px !important;
+  margin-bottom: 24px !important;
+}
+
+body.ed-reading .reading-content {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+body.ed-reading .library-card,
+body.ed-reading .story-card,
+body.ed-reading .reading-article,
+body.ed-reading .story-reading {
+  background: var(--ed-surface) !important;
+  border: 1px solid var(--ed-border) !important;
+  border-radius: var(--ed-radius) !important;
+  box-shadow: var(--ed-shadow-sm) !important;
+}
+
+body.ed-reading .library-card:hover {
+  border-color: var(--ed-border-strong) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--ed-shadow) !important;
+}
+
+/* ---------- Vocabulary UI Polish ---------- */
+body.ed-vocab .vocab-sidebar {
+  background: var(--ed-paper) !important;
+  border-right: 1px solid var(--ed-border) !important;
+}
+
+body.ed-vocab .vocab-main {
+  background: var(--ed-paper) !important;
+}
+
+body.ed-vocab .vocab-header-panel,
+body.ed-vocab .vocab-audio-player-bar,
+body.ed-vocab .vocab-card,
+body.ed-vocab .vocab-row {
+  background: var(--ed-surface) !important;
+  border-color: var(--ed-border) !important;
+  border-radius: var(--ed-radius) !important;
+  box-shadow: var(--ed-shadow-sm) !important;
+}
+
+body.ed-vocab .vocab-search-input {
+  background: var(--ed-surface) !important;
+  border: 1px solid var(--ed-border) !important;
+  border-radius: 10px !important;
+  color: var(--ed-ink) !important;
+}
+
+body.ed-vocab .topbar-badge {
+  background: var(--ed-accent-soft) !important;
+  color: var(--ed-accent) !important;
+  border-radius: 999px !important;
+  padding: 1px 7px !important;
+  font-size: 0.72rem !important;
+}
+
+/* ---------- Shadowing UI Polish ---------- */
+body.ed-shadowing {
+  --shad-bg: var(--ed-paper);
+  --shad-surface: var(--ed-surface);
+  --shad-border: var(--ed-border);
+  --shad-accent: var(--ed-accent);
+  --shad-green: var(--ed-teal);
+}
+
+body.ed-shadowing .shadowing-sidebar {
+  background: var(--ed-paper) !important;
+  border-right: 1px solid var(--ed-border) !important;
+}
+
+body.ed-shadowing .shadowing-hero,
+body.ed-shadowing .picker-panel,
+body.ed-shadowing .practice-card,
+body.ed-shadowing .summary-card {
+  background: var(--ed-surface) !important;
+  border: 1px solid var(--ed-border) !important;
+  border-radius: var(--ed-radius) !important;
+  box-shadow: var(--ed-shadow-sm) !important;
+}
+
+body.ed-shadowing .script-drill-section {
+  margin: 12px 14px 6px;
+  padding: 10px;
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: 12px;
+}
+
+body.ed-shadowing .script-drill-heading {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ed-muted);
+  margin: 0 0 8px 4px;
+}
+
+body.ed-shadowing .script-drill-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ed-ink);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+body.ed-shadowing .script-drill-btn:last-child {
+  margin-bottom: 0;
+}
+
+body.ed-shadowing .script-drill-btn:hover {
+  background: var(--ed-surface-soft);
+}
+
+body.ed-shadowing .script-drill-btn.is-active {
+  background: var(--ed-accent-soft);
+  border-color: color-mix(in srgb, var(--ed-accent) 28%, transparent);
+  color: var(--ed-accent);
+  font-weight: 600;
+}
+
+body.ed-shadowing .script-drill-nepali {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.script-shadowing-panel {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius);
+  padding: 24px;
+  box-shadow: var(--ed-shadow-sm);
+}
+
+.script-video-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FAF7F2;
+  border: 1px solid var(--ed-border);
+  margin-bottom: 18px;
+}
+
+.script-video-wrap video {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #FAF7F2;
+}
+
+.script-shadowing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.script-control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ed-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ed-border);
+  background: var(--ed-surface);
+  color: var(--ed-ink);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.ed-pill-btn:hover {
+  background: var(--ed-surface-soft);
+  border-color: var(--ed-border-strong);
+}
+
+.ed-pill-btn.is-active,
+.ed-pill-btn.is-primary {
+  background: var(--ed-accent);
+  border-color: var(--ed-accent);
+  color: #FFFFFF;
+}
+
+.ed-pill-btn.is-teal {
+  background: var(--ed-teal);
+  border-color: var(--ed-teal);
+  color: #FFFFFF;
+}
+
+/* Inline Study Sheet inside Shadowing (Merged Study + Practice) */
+.inline-study-panel {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius);
+  padding: 24px;
+  box-shadow: var(--ed-shadow-sm);
+}
+
+.inline-study-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ed-border);
+}
+
+.inline-study-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.inline-study-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--ed-border);
+  background: var(--ed-paper);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.inline-study-item:hover {
+  border-color: var(--ed-accent);
+  background: var(--ed-surface);
+}
+
+.inline-study-nepali {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ed-ink);
+}
+
+.inline-study-roman {
+  font-size: 0.84rem;
+  color: var(--ed-accent);
+  font-weight: 500;
+}
+
+.inline-study-en {
+  font-size: 0.84rem;
+  color: var(--ed-muted);
+}
+
+/* ---------- Writing Studio Polish (practice.html) ---------- */
+body.ed-writing .writing-subnav {
+  background: var(--ed-paper) !important;
+  border-bottom: 1px solid var(--ed-border) !important;
+  padding: 12px 24px !important;
+}
+
+body.ed-writing .writing-subnav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+body.ed-writing .writing-mode-switcher {
+  display: inline-flex;
+  background: var(--ed-surface-soft);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--ed-border);
+  gap: 4px;
+}
+
+body.ed-writing .writing-mode-tab {
+  border: none !important;
+  background: transparent !important;
+  border-radius: 9px !important;
+  padding: 8px 16px !important;
+  color: var(--ed-muted) !important;
+  box-shadow: none !important;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+body.ed-writing .writing-mode-tab.active {
+  background: var(--ed-surface) !important;
+  color: var(--ed-ink) !important;
+  box-shadow: var(--ed-shadow-sm) !important;
+}
+
+body.ed-writing .writing-mode-tab .mode-tab-num {
+  display: none !important;
+}
+
+body.ed-writing .writing-mode-tab .mode-tab-title {
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+}
+
+body.ed-writing .writing-mode-tab .mode-tab-sub {
+  font-size: 0.74rem !important;
+  color: var(--ed-muted) !important;
+}
+
+body.ed-writing .subnav-btn {
+  background: var(--ed-surface) !important;
+  border: 1px solid var(--ed-border) !important;
+  border-radius: 999px !important;
+  color: var(--ed-ink) !important;
+  padding: 7px 14px !important;
+  font-size: 0.82rem !important;
+}
+
+body.ed-writing .subnav-btn:hover {
+  background: var(--ed-surface-soft) !important;
+}
+
+body.ed-writing .practice-layout {
+  background: var(--ed-paper) !important;
+}
+
+body.ed-writing .practice-sidebar {
+  background: var(--ed-surface) !important;
+  border-left: 1px solid var(--ed-border) !important;
+  padding: 20px 18px !important;
+}
+
+body.ed-writing .practice-main {
+  background: var(--ed-paper) !important;
+  padding: 24px 32px 64px !important;
+}
+
+/* Geometric Stroke Studio Card */
+.stroke-studio-card {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: 18px;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  box-shadow: var(--ed-shadow-sm);
+}
+
+.stroke-studio-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stroke-char-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.stroke-char-title {
+  font-family: 'Kalam', 'Noto Sans Devanagari', sans-serif;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: var(--ed-ink);
+}
+
+.stroke-char-roman {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ed-accent);
+}
+
+.stroke-char-tag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ed-muted);
+  background: var(--ed-surface-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.stroke-studio-body {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .stroke-studio-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stroke-canvas-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 360px;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: var(--ed-paper);
+  border: 1px solid var(--ed-border);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.stroke-canvas-stage.is-wide {
+  aspect-ratio: 16 / 7;
+  max-width: 100%;
+}
+
+.stroke-svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.stroke-draw-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.stroke-guide-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stroke-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stroke-step-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ed-border);
+  background: var(--ed-paper);
+  font-size: 0.86rem;
+  color: var(--ed-ink);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.stroke-step-item.is-active {
+  border-color: var(--ed-accent);
+  background: var(--ed-accent-soft);
+}
+
+.stroke-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--ed-accent);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stroke-step-item.is-shirorekha .stroke-step-num {
+  background: var(--ed-teal);
+}
+
+.stroke-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Write Your Name / Sentence Studio */
+.name-studio-layout {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+.name-input-card {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: 18px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--ed-shadow-sm);
+}
+
+.name-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.name-text-input {
+  flex: 1 1 260px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--ed-border-strong);
+  background: var(--ed-paper);
+  color: var(--ed-ink);
+  font-size: 1.05rem;
+  outline: none;
+  transition: border-color 140ms ease;
+}
+
+.name-text-input:focus {
+  border-color: var(--ed-accent);
+}
+
+.name-result-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ed-border);
+}
+
+.name-nepali-output {
+  font-family: 'Kalam', 'Noto Sans Devanagari', sans-serif;
+  font-size: 2.8rem;
+  line-height: 1.3;
+  color: var(--ed-ink);
+}
+
+.name-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.name-akshara-tile {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 68px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--ed-border);
+  background: var(--ed-paper);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, transform 120ms ease;
+}
+
+.name-akshara-tile:hover {
+  border-color: var(--ed-accent);
+  transform: translateY(-1px);
+}
+
+.name-akshara-tile.is-active {
+  background: var(--ed-accent-soft);
+  border-color: var(--ed-accent);
+}
+
+.name-akshara-dev {
+  font-family: 'Kalam', 'Noto Sans Devanagari', sans-serif;
+  font-size: 1.85rem;
+  line-height: 1.25;
+  color: var(--ed-ink);
+}
+
+.name-akshara-rom {
+  font-size: 0.78rem;
+  color: var(--ed-muted);
+  font-weight: 500;
+}
+
+.name-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.name-preset-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ed-border);
+  background: var(--ed-paper);
+  color: var(--ed-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.name-preset-chip:hover {
+  border-color: var(--ed-accent);
+  color: var(--ed-accent);
+}
+
+@media print {
+  .stroke-studio-card,
+  .name-studio-layout,
+  .writing-subnav {
+    display: none !important;
+  }
+}

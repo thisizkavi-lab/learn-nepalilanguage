@@ -126,6 +126,9 @@
             if (params.has('cat')) setCategory(params.get('cat'));
             const found = findPromptByNum(params.get('id'));
             if (found) openWritingDrawer(found.prompt, found.category);
+        } else if (/^#name(?:\?|$)/.test(hash)) {
+            switchMode('name');
+            if (byId('prompt-drawer-modal').open) closeWritingDrawer();
         } else {
             switchMode('characters');
             if (byId('prompt-drawer-modal').open) closeWritingDrawer();
@@ -133,18 +136,25 @@
     }
 
     function setupModeSwitching() {
-        const tabs = [byId('tab-btn-practice'), byId('tab-btn-more')];
-        tabs.forEach((tab, index) => {
-            tab.addEventListener('click', () => {
-                window.location.hash = index ? '#more' : '#practice';
-                switchMode(index ? 'prompts' : 'characters');
+        const tabs = [
+            { el: byId('tab-btn-practice'), mode: 'characters', hash: '#practice' },
+            { el: byId('tab-btn-name'), mode: 'name', hash: '#name' },
+            { el: byId('tab-btn-more'), mode: 'prompts', hash: '#more' },
+        ].filter(item => item.el);
+
+        tabs.forEach((item, index) => {
+            item.el.addEventListener('click', () => {
+                window.location.hash = item.hash;
+                switchMode(item.mode);
             });
-            tab.addEventListener('keydown', event => {
+            item.el.addEventListener('keydown', event => {
                 if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
                 event.preventDefault();
-                const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - index;
-                tabs[next].focus();
-                tabs[next].click();
+                const next = event.key === 'Home' ? 0
+                    : event.key === 'End' ? tabs.length - 1
+                        : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+                tabs[next].el.focus();
+                tabs[next].el.click();
             });
         });
     }
@@ -152,11 +162,19 @@
     function switchMode(mode) {
         state.activeMode = mode;
         const prompts = mode === 'prompts';
+        const nameMode = mode === 'name';
+        const chars = !prompts && !nameMode;
         document.body.dataset.writingMode = mode;
-        byId('section-characters').style.display = prompts ? 'none' : 'flex';
+        byId('section-characters').style.display = chars ? 'flex' : 'none';
+        const nameSection = byId('section-name-studio');
+        if (nameSection) nameSection.style.display = nameMode ? 'block' : 'none';
         byId('section-prompts').style.display = prompts ? 'block' : 'none';
-        [byId('tab-btn-practice'), byId('tab-btn-more')].forEach((tab, index) => {
-            const selected = index === (prompts ? 1 : 0);
+        [
+            [byId('tab-btn-practice'), chars],
+            [byId('tab-btn-name'), nameMode],
+            [byId('tab-btn-more'), prompts],
+        ].forEach(([tab, selected]) => {
+            if (!tab) return;
             tab.classList.toggle('active', selected);
             tab.setAttribute('aria-selected', String(selected));
             tab.tabIndex = selected ? 0 : -1;
@@ -164,7 +182,8 @@
         byId('print-btn-text').textContent = prompts ? 'Print this page' : 'Print Worksheet';
         byId('print-btn').title = prompts ? 'Print the prompts on this page' : 'Print Practice Worksheet';
         byId('print-btn').setAttribute('aria-label', byId('print-btn').title);
-        byId('sidebar-toggle').style.display = !prompts && window.innerWidth <= 900 ? 'inline-flex' : 'none';
+        byId('sidebar-toggle').style.display = chars && window.innerWidth <= 900 ? 'inline-flex' : 'none';
+        window.dispatchEvent(new CustomEvent('nepali:writing-mode-change', { detail: { mode } }));
     }
 
     function renderCategoryOptions() {
