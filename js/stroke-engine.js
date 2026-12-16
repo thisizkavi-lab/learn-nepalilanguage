@@ -821,8 +821,24 @@
       svgEl.appendChild(line);
     }
 
-    // Dotted monoline Nepali textbook tracing glyph (Mukta Light)
-    if (showGuide) {
+    // Render the built-in geometry directly, without an unrelated font outline.
+    const construction = svgEl.id === 'stroke-studio-svg' && highlightIdx === -1 && !opts.playing;
+    const known = !strokes.some(st => st.label.startsWith('Trace "'));
+    if (showGuide && construction && known) {
+      const grid = document.createElementNS(ns, 'g');
+      grid.setAttribute('data-construction-grid', '');
+      for (let at = 10; at <= 90; at += 10) {
+        for (const pts of [[at, 10, at, 90], [8, at, 92, at]]) {
+          const line = document.createElementNS(ns, 'line');
+          ['x1', 'y1', 'x2', 'y2'].forEach((key, i) => line.setAttribute(key, pts[i]));
+          line.setAttribute('stroke', isDark ? '#38414f' : '#e2e8f0');
+          line.setAttribute('stroke-width', '0.26');
+          grid.appendChild(line);
+        }
+      }
+      svgEl.insertBefore(grid, svgEl.children[1] || null);
+    }
+    if (showGuide && (!construction || !known)) {
       const ghost = document.createElementNS(ns, 'text');
       ghost.setAttribute('x', '50');
       ghost.setAttribute('y', '67');
@@ -832,15 +848,16 @@
       ghost.setAttribute('font-size', charStr.length > 2 ? '50' : '58');
       ghost.setAttribute('fill', 'currentColor');
       ghost.setAttribute('opacity', '0.55');
-      ghost.setAttribute('mask', `url(#${maskId})`);
+      if (!construction) ghost.setAttribute('mask', `url(#${maskId})`);
       ghost.textContent = charStr;
       svgEl.appendChild(ghost);
     }
 
-    if (!showGuide) return [];
+    if (!showGuide || (construction && !known)) return [];
 
     // Draw stroke paths with start numbers + directional arrows
     const pathEls = [];
+    const anchors = [];
     strokes.forEach((st, idx) => {
       const isFocused = highlightIdx === -1 || highlightIdx === idx;
       const col = st.top ? topCol : accentCol;
@@ -854,14 +871,27 @@
       path.setAttribute('stroke-linecap', 'round');
       path.setAttribute('stroke-linejoin', 'round');
       path.setAttribute('opacity', isFocused ? '0.88' : '0.32');
-      if (!st.d.includes('A ')) {
+      if (!construction && !st.d.includes('A ')) {
         path.setAttribute('marker-end', isFocused ? markerId : 'url(#arrow-muted)');
       }
       svgEl.appendChild(path);
       pathEls.push(path);
 
-      // Start point numbered badge
-      const pt = path.getPointAtLength(0);
+      const start = st.d.match(/^M\s*([-\d.]+)[\s,]+([-\d.]+)/i);
+      const pt = start ? { x: Number(start[1]), y: Number(start[2]) } : { x: 0, y: 0 };
+      if (construction) {
+        const point = document.createElementNS(ns, 'circle');
+        point.setAttribute('cx', pt.x);
+        point.setAttribute('cy', pt.y);
+        point.setAttribute('r', '1.05');
+        point.setAttribute('fill', isDark ? '#161b23' : '#fff');
+        point.setAttribute('stroke', col);
+        point.setAttribute('stroke-width', '0.48');
+        point.setAttribute('data-stroke-anchor', 'start');
+        anchors.push(point);
+        return;
+      }
+      // Numbered starts remain available in the existing step/play view.
       const g = document.createElementNS(ns, 'g');
       g.setAttribute('opacity', isFocused ? '1' : '0.35');
       const circ = document.createElementNS(ns, 'circle');
@@ -882,6 +912,7 @@
       svgEl.appendChild(g);
     });
 
+    anchors.forEach(point => svgEl.appendChild(point));
     return pathEls;
   }
 
@@ -889,7 +920,11 @@
   let animRaf = null;
   function animateStrokesOnSVG(svgEl, charStr, strokes, onStep) {
     if (animRaf) cancelAnimationFrame(animRaf);
-    const paths = renderStrokeSVG(svgEl, charStr, strokes, { showGuide: true, highlightIdx: -1 });
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      renderStrokeSVG(svgEl, charStr, strokes, { showGuide: true, highlightIdx: -1 });
+      return;
+    }
+    const paths = renderStrokeSVG(svgEl, charStr, strokes, { showGuide: true, highlightIdx: -1, playing: true });
     if (!paths.length) return;
 
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
