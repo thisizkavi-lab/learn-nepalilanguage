@@ -1,267 +1,93 @@
 /* ==========================================================================
-   Learn Nepali — Unified Minimalistic Editorial Polish
-   Applies a calm, warm-paper aesthetic across Reading, Vocabulary, Writing,
-   and Shadowing while preserving every existing route, font contract, and ID.
+   Learn Nepali — Minimalistic Polish & Studio Components
+   Preserves the site's signature blue + light + dark theme while giving
+   Reading, Vocabulary, Writing, and Shadowing cleaner spacing, hairline
+   cards, and full styling for Stroke Studio, Write Your Name, Script
+   Shadowing, and Inline Study Sheet.
    ========================================================================== */
 
-:root {
-  --ed-paper: #FAF7F2;
-  --ed-surface: #FFFFFF;
-  --ed-surface-soft: #F3EFE8;
-  --ed-ink: #1F1A17;
-  --ed-muted: #766E67;
-  --ed-border: #E6E0D6;
-  --ed-border-strong: #D6CEC2;
-  --ed-accent: #C85A32;
-  --ed-accent-soft: #F9EAE3;
-  --ed-teal: #2A7D6E;
-  --ed-teal-soft: #E3F2EE;
-  --ed-radius: 14px;
-  --ed-radius-sm: 10px;
-  --ed-shadow-sm: 0 1px 2px rgba(31, 26, 23, 0.04);
-  --ed-shadow: 0 8px 24px rgba(31, 26, 23, 0.05);
+:root,
+[data-theme="light"] {
+  --ed-paper: var(--bg-color, #ffffff);
+  --ed-surface: var(--bg-color, #ffffff);
+  --ed-surface-soft: var(--bg-surface, #f8f9fa);
+  --ed-surface-hover: var(--bg-surface-hover, #f1f3f4);
+  --ed-ink: var(--text-main, #1a1a1a);
+  --ed-muted: var(--text-muted, #5f6368);
+  --ed-border: var(--border-color, #e0e0e0);
+  --ed-border-strong: #cbd5e1;
+  --ed-accent: var(--link-color, #1a73e8);
+  --ed-accent-soft: rgba(26, 115, 232, 0.10);
+  --ed-teal: #137333;
+  --ed-teal-soft: #e6f4ea;
+  --ed-radius: 12px;
+  --ed-radius-sm: 8px;
+  --ed-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --ed-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 }
 
 [data-theme="dark"] {
-  --ed-paper: #131518;
-  --ed-surface: #1B1E23;
-  --ed-surface-soft: #22262D;
-  --ed-ink: #F2EFEA;
-  --ed-muted: #9B958D;
-  --ed-border: #2B3038;
-  --ed-border-strong: #3A404B;
-  --ed-accent: #E07A54;
-  --ed-accent-soft: rgba(224, 122, 84, 0.14);
-  --ed-teal: #4FB3A0;
-  --ed-teal-soft: rgba(79, 179, 160, 0.14);
+  --ed-paper: var(--bg-color, #313338);
+  --ed-surface: var(--bg-surface, #2b2d31);
+  --ed-surface-soft: #1e1f22;
+  --ed-surface-hover: var(--bg-surface-hover, #383a40);
+  --ed-ink: var(--text-main, #dbdee1);
+  --ed-muted: var(--text-muted, #949ba4);
+  --ed-border: var(--border-color, #3f4147);
+  --ed-border-strong: #4e5058;
+  --ed-accent: var(--link-color, #5865f2);
+  --ed-accent-soft: rgba(88, 101, 242, 0.18);
+  --ed-teal: #4ade80;
+  --ed-teal-soft: rgba(74, 222, 128, 0.14);
   --ed-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --ed-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  --ed-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
 }
 
-/* ---------- Shared Minimal Editorial Surface ---------- */
+/* ---------- Subtle Minimalist Refinements (Original Blue/Light/Dark Preserved) ---------- */
 body.ed-polished {
-  background: var(--ed-paper) !important;
-  color: var(--ed-ink) !important;
   -webkit-font-smoothing: antialiased;
 }
 
-body.ed-polished .topbar,
-body.ed-polished .reading-topbar {
-  background: var(--ed-surface) !important;
-  color: var(--ed-ink) !important;
-  border-bottom: 1px solid var(--ed-border) !important;
-  box-shadow: none !important;
-  backdrop-filter: blur(12px);
-}
-
-body.ed-polished .topbar a,
-body.ed-polished .topbar .icon-link,
-body.ed-polished .reading-topbar a,
-body.ed-polished .reading-topbar h1 {
-  color: var(--ed-ink) !important;
-}
-
-body.ed-polished .topbar .icon-link {
-  opacity: 0.72 !important;
-  padding: 6px 10px !important;
-  border-radius: 8px !important;
-  border-bottom: none !important;
-  transition: background 150ms ease, opacity 150ms ease, color 150ms ease;
-}
-
-body.ed-polished .topbar .icon-link:hover {
-  opacity: 1 !important;
-  background: var(--ed-surface-soft) !important;
-}
-
-body.ed-polished .topbar .icon-link.is-active,
-body.ed-polished .topbar .icon-link[aria-current="page"] {
-  opacity: 1 !important;
-  background: var(--ed-accent-soft) !important;
-  color: var(--ed-accent) !important;
-  font-weight: 600 !important;
-}
-
-body.ed-polished .topbar-section-badge {
-  background: var(--ed-surface-soft) !important;
-  color: var(--ed-muted) !important;
-  border: 1px solid var(--ed-border) !important;
-  font-weight: 500 !important;
-  font-size: 0.78rem !important;
-  border-radius: 999px !important;
-  padding: 3px 10px !important;
-}
-
-body.ed-polished .topbar .theme-toggle,
-body.ed-polished .reading-topbar .theme-toggle,
-body.ed-polished .topbar .menu-toggle {
-  color: var(--ed-ink) !important;
-  border-radius: 8px;
-}
-
-body.ed-polished .topbar .theme-toggle:hover,
-body.ed-polished .reading-topbar .theme-toggle:hover {
-  background: var(--ed-surface-soft) !important;
-}
-
-/* Fix logo visibility on light topbar */
-body.ed-polished[data-theme="light"] .brand-logo-base,
-html[data-theme="light"] body.ed-polished .brand-logo-base {
-  filter: invert(1) brightness(0.15);
-}
-html[data-theme="dark"] body.ed-polished .brand-logo-base {
-  filter: none;
-}
-
-/* ---------- Reading UI Polish ---------- */
-body.ed-reading .reading-topbar {
-  height: 58px;
-  padding: 0 24px;
-}
-
-body.ed-reading .reading-topbar-left a,
-body.ed-reading .reading-topbar-right a {
-  font-size: 0.84rem;
-  font-weight: 500;
-  padding: 6px 10px;
-  border-radius: 8px;
-  text-decoration: none;
-  color: var(--ed-muted) !important;
-  transition: background 140ms ease, color 140ms ease;
-}
-
-body.ed-reading .reading-topbar-left a:hover,
-body.ed-reading .reading-topbar-right a:hover {
-  background: var(--ed-surface-soft);
-  color: var(--ed-ink) !important;
-}
-
-body.ed-reading .reading-topbar-left h1 {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ed-accent) !important;
-  background: var(--ed-accent-soft);
-  padding: 4px 12px;
-  border-radius: 999px;
-  margin: 0;
-}
-
-body.ed-reading .reading-sidebar {
-  background: var(--ed-paper) !important;
-  border-right: 1px solid var(--ed-border) !important;
-  padding: 24px 18px !important;
-}
-
-body.ed-reading .reading-library-link {
-  background: var(--ed-surface) !important;
-  border: 1px solid var(--ed-border) !important;
-  border-radius: var(--ed-radius-sm) !important;
-  color: var(--ed-ink) !important;
-  font-weight: 600;
-  padding: 10px 14px !important;
-  box-shadow: var(--ed-shadow-sm);
-}
-
-body.ed-reading .reading-main {
-  background: var(--ed-paper) !important;
-  padding: 28px 36px 72px !important;
-}
-
-body.ed-reading .vocab-bar {
-  background: var(--ed-surface) !important;
-  border: 1px solid var(--ed-border) !important;
-  border-radius: var(--ed-radius) !important;
-  box-shadow: var(--ed-shadow-sm) !important;
-  padding: 12px 18px !important;
-  margin-bottom: 24px !important;
-}
-
+/* Reading layout refinements */
 body.ed-reading .reading-content {
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
 }
 
+body.ed-reading .vocab-bar,
 body.ed-reading .library-card,
-body.ed-reading .story-card,
-body.ed-reading .reading-article,
-body.ed-reading .story-reading {
-  background: var(--ed-surface) !important;
-  border: 1px solid var(--ed-border) !important;
-  border-radius: var(--ed-radius) !important;
-  box-shadow: var(--ed-shadow-sm) !important;
+body.ed-reading .story-card {
+  border-radius: var(--ed-radius);
+  box-shadow: var(--ed-shadow-sm);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
 
 body.ed-reading .library-card:hover {
-  border-color: var(--ed-border-strong) !important;
+  border-color: var(--ed-accent);
+  box-shadow: var(--ed-shadow);
   transform: translateY(-1px);
-  box-shadow: var(--ed-shadow) !important;
 }
 
-/* ---------- Vocabulary UI Polish ---------- */
-body.ed-vocab .vocab-sidebar {
-  background: var(--ed-paper) !important;
-  border-right: 1px solid var(--ed-border) !important;
-}
-
-body.ed-vocab .vocab-main {
-  background: var(--ed-paper) !important;
-}
-
+/* Vocabulary layout refinements */
 body.ed-vocab .vocab-header-panel,
 body.ed-vocab .vocab-audio-player-bar,
 body.ed-vocab .vocab-card,
 body.ed-vocab .vocab-row {
-  background: var(--ed-surface) !important;
-  border-color: var(--ed-border) !important;
-  border-radius: var(--ed-radius) !important;
-  box-shadow: var(--ed-shadow-sm) !important;
+  border-radius: var(--ed-radius);
+  box-shadow: var(--ed-shadow-sm);
 }
 
 body.ed-vocab .vocab-search-input {
-  background: var(--ed-surface) !important;
-  border: 1px solid var(--ed-border) !important;
-  border-radius: 10px !important;
-  color: var(--ed-ink) !important;
+  border-radius: 10px;
 }
 
-body.ed-vocab .topbar-badge {
-  background: var(--ed-accent-soft) !important;
-  color: var(--ed-accent) !important;
-  border-radius: 999px !important;
-  padding: 1px 7px !important;
-  font-size: 0.72rem !important;
-}
-
-/* ---------- Shadowing UI Polish ---------- */
-body.ed-shadowing {
-  --shad-bg: var(--ed-paper);
-  --shad-surface: var(--ed-surface);
-  --shad-border: var(--ed-border);
-  --shad-accent: var(--ed-accent);
-  --shad-green: var(--ed-teal);
-}
-
-body.ed-shadowing .shadowing-sidebar {
-  background: var(--ed-paper) !important;
-  border-right: 1px solid var(--ed-border) !important;
-}
-
-body.ed-shadowing .shadowing-hero,
-body.ed-shadowing .picker-panel,
-body.ed-shadowing .practice-card,
-body.ed-shadowing .summary-card {
-  background: var(--ed-surface) !important;
-  border: 1px solid var(--ed-border) !important;
-  border-radius: var(--ed-radius) !important;
-  box-shadow: var(--ed-shadow-sm) !important;
-}
-
+/* ---------- Shadowing Lab: Script Shadowing & Inline Study Sheet ---------- */
 body.ed-shadowing .script-drill-section {
   margin: 12px 14px 6px;
   padding: 10px;
-  background: var(--ed-surface);
+  background: var(--ed-surface-soft);
   border: 1px solid var(--ed-border);
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 body.ed-shadowing .script-drill-heading {
@@ -296,12 +122,12 @@ body.ed-shadowing .script-drill-btn:last-child {
 }
 
 body.ed-shadowing .script-drill-btn:hover {
-  background: var(--ed-surface-soft);
+  background: var(--ed-surface-hover);
 }
 
 body.ed-shadowing .script-drill-btn.is-active {
   background: var(--ed-accent-soft);
-  border-color: color-mix(in srgb, var(--ed-accent) 28%, transparent);
+  border-color: color-mix(in srgb, var(--ed-accent) 32%, transparent);
   color: var(--ed-accent);
   font-weight: 600;
 }
@@ -321,9 +147,9 @@ body.ed-shadowing .script-drill-nepali {
 }
 
 .script-video-wrap {
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
-  background: #FAF7F2;
+  background: var(--ed-surface-soft);
   border: 1px solid var(--ed-border);
   margin-bottom: 18px;
 }
@@ -332,7 +158,7 @@ body.ed-shadowing .script-drill-nepali {
   width: 100%;
   display: block;
   aspect-ratio: 16 / 9;
-  background: #FAF7F2;
+  background: #000000;
 }
 
 .script-shadowing-controls {
@@ -354,7 +180,7 @@ body.ed-shadowing .script-drill-nepali {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   border-radius: 999px;
   border: 1px solid var(--ed-border);
   background: var(--ed-surface);
@@ -367,21 +193,22 @@ body.ed-shadowing .script-drill-nepali {
 }
 
 .ed-pill-btn:hover {
-  background: var(--ed-surface-soft);
+  background: var(--ed-surface-hover);
   border-color: var(--ed-border-strong);
+  text-decoration: none;
 }
 
 .ed-pill-btn.is-active,
 .ed-pill-btn.is-primary {
   background: var(--ed-accent);
   border-color: var(--ed-accent);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .ed-pill-btn.is-teal {
   background: var(--ed-teal);
   border-color: var(--ed-teal);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 /* Inline Study Sheet inside Shadowing (Merged Study + Practice) */
@@ -417,7 +244,7 @@ body.ed-shadowing .script-drill-nepali {
   padding: 12px 14px;
   border-radius: 10px;
   border: 1px solid var(--ed-border);
-  background: var(--ed-paper);
+  background: var(--ed-surface-soft);
   cursor: pointer;
   text-align: left;
   transition: border-color 140ms ease, background 140ms ease;
@@ -446,96 +273,53 @@ body.ed-shadowing .script-drill-nepali {
   color: var(--ed-muted);
 }
 
-/* ---------- Writing Studio Polish (practice.html) ---------- */
-body.ed-writing .writing-subnav {
-  background: var(--ed-paper) !important;
-  border-bottom: 1px solid var(--ed-border) !important;
-  padding: 12px 24px !important;
-}
-
-body.ed-writing .writing-subnav-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
+/* ---------- Writing Studio (practice.html) ---------- */
 body.ed-writing .writing-mode-switcher {
   display: inline-flex;
   background: var(--ed-surface-soft);
   padding: 4px;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid var(--ed-border);
   gap: 4px;
 }
 
 body.ed-writing .writing-mode-tab {
-  border: none !important;
-  background: transparent !important;
-  border-radius: 9px !important;
-  padding: 8px 16px !important;
-  color: var(--ed-muted) !important;
-  box-shadow: none !important;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  padding: 7px 14px;
+  color: var(--ed-muted);
+  box-shadow: none;
   transition: background 150ms ease, color 150ms ease;
 }
 
 body.ed-writing .writing-mode-tab.active {
-  background: var(--ed-surface) !important;
-  color: var(--ed-ink) !important;
-  box-shadow: var(--ed-shadow-sm) !important;
+  background: var(--ed-surface);
+  color: var(--ed-accent);
+  box-shadow: var(--ed-shadow-sm);
 }
 
 body.ed-writing .writing-mode-tab .mode-tab-num {
-  display: none !important;
+  display: none;
 }
 
 body.ed-writing .writing-mode-tab .mode-tab-title {
-  font-size: 0.88rem !important;
-  font-weight: 600 !important;
+  font-size: 0.86rem;
+  font-weight: 600;
 }
 
 body.ed-writing .writing-mode-tab .mode-tab-sub {
-  font-size: 0.74rem !important;
-  color: var(--ed-muted) !important;
-}
-
-body.ed-writing .subnav-btn {
-  background: var(--ed-surface) !important;
-  border: 1px solid var(--ed-border) !important;
-  border-radius: 999px !important;
-  color: var(--ed-ink) !important;
-  padding: 7px 14px !important;
-  font-size: 0.82rem !important;
-}
-
-body.ed-writing .subnav-btn:hover {
-  background: var(--ed-surface-soft) !important;
-}
-
-body.ed-writing .practice-layout {
-  background: var(--ed-paper) !important;
-}
-
-body.ed-writing .practice-sidebar {
-  background: var(--ed-surface) !important;
-  border-left: 1px solid var(--ed-border) !important;
-  padding: 20px 18px !important;
-}
-
-body.ed-writing .practice-main {
-  background: var(--ed-paper) !important;
-  padding: 24px 32px 64px !important;
+  font-size: 0.72rem;
+  color: var(--ed-muted);
 }
 
 /* Geometric Stroke Studio Card */
 .stroke-studio-card {
   background: var(--ed-surface);
   border: 1px solid var(--ed-border);
-  border-radius: 18px;
-  padding: 24px 28px;
-  margin-bottom: 28px;
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
   box-shadow: var(--ed-shadow-sm);
 }
 
@@ -545,7 +329,7 @@ body.ed-writing .practice-main {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .stroke-char-meta {
@@ -572,14 +356,15 @@ body.ed-writing .practice-main {
   font-weight: 600;
   color: var(--ed-muted);
   background: var(--ed-surface-soft);
+  border: 1px solid var(--ed-border);
   padding: 3px 10px;
   border-radius: 999px;
 }
 
 .stroke-studio-body {
   display: grid;
-  grid-template-columns: minmax(280px, 360px) 1fr;
-  gap: 28px;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 24px;
   align-items: start;
 }
 
@@ -593,10 +378,10 @@ body.ed-writing .practice-main {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-width: 360px;
+  max-width: 340px;
   margin: 0 auto;
-  border-radius: 16px;
-  background: var(--ed-paper);
+  border-radius: 12px;
+  background: var(--ed-surface-soft);
   border: 1px solid var(--ed-border);
   overflow: hidden;
   touch-action: none;
@@ -627,13 +412,13 @@ body.ed-writing .practice-main {
 .stroke-guide-panel {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .stroke-steps-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .stroke-step-item {
@@ -641,13 +426,18 @@ body.ed-writing .practice-main {
   align-items: center;
   gap: 10px;
   padding: 9px 12px;
-  border-radius: 10px;
+  border-radius: 9px;
   border: 1px solid var(--ed-border);
-  background: var(--ed-paper);
-  font-size: 0.86rem;
+  background: var(--ed-surface-soft);
+  font-size: 0.85rem;
   color: var(--ed-ink);
   cursor: pointer;
+  text-align: left;
   transition: border-color 140ms ease, background 140ms ease;
+}
+
+.stroke-step-item:hover {
+  border-color: var(--ed-border-strong);
 }
 
 .stroke-step-item.is-active {
@@ -660,7 +450,7 @@ body.ed-writing .practice-main {
   height: 24px;
   border-radius: 999px;
   background: var(--ed-accent);
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 0.75rem;
   font-weight: 700;
   display: inline-flex;
@@ -683,15 +473,15 @@ body.ed-writing .practice-main {
 .name-studio-layout {
   max-width: 980px;
   margin: 0 auto;
-  padding: 28px 24px 64px;
+  padding: 24px 24px 64px;
 }
 
 .name-input-card {
   background: var(--ed-surface);
   border: 1px solid var(--ed-border);
-  border-radius: 18px;
-  padding: 24px 28px;
-  margin-bottom: 24px;
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 22px;
   box-shadow: var(--ed-shadow-sm);
 }
 
@@ -704,12 +494,12 @@ body.ed-writing .practice-main {
 
 .name-text-input {
   flex: 1 1 260px;
-  padding: 12px 16px;
-  border-radius: 12px;
+  padding: 11px 15px;
+  border-radius: 10px;
   border: 1px solid var(--ed-border-strong);
-  background: var(--ed-paper);
+  background: var(--ed-surface-soft);
   color: var(--ed-ink);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   outline: none;
   transition: border-color 140ms ease;
 }
@@ -724,14 +514,14 @@ body.ed-writing .practice-main {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 18px;
-  padding-top: 18px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid var(--ed-border);
 }
 
 .name-nepali-output {
   font-family: 'Kalam', 'Noto Sans Devanagari', sans-serif;
-  font-size: 2.8rem;
+  font-size: 2.7rem;
   line-height: 1.3;
   color: var(--ed-ink);
 }
@@ -747,11 +537,11 @@ body.ed-writing .practice-main {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  min-width: 68px;
-  padding: 10px 14px;
-  border-radius: 12px;
+  min-width: 66px;
+  padding: 9px 13px;
+  border-radius: 10px;
   border: 1px solid var(--ed-border);
-  background: var(--ed-paper);
+  background: var(--ed-surface-soft);
   cursor: pointer;
   transition: border-color 140ms ease, background 140ms ease, transform 120ms ease;
 }
@@ -768,7 +558,7 @@ body.ed-writing .practice-main {
 
 .name-akshara-dev {
   font-family: 'Kalam', 'Noto Sans Devanagari', sans-serif;
-  font-size: 1.85rem;
+  font-size: 1.8rem;
   line-height: 1.25;
   color: var(--ed-ink);
 }
@@ -790,7 +580,7 @@ body.ed-writing .practice-main {
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--ed-border);
-  background: var(--ed-paper);
+  background: var(--ed-surface-soft);
   color: var(--ed-muted);
   font-size: 0.78rem;
   cursor: pointer;

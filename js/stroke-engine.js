@@ -768,17 +768,21 @@
       m.appendChild(p);
       return m;
     };
-    defs.appendChild(makeMarker('arrow-accent', '#C85A32'));
-    defs.appendChild(makeMarker('arrow-teal', '#2A7D6E'));
-    defs.appendChild(makeMarker('arrow-muted', '#B8AFA4'));
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const accentCol = isDark ? '#5865f2' : '#1a73e8';
+    const topCol = isDark ? '#4ade80' : '#137333';
+    const mutedCol = isDark ? '#5c606a' : '#b0b8c4';
+    defs.appendChild(makeMarker('arrow-accent', accentCol));
+    defs.appendChild(makeMarker('arrow-teal', topCol));
+    defs.appendChild(makeMarker('arrow-muted', mutedCol));
     svgEl.appendChild(defs);
 
     // Geometric writing grid lines (Shirorekha, Midline, Baseline, Center axis)
     const gridLines = [
-      { x1: 8, y1: 26, x2: 92, y2: 26, stroke: '#D4B8A8', dash: '2.5,2.5', w: '0.55' }, // Shirorekha
-      { x1: 8, y1: 52, x2: 92, y2: 52, stroke: '#DDD6CC', dash: '1.5,2.5', w: '0.45' }, // Midline
-      { x1: 8, y1: 78, x2: 92, y2: 78, stroke: '#D4CCC0', dash: '2.5,2.5', w: '0.5' },  // Baseline
-      { x1: 50, y1: 10, x2: 50, y2: 90, stroke: '#E5DFD6', dash: '1.5,3', w: '0.45' },  // Vertical center
+      { x1: 8, y1: 26, x2: 92, y2: 26, stroke: isDark ? '#4a5568' : '#b8d0f5', dash: '2.5,2.5', w: '0.55' }, // Shirorekha
+      { x1: 8, y1: 52, x2: 92, y2: 52, stroke: isDark ? '#3f4147' : '#d8dee6', dash: '1.5,2.5', w: '0.45' }, // Midline
+      { x1: 8, y1: 78, x2: 92, y2: 78, stroke: isDark ? '#4a4d55' : '#cbd5e1', dash: '2.5,2.5', w: '0.5' },  // Baseline
+      { x1: 50, y1: 10, x2: 50, y2: 90, stroke: isDark ? '#3f4147' : '#e2e8f0', dash: '1.5,3', w: '0.45' },  // Vertical center
     ];
     for (const gl of gridLines) {
       const line = document.createElementNS(ns, 'line');
@@ -810,13 +814,13 @@
     const pathEls = [];
     strokes.forEach((st, idx) => {
       const isFocused = highlightIdx === -1 || highlightIdx === idx;
-      const col = st.top ? '#2A7D6E' : '#C85A32';
+      const col = st.top ? topCol : accentCol;
       const markerId = st.top ? 'url(#arrow-teal)' : 'url(#arrow-accent)';
 
       const path = document.createElementNS(ns, 'path');
       path.setAttribute('d', st.d);
       path.setAttribute('fill', 'none');
-      path.setAttribute('stroke', isFocused ? col : '#C5BDB2');
+      path.setAttribute('stroke', isFocused ? col : mutedCol);
       path.setAttribute('stroke-width', isFocused ? '2.2' : '1.4');
       path.setAttribute('stroke-linecap', 'round');
       path.setAttribute('stroke-linejoin', 'round');
@@ -859,10 +863,13 @@
     const paths = renderStrokeSVG(svgEl, charStr, strokes, { showGuide: true, highlightIdx: -1 });
     if (!paths.length) return;
 
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const accentCol = isDark ? '#5865f2' : '#1a73e8';
+    const topCol = isDark ? '#4ade80' : '#137333';
     const ns = 'http://www.w3.org/2000/svg';
     const pen = document.createElementNS(ns, 'circle');
     pen.setAttribute('r', '3.0');
-    pen.setAttribute('fill', '#C85A32');
+    pen.setAttribute('fill', accentCol);
     svgEl.appendChild(pen);
 
     const lengths = paths.map((p) => Math.max(1, p.getTotalLength()));
@@ -889,7 +896,7 @@
       const pt = p.getPointAtLength(len * frac);
       pen.setAttribute('cx', pt.x);
       pen.setAttribute('cy', pt.y);
-      pen.setAttribute('fill', strokes[cur].top ? '#2A7D6E' : '#C85A32');
+      pen.setAttribute('fill', strokes[cur].top ? topCol : accentCol);
 
       if (frac >= 1) {
         cur++;
@@ -1030,10 +1037,11 @@
         const ns = 'http://www.w3.org/2000/svg';
         wideSvg.innerHTML = '';
         // Horizontal writing lines across the wide canvas
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         const lines = [
-          { y: 26, c: '#D4B8A8', d: '3,3' },
-          { y: 52, c: '#E5DFD6', d: '2,3' },
-          { y: 78, c: '#D4CCC0', d: '3,3' },
+          { y: 26, c: isDark ? '#4a5568' : '#b8d0f5', d: '3,3' },
+          { y: 52, c: isDark ? '#3f4147' : '#d8dee6', d: '2,3' },
+          { y: 78, c: isDark ? '#4a4d55' : '#cbd5e1', d: '3,3' },
         ];
         for (const l of lines) {
           const el = document.createElementNS(ns, 'line');
