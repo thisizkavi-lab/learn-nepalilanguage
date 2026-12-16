@@ -725,11 +725,9 @@
         dom['hero-lesson-title'].textContent = deck.cleanTitle;
         dom['hero-lesson-subtitle'].textContent = deck.subtitle;
 
-        // Study tab link
-        if (deck.id === '__saved__') {
-            dom['study-lesson-link'].href = 'index.html';
-        } else {
-            dom['study-lesson-link'].href = `index.html#${deck.id}`;
+        // Study tab link (if present)
+        if (dom['study-lesson-link']) {
+            dom['study-lesson-link'].href = deck.id === '__saved__' ? 'index.html' : `index.html#${deck.id}`;
         }
 
         // Hero meta chips
@@ -1116,15 +1114,17 @@
             closeMobileSidebar();
         });
 
-        // Practice tab button returns to picker if in session/summary
-        dom['practice-tab-btn'].addEventListener('click', () => {
-            if (state.view !== 'picker') {
-                stopAllAudio();
-                clearRecordedClip();
-                showView('picker');
-                renderPicker(getCurrentDeck());
-            }
-        });
+        // Practice tab button (if present) returns to picker if in session/summary
+        if (dom['practice-tab-btn']) {
+            dom['practice-tab-btn'].addEventListener('click', () => {
+                if (state.view !== 'picker') {
+                    stopAllAudio();
+                    clearRecordedClip();
+                    showView('picker');
+                    renderPicker(getCurrentDeck());
+                }
+            });
+        }
 
         // Picker filter pills
         document.querySelectorAll('.filter-pill').forEach((btn) => {
