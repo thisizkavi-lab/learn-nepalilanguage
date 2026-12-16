@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Library · Learn Nepali</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=6">
+    <link rel="stylesheet" href="css/reading.css?v=3">
+    <link rel="stylesheet" href="css/nepali-fonts.css?v=1">
+    <link rel="stylesheet" href="css/editorial-polish.css?v=2">
+    <link rel="stylesheet" href="css/reading-edition.css?v=1">
+    <script>
+        (function () {
+            var t = 'light';
+            try { t = localStorage.getItem('nepali-theme'); } catch (_) {}
+            document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        })();
+    </script>
+</head>
+
+<body data-nepali-font="yatra" class="ed-polished ed-reading">
+    <a class="reading-skip-link" href="#reading-main">Skip to reading</a>
+    <!-- Top Bar -->
+    <header class="reading-topbar">
+        <div class="reading-topbar-left">
+            <a href="index.html" class="reading-brand" aria-label="Learn Nepali home"><img src="assets/learn-nepali-brand.svg" width="160" height="30" alt="Learn Nepali"></a>
+            <a href="shadowing.html" class="reading-writing-link">Shadowing</a>
+            <a href="practice.html" class="reading-writing-link">Writing</a>
+            <button type="button" id="reading-menu-toggle" class="reading-menu-toggle" aria-controls="reading-sidebar" aria-expanded="false" aria-label="Open reading navigation">☰</button>
+            <h1>Reading</h1>
+        </div>
+        <div class="reading-topbar-right">
+            <a href="vocabulary.html" class="topbar-link">Vocabulary</a>
+            <a href="quiz.html" class="topbar-link">Quiz</a>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="reading-layout">
+        <!-- Reading navigation -->
+        <aside class="reading-sidebar" id="reading-sidebar">
+            <nav aria-label="Reading library and collections">
+                <a class="reading-library-link" href="#library" id="reading-library-link">Reading library <span aria-hidden="true">↗</span></a>
+                <div id="illustrated-navigation" hidden>
+                    <div class="sidebar-title">Illustrated reading</div>
+                    <div id="illustrated-side-list"></div>
+                    <div id="reading-picture-marks" hidden aria-label="Saved story pages"></div>
+                </div>
+                <div class="sidebar-title">Guided collections</div>
+                <ul class="level-list" id="level-list"></ul>
+                <div id="published-navigation" hidden>
+                    <div class="sidebar-title">Published Nepali editions</div>
+                    <ul class="level-list" id="published-level-list"></ul>
+                </div>
+            </nav>
+            <p class="reading-sidebar-note">Read the Nepali text first. Select an underlined word for its meaning. Learning help and source credits accompany each reading where available.</p>
+            <p class="reading-sidebar-note" id="reading-storage-status" role="status" hidden>Progress and preferences are kept for this visit only.</p>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="reading-main" id="reading-main" tabindex="-1">
+            <!-- Vocab Bar -->
+            <aside class="vocab-bar" id="vocab-bar" aria-label="Word notes" hidden>
+                <h2 class="reader-notes-title">Word notes</h2>
+                <div class="vocab-selection">
+                    <div id="vocab-display" role="status" aria-live="polite" aria-atomic="true">
+                        <span class="vocab-hint">Select an underlined word to see its meaning</span>
+                    </div>
+                    <div class="vocab-selected-actions">
+                        <button type="button" id="reading-word-audio" aria-pressed="false" hidden>Hear word</button>
+                        <button type="button" id="vocab-save-word" hidden>Save word</button>
+                        <a id="reading-word-writing" href="practice.html" hidden>Writing practice ↗</a>
+                        <a href="vocabulary.html#saved-reading">Saved words</a>
+                        <button type="button" class="reading-export-words" hidden>Export saved words</button>
+                    </div>
+                    <div id="reading-word-context"></div>
+                    <p id="vocab-save-status" role="status" aria-live="polite"></p>
+                </div>
+                <div class="vocab-controls">
+                    <label class="toggle-label" for="roman-toggle">
+                        <input type="checkbox" id="roman-toggle" checked>
+                        <span class="toggle-text">Word romanization</span>
+                    </label>
+                </div>
+            </aside>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar-container" id="progress-bar-container" hidden>
+                <div class="progress-info">
+                    <span id="progress-label">0 / 0 learned</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+                </div>
+            </div>
+
+            <!-- Reading Content -->
+            <div class="reading-content" id="reading-content"></div>
+        </main>
+    </div>
+
+    <script src="js/reading-stories.js"></script>
+    <script src="js/reading-sources.js?v=2"></script>
+    <script src="js/reading-open-stories.js?v=1"></script>
+    <script src="js/reading-vocabulary.js?v=1"></script>
+    <script src="js/reading-illustrated.js?v=1"></script>
+    <script src="js/reading-reader.js?v=4"></script>
+</body>
+
+</html>

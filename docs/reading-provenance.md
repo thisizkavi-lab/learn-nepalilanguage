@@ -90,3 +90,9 @@ JavaScript syntax, unique IDs against the original collection, required attribut
 `#illustrated/crow-picture-reader` is an additional three-page Learn Nepali retelling of the traditional crow-and-pitcher fable, transcribed from the Learn Nepali prototype. It does not replace the site's original guided `thirsty-crow` or any published text. The art was created for the prototype; it is not a page or illustration from the Nepal Grade 1 reader or another textbook. Nepali text, original study translations, and vocabulary aids are separate from the existing published editions.
 
 The 3 narration clips and 19 word clips are synthetic, not recordings of a native speaker or the author. They were generated from the retelling with the [Piper Chitwan voice](https://huggingface.co/rhasspy/piper-voices/tree/main/ne/ne_NP/chitwan/medium). Its [voice model card](https://huggingface.co/rhasspy/piper-voices/resolve/main/ne/ne_NP/chitwan/medium/MODEL_CARD) identifies the Chitwan dataset and base model as CC0; the model repository is MIT-labelled. Only the authored reading's generated MP3s are distributed here, not model weights or dataset audio.
+
+## Reading interface and original study archive
+
+The default “Reading” page uses the prototype’s original story-first interface. Its #library collection links to all original story IDs without rewriting their texts. The previous study interface and its study aids remain available in reading-archive.html (also linked from About and individual collection stories), along with the original progress and vocabulary data. The public illustrated page uses the same artwork and audio already documented above.
+
+Reading bundles the matching Inter, Source Serif 4, Yatra One, and Noto Sans Devanagari fonts locally. Their OFL notices and the Lucide icons’ license are in assets/reading/type/.
