@@ -27,7 +27,7 @@ The Nepali spelling and word choices should be checked against Nepal Academy's [
 | Brazilian | ब्राजिलियन |
 | British | बेलायती |
 | Canada | क्यानडा |
-| Canadian | क्यानाडेली |
+| Canadian | क्यानेडियन |
 | China | चीन |
 | Chinese | चिनियाँ |
 | countries | देशहरू |
@@ -880,7 +880,7 @@ The Nepali spelling and word choices should be checked against Nepal Academy's [
 | trowel | सानो बेल्चा |
 | unblock the sink | सिङ्कको जाम खोल्नु |
 | unclog the sink | सिङ्कको जाम खोल्नु |
-| vice / vise | भाइस |
+| vice / vise | भाइस क्ल्याम्प |
 | wrench | रेन्च |
 
 ### Practical additions
@@ -5033,7 +5033,7 @@ The Nepali spelling and word choices should be checked against Nepal Academy's [
 | butcher | मासु पसले |
 | buy | किन्नु |
 | choose | छान्नु |
-| delicatessen | डेली पसल |
+| delicatessen | विशेष परिकार पसल |
 | dry cleaners | ड्राइ क्लिनर |
 | exchange | साट्नु |
 | fifty percent off | पचास प्रतिशत छुट |

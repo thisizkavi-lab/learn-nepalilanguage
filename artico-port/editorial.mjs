@@ -79,7 +79,7 @@ Object.assign(manual, {
   "12:toolbox / tool box (alternate spelling)": "टुलबक्स",
   "12:nail / nails (plural)": "किला",
   "12:screw / screws (plural)": "स्क्रु",
-  "12:vise / vice (uk spelling; source order: vice / vise)": "भाइस",
+  "12:vise / vice (uk spelling; source order: vice / vise)": "भाइस क्ल्याम्प",
   "13:apartments / flats (uk)": "फ्ल्याट",
   "13:row houses / terraced houses (uk)": "जोडिएका घर",
   "14:tooth / teeth (plural)": "दाँत",
