@@ -775,6 +775,33 @@
     defs.appendChild(makeMarker('arrow-accent', accentCol));
     defs.appendChild(makeMarker('arrow-teal', topCol));
     defs.appendChild(makeMarker('arrow-muted', mutedCol));
+
+    // Authentic Nepali textbook dotted tracing mask (थोप्लामा रेखा तान्नुहोस्)
+    const maskId = 'dot-trace-mask-' + (svgEl.id || 'studio');
+    const patId = 'dot-trace-pat-' + (svgEl.id || 'studio');
+    const pat = document.createElementNS(ns, 'pattern');
+    pat.setAttribute('id', patId);
+    pat.setAttribute('width', '2.5');
+    pat.setAttribute('height', '2.5');
+    pat.setAttribute('patternUnits', 'userSpaceOnUse');
+    const dot = document.createElementNS(ns, 'circle');
+    dot.setAttribute('cx', '1.25');
+    dot.setAttribute('cy', '1.25');
+    dot.setAttribute('r', '0.78');
+    dot.setAttribute('fill', '#ffffff');
+    pat.appendChild(dot);
+    defs.appendChild(pat);
+
+    const mask = document.createElementNS(ns, 'mask');
+    mask.setAttribute('id', maskId);
+    const maskRect = document.createElementNS(ns, 'rect');
+    maskRect.setAttribute('x', '0');
+    maskRect.setAttribute('y', '0');
+    maskRect.setAttribute('width', '100');
+    maskRect.setAttribute('height', '100');
+    maskRect.setAttribute('fill', `url(#${patId})`);
+    mask.appendChild(maskRect);
+    defs.appendChild(mask);
     svgEl.appendChild(defs);
 
     // Geometric writing grid lines (Shirorekha, Midline, Baseline, Center axis)
@@ -794,16 +821,18 @@
       svgEl.appendChild(line);
     }
 
-    // Closely matched handwritten Devanagari ghost font behind strokes
+    // Dotted monoline Nepali textbook tracing glyph (Mukta Light)
     if (showGuide) {
       const ghost = document.createElementNS(ns, 'text');
       ghost.setAttribute('x', '50');
-      ghost.setAttribute('y', '66');
+      ghost.setAttribute('y', '67');
       ghost.setAttribute('text-anchor', 'middle');
-      ghost.setAttribute('font-family', "'Kalam', 'Noto Sans Devanagari', sans-serif");
-      ghost.setAttribute('font-size', charStr.length > 2 ? '46' : '54');
+      ghost.setAttribute('font-family', "'Mukta', 'Noto Sans Devanagari', sans-serif");
+      ghost.setAttribute('font-weight', '300');
+      ghost.setAttribute('font-size', charStr.length > 2 ? '50' : '58');
       ghost.setAttribute('fill', 'currentColor');
-      ghost.setAttribute('opacity', '0.13');
+      ghost.setAttribute('opacity', '0.55');
+      ghost.setAttribute('mask', `url(#${maskId})`);
       ghost.textContent = charStr;
       svgEl.appendChild(ghost);
     }
@@ -1038,6 +1067,29 @@
         wideSvg.innerHTML = '';
         // Horizontal writing lines across the wide canvas
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const defs = document.createElementNS(ns, 'defs');
+        const pat = document.createElementNS(ns, 'pattern');
+        pat.setAttribute('id', 'dot-trace-pat-wide');
+        pat.setAttribute('width', '2.4');
+        pat.setAttribute('height', '2.4');
+        pat.setAttribute('patternUnits', 'userSpaceOnUse');
+        const dot = document.createElementNS(ns, 'circle');
+        dot.setAttribute('cx', '1.2');
+        dot.setAttribute('cy', '1.2');
+        dot.setAttribute('r', '0.75');
+        dot.setAttribute('fill', '#ffffff');
+        pat.appendChild(dot);
+        defs.appendChild(pat);
+        const mask = document.createElementNS(ns, 'mask');
+        mask.setAttribute('id', 'dot-trace-mask-wide');
+        const mr = document.createElementNS(ns, 'rect');
+        mr.setAttribute('x', '0'); mr.setAttribute('y', '0');
+        mr.setAttribute('width', '228'); mr.setAttribute('height', '100');
+        mr.setAttribute('fill', 'url(#dot-trace-pat-wide)');
+        mask.appendChild(mr);
+        defs.appendChild(mask);
+        wideSvg.appendChild(defs);
+
         const lines = [
           { y: 26, c: isDark ? '#4a5568' : '#b8d0f5', d: '3,3' },
           { y: 52, c: isDark ? '#3f4147' : '#d8dee6', d: '2,3' },
@@ -1053,13 +1105,15 @@
         }
         const ghost = document.createElementNS(ns, 'text');
         ghost.setAttribute('x', '114');
-        ghost.setAttribute('y', '66');
+        ghost.setAttribute('y', '67');
         ghost.setAttribute('text-anchor', 'middle');
-        ghost.setAttribute('font-family', "'Kalam', 'Noto Sans Devanagari', sans-serif");
+        ghost.setAttribute('font-family', "'Mukta', 'Noto Sans Devanagari', sans-serif");
+        ghost.setAttribute('font-weight', '300');
         const len = devText.length;
-        ghost.setAttribute('font-size', len > 14 ? '28' : len > 9 ? '36' : '48');
+        ghost.setAttribute('font-size', len > 14 ? '30' : len > 9 ? '38' : '50');
         ghost.setAttribute('fill', 'currentColor');
-        ghost.setAttribute('opacity', '0.18');
+        ghost.setAttribute('opacity', '0.72');
+        ghost.setAttribute('mask', 'url(#dot-trace-mask-wide)');
         ghost.textContent = devText;
         wideSvg.appendChild(ghost);
       }
