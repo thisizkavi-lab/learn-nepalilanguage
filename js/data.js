@@ -2124,6 +2124,8 @@ const courseData = [
                                 </li>
                             </ul>
 
+                            <div class="nepali-scene-player" data-scene-id="l1-scene-1"></div>
+
                             <hr class="section-divider">
 
                             <h3>2. Formal Greetings (The Respect Tier)</h3>
@@ -2157,6 +2159,8 @@ const courseData = [
                                 </li>
                             </ul>
 
+                            <div class="nepali-scene-player" data-scene-id="l1-scene-2"></div>
+
                             <hr class="section-divider">
 
                             <h3>3. Extending the Greeting (The Follow-Up)</h3>
@@ -2179,6 +2183,8 @@ const courseData = [
 
                             <p>See the shift?<br>
                             "Chau" is casual. "Hunuhuncha" carries heavy respect. You will learn this pattern as we go, but just notice it for now.</p>
+
+                            <div class="nepali-scene-player" data-scene-id="l1-scene-3"></div>
 
                             <hr class="section-divider">
 
@@ -2208,6 +2214,15 @@ const courseData = [
                             </div>
 
                             <p>Asking if someone has eaten can show warmth and care. Around a meal—say 10:30 AM or 8:00 PM—you might hear this instead of a general "How are you?" The time and habit vary by household. Think of it as an invitation to check in, not a phrase that guarantees a reaction.</p>
+
+                            <div class="nepali-scene-player" data-scene-id="l1-scene-4"></div>
+
+                            <hr class="section-divider">
+
+                            <h3>5. Put It Together: The Respect Pyramid in Real Time</h3>
+                            <p>Real life in Kathmandu rarely stays on one respect tier for long. Listen to Suman flip his greeting, pronouns, and verbs in a single second when Bikas's father walks up to the gate.</p>
+
+                            <div class="nepali-scene-player" data-scene-id="l1-scene-5"></div>
                         `
                     },
                     {

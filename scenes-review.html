@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Nepali - All Chapters Scene Script Review</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            var t = 'light';
+            try { t = localStorage.getItem('nepali-theme'); } catch (_) {}
+            document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        })();
+    </script>
+    <style>
+        :root {
+            --bg: #f6f8fc;
+            --surface: #ffffff;
+            --surface-soft: #f1f5fb;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --text-muted: #5b667a;
+            --accent: #1a73e8;
+            --accent-soft: rgba(26, 115, 232, 0.10);
+            --ok: #15803d;
+            --ok-soft: rgba(21, 128, 61, 0.11);
+            --warn: #b45309;
+            --warn-soft: rgba(217, 119, 6, 0.13);
+            --topbar-bg: #1a73e8;
+            --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+        }
+
+        html[data-theme="dark"] {
+            --bg: #2b2d31;
+            --surface: #313338;
+            --surface-soft: #383a40;
+            --border: #43464f;
+            --text: #f2f3f5;
+            --text-muted: #a6adb9;
+            --accent: #5865f2;
+            --accent-soft: rgba(88, 101, 242, 0.20);
+            --ok: #4ade80;
+            --ok-soft: rgba(74, 222, 128, 0.15);
+            --warn: #fbbf24;
+            --warn-soft: rgba(251, 191, 36, 0.16);
+            --topbar-bg: #1e1f22;
+            --shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            height: 56px;
+            background: var(--topbar-bg);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            gap: 14px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+        }
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .brand {
+            font-weight: 700;
+            font-size: 0.98rem;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+        .badge-pill {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            white-space: nowrap;
+        }
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tb-btn {
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.15s ease;
+        }
+        .tb-btn:hover { background: rgba(255, 255, 255, 0.22); }
+        .tb-btn.primary {
+            background: #ffffff;
+            color: #1a73e8;
+            border-color: #ffffff;
+        }
+        html[data-theme="dark"] .tb-btn.primary {
+            background: #5865f2;
+            color: #ffffff;
+            border-color: #5865f2;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 290px minmax(0, 1fr);
+            min-height: calc(100vh - 56px);
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 56px;
+            height: calc(100vh - 56px);
+            overflow-y: auto;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 14px 12px 28px;
+        }
+        .search-box {
+            width: 100%;
+            padding: 8px 11px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--text);
+            font: inherit;
+            font-size: 0.84rem;
+            margin-bottom: 10px;
+        }
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        .filter-chip {
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            font: inherit;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .filter-chip.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            padding: 7px 9px;
+            border-radius: 8px;
+            background: var(--surface-soft);
+            margin-bottom: 12px;
+        }
+        .ch-group { margin-bottom: 10px; }
+        .ch-btn {
+            width: 100%;
+            text-align: left;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font: inherit;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            padding: 7px 8px;
+            border-radius: 7px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+        .ch-btn:hover { background: var(--surface-soft); }
+        .ch-btn.active { background: var(--accent-soft); color: var(--accent); }
+        .ch-count {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .lesson-list {
+            padding-left: 6px;
+            margin-top: 2px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .lesson-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 8px;
+            border-radius: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .lesson-link:hover { background: var(--surface-soft); color: var(--text); }
+        .lesson-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+        .dot-row { display: inline-flex; gap: 3px; flex-shrink: 0; }
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--border);
+        }
+        .dot.ok { background: var(--ok); }
+        .dot.tweak { background: var(--warn); }
+
+        .main {
+            padding: 24px 28px 64px;
+            max-width: 980px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .chapter-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 22px;
+        }
+        .chapter-kicker {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+        }
+        .chapter-title {
+            margin: 3px 0 0;
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .chapter-nav-btns { display: flex; gap: 8px; }
+        .nav-pill {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .nav-pill:disabled { opacity: 0.4; cursor: default; }
+        .nav-pill:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
+
+        .lesson-section { margin-bottom: 30px; scroll-margin-top: 72px; }
+        .lesson-heading {
+            font-size: 1.06rem;
+            font-weight: 700;
+            margin: 0 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .lesson-id-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: var(--surface-soft);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .scene-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            transition: border-color 0.15s ease;
+        }
+        .scene-card.status-ok { border-color: var(--ok); }
+        .scene-card.status-tweak { border-color: var(--warn); }
+
+        .scene-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .scene-badges {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+        .scene-code {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .reg-pill {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .cast-pill {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--surface-soft);
+        }
+        .scene-title {
+            margin: 0;
+            font-size: 0.98rem;
+            font-weight: 700;
+        }
+        .scene-setting {
+            margin: 3px 0 0;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .status-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .st-btn {
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--text-muted);
+            font: inherit;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        .st-btn.ok.active { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+        .st-btn.tweak.active { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+
+        .turns-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 12px 0;
+        }
+        .turn-row {
+            padding: 9px 11px;
+            border-radius: 9px;
+            background: var(--surface-soft);
+            border: 1px solid transparent;
+        }
+        .turn-row.has-note {
+            border-color: var(--warn);
+            background: var(--warn-soft);
+        }
+        .turn-main {
+            display: grid;
+            grid-template-columns: 92px minmax(0, 1fr) auto;
+            gap: 10px;
+            align-items: baseline;
+        }
+        .speaker {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .turn-ne {
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .turn-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .turn-sub .rom { font-weight: 500; margin-right: 8px; }
+        .line-note-btn {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font: inherit;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .line-note-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .turn-row.has-note .line-note-btn {
+            border-color: var(--warn);
+            color: var(--warn);
+        }
+
+        .line-note-wrap {
+            margin-top: 7px;
+            padding-left: 102px;
+        }
+        .line-note-input, .scene-note-input {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font: inherit;
+            font-size: 0.82rem;
+        }
+        .line-note-input:focus, .scene-note-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .pragmatic-note {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            padding: 8px 11px;
+            border-left: 3px solid var(--accent);
+            background: var(--surface-soft);
+            border-radius: 0 7px 7px 0;
+            margin: 10px 0;
+        }
+        .pragmatic-note strong { color: var(--text); }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0f172a;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            z-index: 60;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 860px) {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+            .main { padding: 18px 14px 48px; }
+            .turn-main { grid-template-columns: 1fr auto; }
+            .speaker { grid-column: 1 / -1; }
+            .line-note-wrap { padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left">
+            <span class="brand">Learn Nepali · Scene Script Review</span>
+            <span class="badge-pill" id="global-progress">Loading...</span>
+        </div>
+        <div class="topbar-right">
+            <button type="button" class="tb-btn" id="toggle-en">Hide EN</button>
+            <button type="button" class="tb-btn" id="export-json">Export JSON</button>
+            <button type="button" class="tb-btn primary" id="copy-feedback">Copy My Feedback</button>
+            <button type="button" class="tb-btn" id="theme-btn" aria-label="Toggle theme">Theme</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <input type="search" id="search-input" class="search-box" placeholder="Search lesson, Nepali, or English...">
+            <div class="filter-row" id="filter-row">
+                <button type="button" class="filter-chip active" data-filter="all">All</button>
+                <button type="button" class="filter-chip" data-filter="unreviewed">Unreviewed</button>
+                <button type="button" class="filter-chip" data-filter="tweak">Needs tweak</button>
+                <button type="button" class="filter-chip" data-filter="ok">Looks good</button>
+            </div>
+            <div class="stats-bar" id="stats-bar">
+                <span id="stat-ok">0 ok</span>
+                <span id="stat-tweak">0 tweaks</span>
+                <span id="stat-notes">0 notes</span>
+            </div>
+            <nav id="chapter-nav"></nav>
+        </aside>
+
+        <main class="main" id="main-pane"></main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/scenes-review-data.js?v=1"></script>
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'nepali-scene-review-annotations-v1';
+            const CHAPTERS = window.SCENES_REVIEW_DATA || [];
+
+            let state = {
+                activeChapter: CHAPTERS[0]?.chapter || 1,
+                filter: 'all',
+                query: '',
+                hideEn: false,
+                annotations: loadAnnotations()
+            };
+
+            function loadAnnotations() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+                } catch (_) {
+                    return {};
+                }
+            }
+
+            function saveAnnotations() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.annotations));
+                } catch (_) {}
+                updateStats();
+            }
+
+            function getAnn(sceneId) {
+                if (!state.annotations[sceneId]) {
+                    state.annotations[sceneId] = { status: '', sceneNote: '', lineNotes: {} };
+                }
+                return state.annotations[sceneId];
+            }
+
+            function showToast(msg) {
+                const el = document.getElementById('toast');
+                el.textContent = msg;
+                el.classList.add('show');
+                clearTimeout(showToast._t);
+                showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+            }
+
+            function esc(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function getAllScenes() {
+                const list = [];
+                for (const ch of CHAPTERS) {
+                    for (const l of ch.lessons) {
+                        for (const sc of l.scenes) {
+                            list.push({ ch, lesson: l, scene: sc });
+                        }
+                    }
+                }
+                return list;
+            }
+
+            function updateStats() {
+                const all = getAllScenes();
+                let ok = 0, tweak = 0, notes = 0;
+                for (const item of all) {
+                    const a = state.annotations[item.scene.id];
+                    if (!a) continue;
+                    if (a.status === 'ok') ok++;
+                    if (a.status === 'tweak') tweak++;
+                    if (a.sceneNote && a.sceneNote.trim()) notes++;
+                    if (a.lineNotes) {
+                        for (const v of Object.values(a.lineNotes)) {
+                            if (v && v.trim()) notes++;
+                        }
+                    }
+                }
+                document.getElementById('global-progress').textContent =
+                    `${ok + tweak} / ${all.length} scenes reviewed · ${CHAPTERS.length} chapters`;
+                document.getElementById('stat-ok').textContent = `${ok} ok`;
+                document.getElementById('stat-tweak').textContent = `${tweak} tweaks`;
+                document.getElementById('stat-notes').textContent = `${notes} notes`;
+            }
+
+            function matchesScene(sc, lesson) {
+                const a = state.annotations[sc.id] || {};
+                if (state.filter === 'ok' && a.status !== 'ok') return false;
+                if (state.filter === 'tweak' && a.status !== 'tweak') return false;
+                if (state.filter === 'unreviewed' && a.status) return false;
+                if (!state.query) return true;
+                const q = state.query.toLowerCase();
+                if (lesson.title.toLowerCase().includes(q) || sc.title.toLowerCase().includes(q) || (sc.setting || '').toLowerCase().includes(q)) return true;
+                return sc.turns.some(t =>
+                    (t.ne || '').toLowerCase().includes(q) ||
+                    (t.rom || '').toLowerCase().includes(q) ||
+                    (t.en || '').toLowerCase().includes(q)
+                );
+            }
+
+            function renderSidebar() {
+                const nav = document.getElementById('chapter-nav');
+                nav.innerHTML = CHAPTERS.map(ch => {
+                    const isActive = ch.chapter === state.activeChapter;
+                    const sceneCount = ch.lessons.reduce((n, l) => n + l.scenes.length, 0);
+                    const lessonsHtml = isActive ? `
+                        <div class="lesson-list">
+                            ${ch.lessons.map(l => {
+                                const dots = l.scenes.map(sc => {
+                                    const st = state.annotations[sc.id]?.status || '';
+                                    return `<span class="dot ${st}"></span>`;
+                                }).join('');
+                                return `<a class="lesson-link" href="#${esc(l.id)}" data-lesson="${esc(l.id)}">
+                                    <span>${esc(l.title)}</span>
+                                    <span class="dot-row">${dots}</span>
+                                </a>`;
+                            }).join('')}
+                        </div>
+                    ` : '';
+                    return `
+                        <div class="ch-group">
+                            <button type="button" class="ch-btn ${isActive ? 'active' : ''}" data-chapter="${ch.chapter}">
+                                <span>Ch ${ch.chapter}. ${esc(ch.title)}</span>
+                                <span class="ch-count">${sceneCount}</span>
+                            </button>
+                            ${lessonsHtml}
+                        </div>
+                    `;
+                }).join('');
+
+                nav.querySelectorAll('.ch-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.activeChapter = Number(btn.dataset.chapter);
+                        renderSidebar();
+                        renderMain();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                });
+            }
+
+            function renderMain() {
+                const pane = document.getElementById('main-pane');
+                const ch = CHAPTERS.find(c => c.chapter === state.activeChapter);
+                if (!ch) {
+                    pane.innerHTML = '<div class="empty-state">No scenes loaded yet.</div>';
+                    return;
+                }
+                const chIdx = CHAPTERS.findIndex(c => c.chapter === ch.chapter);
+                const prevCh = CHAPTERS[chIdx - 1];
+                const nextCh = CHAPTERS[chIdx + 1];
+
+                // If search query or non-all filter is active, allow scanning across ALL chapters if current has 0 matches
+                const lessonsToShow = [];
+                for (const l of ch.lessons) {
+                    const filtered = l.scenes.filter(sc => matchesScene(sc, l));
+                    if (filtered.length) lessonsToShow.push({ lesson: l, scenes: filtered });
+                }
+
+                let bodyHtml = '';
+                if (!lessonsToShow.length) {
+                    bodyHtml = '<div class="empty-state">No scenes match your current filter in this chapter. Try switching filter to "All" or another chapter.</div>';
+                } else {
+                    bodyHtml = lessonsToShow.map(({ lesson, scenes }) => `
+                        <section class="lesson-section" id="${esc(lesson.id)}">
+                            <h2 class="lesson-heading">
+                                <span>${esc(lesson.title)}</span>
+                                <span class="lesson-id-tag">${scenes.length} scene${scenes.length > 1 ? 's' : ''}</span>
+                            </h2>
+                            ${scenes.map((sc, sIdx) => {
+                                const ann = state.annotations[sc.id] || { status: '', sceneNote: '', lineNotes: {} };
+                                const statusCls = ann.status ? `status-${ann.status}` : '';
+                                return `
+                                    <article class="scene-card ${statusCls}" data-scene-id="${esc(sc.id)}">
+                                        <div class="scene-top">
+                                            <div>
+                                                <div class="scene-badges">
+                                                    <span class="scene-code">Scene 0${sIdx + 1}</span>
+                                                    ${sc.register ? `<span class="reg-pill">${esc(sc.register)}</span>` : ''}
+                                                    ${sc.cast?.length ? `<span class="cast-pill">${esc(sc.cast.join(' · '))}</span>` : ''}
+                                                </div>
+                                                <h3 class="scene-title">${esc(sc.title)}</h3>
+                                                <p class="scene-setting">${esc(sc.setting)}</p>
+                                            </div>
+                                            <div class="status-actions">
+                                                <button type="button" class="st-btn ok ${ann.status === 'ok' ? 'active' : ''}" data-action="ok">Looks good</button>
+                                                <button type="button" class="st-btn tweak ${ann.status === 'tweak' ? 'active' : ''}" data-action="tweak">Needs tweak</button>
+                                            </div>
+                                        </div>
+
+                                        <div class="turns-list">
+                                            ${sc.turns.map((t, ti) => {
+                                                const ln = (ann.lineNotes && ann.lineNotes[ti]) || '';
+                                                const hasNote = Boolean(ln.trim());
+                                                return `
+                                                    <div class="turn-row ${hasNote ? 'has-note' : ''}" data-turn-idx="${ti}">
+                                                        <div class="turn-main">
+                                                            <span class="speaker">${esc(t.speaker)}</span>
+                                                            <div>
+                                                                <div class="turn-ne">${esc(t.ne)}</div>
+                                                                <div class="turn-sub">
+                                                                    <span class="rom">${esc(t.rom)}</span>
+                                                                    ${state.hideEn ? '' : `<span class="en">${esc(t.en)}</span>`}
+                                                                </div>
+                                                            </div>
+                                                            <button type="button" class="line-note-btn" data-toggle-note="${ti}">${hasNote ? 'Edit note' : '+ Note'}</button>
+                                                        </div>
+                                                        <div class="line-note-wrap" style="display:${hasNote ? 'block' : 'none'}">
+                                                            <input type="text" class="line-note-input" data-line-input="${ti}"
+                                                                value="${esc(ln)}"
+                                                                placeholder="Write how you would say this naturally in Nepali...">
+                                                        </div>
+                                                    </div>
+                                                `;
+                                            }).join('')}
+                                        </div>
+
+                                        ${sc.pragmaticNote ? `<div class="pragmatic-note"><strong>Pragmatic note:</strong> ${esc(sc.pragmaticNote)}</div>` : ''}
+
+                                        <input type="text" class="scene-note-input" data-scene-note
+                                            value="${esc(ann.sceneNote || '')}"
+                                            placeholder="Overall scene note (optional: swap setting, character, or phrasing)...">
+                                    </article>
+                                `;
+                            }).join('')}
+                        </section>
+                    `).join('');
+                }
+
+                pane.innerHTML = `
+                    <div class="chapter-banner">
+                        <div>
+                            <div class="chapter-kicker">Chapter ${ch.chapter} of ${CHAPTERS.length} · ${ch.lessons.length} lessons</div>
+                            <h1 class="chapter-title">${esc(ch.title)}</h1>
+                        </div>
+                        <div class="chapter-nav-btns">
+                            <button type="button" class="nav-pill" id="prev-ch" ${prevCh ? '' : 'disabled'}>Prev Chapter</button>
+                            <button type="button" class="nav-pill" id="next-ch" ${nextCh ? '' : 'disabled'}>Next Chapter</button>
+                        </div>
+                    </div>
+                    ${bodyHtml}
+                `;
+
+                if (prevCh) {
+                    document.getElementById('prev-ch').addEventListener('click', () => {
+                        state.activeChapter = prevCh.chapter;
+                        renderSidebar();
+                        renderMain();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+                if (nextCh) {
+                    document.getElementById('next-ch').addEventListener('click', () => {
+                        state.activeChapter = nextCh.chapter;
+                        renderSidebar();
+                        renderMain();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+
+                // Wire card interactions
+                pane.querySelectorAll('.scene-card').forEach(card => {
+                    const sceneId = card.dataset.sceneId;
+
+                    card.querySelectorAll('.st-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const action = btn.dataset.action;
+                            const ann = getAnn(sceneId);
+                            ann.status = ann.status === action ? '' : action;
+                            saveAnnotations();
+                            renderSidebar();
+                            renderMain();
+                        });
+                    });
+
+                    card.querySelectorAll('[data-toggle-note]').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const row = btn.closest('.turn-row');
+                            const wrap = row.querySelector('.line-note-wrap');
+                            const input = row.querySelector('.line-note-input');
+                            const open = wrap.style.display === 'none';
+                            wrap.style.display = open ? 'block' : 'none';
+                            if (open) input.focus();
+                        });
+                    });
+
+                    card.querySelectorAll('[data-line-input]').forEach(input => {
+                        input.addEventListener('input', () => {
+                            const ti = input.dataset.lineInput;
+                            const ann = getAnn(sceneId);
+                            ann.lineNotes[ti] = input.value;
+                            const row = input.closest('.turn-row');
+                            const hasVal = Boolean(input.value.trim());
+                            row.classList.toggle('has-note', hasVal);
+                            row.querySelector('.line-note-btn').textContent = hasVal ? 'Edit note' : '+ Note';
+                            if (hasVal && !ann.status) {
+                                ann.status = 'tweak';
+                                card.classList.remove('status-ok');
+                                card.classList.add('status-tweak');
+                                card.querySelector('.st-btn.tweak').classList.add('active');
+                            }
+                            saveAnnotations();
+                        });
+                    });
+
+                    const sceneNote = card.querySelector('[data-scene-note]');
+                    sceneNote.addEventListener('input', () => {
+                        const ann = getAnn(sceneId);
+                        ann.sceneNote = sceneNote.value;
+                        saveAnnotations();
+                    });
+                });
+            }
+
+            function buildFeedbackMarkdown() {
+                const lines = [];
+                for (const ch of CHAPTERS) {
+                    const chItems = [];
+                    for (const l of ch.lessons) {
+                        for (const sc of l.scenes) {
+                            const a = state.annotations[sc.id];
+                            if (!a) continue;
+                            const lineEntries = Object.entries(a.lineNotes || {}).filter(([, v]) => v && v.trim());
+                            const hasSceneNote = Boolean(a.sceneNote && a.sceneNote.trim());
+                            if (!a.status && !hasSceneNote && !lineEntries.length) continue;
+                            if (a.status === 'ok' && !hasSceneNote && !lineEntries.length) continue;
+
+                            chItems.push(`### ${l.title} / ${sc.title} (${sc.id}) [${a.status || 'note'}]`);
+                            if (hasSceneNote) chItems.push(`- Scene note: ${a.sceneNote.trim()}`);
+                            for (const [ti, note] of lineEntries) {
+                                const turn = sc.turns[Number(ti)];
+                                const orig = turn ? `${turn.speaker}: "${turn.ne}"` : `Line ${Number(ti) + 1}`;
+                                chItems.push(`- Line ${Number(ti) + 1} (${orig}) -> ${note.trim()}`);
+                            }
+                        }
+                    }
+                    if (chItems.length) {
+                        lines.push(`## Chapter ${ch.chapter}: ${ch.title}`, ...chItems, '');
+                    }
+                }
+                return lines.length ? lines.join('\n') : 'No tweaks or annotations recorded yet.';
+            }
+
+            // Global controls
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                state.query = e.target.value.trim();
+                renderMain();
+            });
+
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    state.filter = chip.dataset.filter;
+                    renderMain();
+                });
+            });
+
+            document.getElementById('toggle-en').addEventListener('click', (e) => {
+                state.hideEn = !state.hideEn;
+                e.target.textContent = state.hideEn ? 'Show EN' : 'Hide EN';
+                renderMain();
+            });
+
+            document.getElementById('theme-btn').addEventListener('click', () => {
+                const curr = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+                const next = curr === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                try { localStorage.setItem('nepali-theme', next); } catch (_) {}
+            });
+
+            document.getElementById('copy-feedback').addEventListener('click', () => {
+                const md = buildFeedbackMarkdown();
+                navigator.clipboard.writeText(md)
+                    .then(() => showToast('Feedback copied to clipboard!'))
+                    .catch(() => {
+                        prompt('Copy your feedback below:', md);
+                    });
+            });
+
+            document.getElementById('export-json').addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(state.annotations, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'nepali-scene-feedback.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('Exported nepali-scene-feedback.json');
+            });
+
+            updateStats();
+            renderSidebar();
+            renderMain();
+        })();
+    </script>
+</body>
+</html>

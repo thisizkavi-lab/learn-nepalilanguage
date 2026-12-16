@@ -390,6 +390,11 @@ document.addEventListener('DOMContentLoaded', () => {
             window.LessonAudio.attach(mainContentInner, lesson.id);
         }
 
+        // Mount interactive conversation scenes if present in this lesson
+        if (window.NepaliScenePlayer && typeof window.NepaliScenePlayer.mount === 'function') {
+            window.NepaliScenePlayer.mount(mainContentInner);
+        }
+
         // Add direct Shadowing Lab CTA on numbered lessons (lesson-01 .. lesson-96)
         if (/^lesson-\d+$/.test(lesson.id)) {
             const h1 = mainContentInner.querySelector('h1');
