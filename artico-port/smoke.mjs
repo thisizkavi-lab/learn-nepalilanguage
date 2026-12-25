@@ -187,7 +187,7 @@ try{
     assert.match(await page.locator('#panel .meaning').innerText(),/crow/)
     assert(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth))
   })
-  await check('Reading uses Yatra One, Writing traces with Mukta Light, and free-writing keeps Kalam',async()=>{
+  await check('Reading uses Yatra One, legacy worksheets use Mukta Light, and rebuilt Writing uses its local Nepali reference font',async()=>{
     await page.setViewportSize({width:1280,height:900})
     await page.goto(base+'reading.html#library',{waitUntil:'domcontentloaded'})
     const title=page.locator('.library-story-title').first()
@@ -208,7 +208,31 @@ try{
     assert.match(traceStyle.family,/^["']?Mukta["']?,/)
     assert.equal(traceStyle.weight,'300')
     assert.match(traceStyle.dots,/radial-gradient/)
-    assert((await page.locator('#drawer-textarea').evaluate(el=>getComputedStyle(el).fontFamily)).startsWith('Kalam'))
+    // The rebuilt note uses the bundled Nepali Reference family for legible typed
+    // composition. Kalam is still used as the shaped handwriting model in copybook.
+    await page.goto(base+'practice.html#name?lesson=difficult-vidyaarthi',{waitUntil:'domcontentloaded'})
+    const word=page.locator('#name-nepali-output'), model=page.locator('#name-wide-svg text[data-shaped-line]')
+    await model.waitFor({state:'visible',timeout:30000})
+    assert.equal(await word.textContent(),'विद्यार्थी')
+    assert.equal(await model.textContent(),'विद्यार्थी')
+    await page.locator('#nw-text-trace').click()
+    assert.equal(await page.locator('#name-wide-svg').getAttribute('data-line-mode'),'trace')
+    await page.goto(base+'practice.html#more?id=2',{waitUntil:'domcontentloaded'})
+    const editor=page.locator('#drawer-textarea')
+    await editor.waitFor({state:'visible',timeout:30000})
+    assert.match(await editor.evaluate(el=>getComputedStyle(el).fontFamily),/^["']?Nepali Reference["']?,/)
+    const fontLoaded=await editor.evaluate(async()=>{
+      const faces=await document.fonts.load('400 20px "Nepali Reference"','विद्यार्थी')
+      return faces.some(face=>face.status==='loaded'&&face.family.replace(/["']/g,'')==='Nepali Reference')
+    })
+    assert(fontLoaded,'Bundled local Nepali Reference font loaded, rather than silently using a fallback')
+    await page.locator('#nw-focus-toggle').click()
+    await page.locator('#nw-focus-exit').waitFor({state:'visible'})
+    await page.locator('#nw-focus-symbols-rail summary').click()
+    await page.locator('#devanagari-helpers button[data-char="।"]').waitFor({state:'visible'})
+    await page.keyboard.press('Escape')
+    assert.equal(await page.locator('#nw-focus-exit').isVisible(),false)
+    assert(await editor.isVisible(),'Escape restores the same normal-editor view')
   })
   await check('Shadowing uses medium weight Noto Sans Devanagari',async()=>{
     await page.goto(base+'shadowing.html#lesson-01',{waitUntil:'domcontentloaded'})
