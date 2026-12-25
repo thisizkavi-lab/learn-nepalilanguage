@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
             sendVocabularyState();
             return;
         }
+        window.NepaliScenePlayer?.unmount?.(mainContentInner);
         mainContentInner.replaceChildren();
         mainContentInner.setAttribute('aria-busy', 'true');
         vocabStatus = document.createElement('div');
@@ -85,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         vocabFrame.src = source.href;
         vocabFrame.addEventListener('load', sendVocabularyState);
         mainContentInner.append(vocabFrame, vocabStatus);
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'instant' });
         vocabTimer = window.setTimeout(() => {
             if (!vocabStatus || vocabStatus.hidden) return;
             mainContentInner.setAttribute('aria-busy', 'false');
@@ -358,6 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             contentHtml += `<p>Coming soon...</p>`;
         }
+        window.NepaliScenePlayer?.unmount?.(mainContentInner);
         mainContentInner.innerHTML = contentHtml;
         mainContentInner.dataset.lessonId = lesson.id;
         mainContentInner.dataset.teachingLocale = edition.locale;
@@ -421,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderPageNavigation(lessonIndex !== -1 ? lessonIndex : 0);
 
         // Scroll to top
-        if (resetScroll) window.scrollTo(0, 0);
+        if (resetScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     let scrollTimeout;
@@ -481,9 +483,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function initScrollspy() {
         const headings = Array.from(mainContentInner.querySelectorAll('h1, h2, h3'));
-        const tocLinks = document.querySelectorAll('.toc-links a');
+        const tocLinks = new Map(Array.from(document.querySelectorAll('.toc-links a'), link => [link.hash, link]));
+        let activeLink;
 
-        if (headings.length === 0 || tocLinks.length === 0) return;
+        if (headings.length === 0 || tocLinks.size === 0) return;
 
         function updateActiveTOC() {
             const scrollPosition = window.scrollY + 100; // Offset for header + buffer
@@ -500,14 +503,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            if (currentHeading) {
-                const id = currentHeading.dataset.routeId;
-                tocLinks.forEach(link => link.classList.remove('active'));
-                const activeLink = Array.from(tocLinks).find(link => link.hash === `#${id}`);
-                if (activeLink) {
-                    activeLink.classList.add('active');
-                }
-            }
+            const next = tocLinks.get('#' + currentHeading.dataset.routeId);
+            if (next === activeLink) return;
+            activeLink?.classList.remove('active');
+            activeLink?.removeAttribute('aria-current');
+            next?.classList.add('active');
+            next?.setAttribute('aria-current', 'location');
+            activeLink = next;
         }
 
         // Remove old listener if exists
@@ -522,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
             scrollTimeout = window.requestAnimationFrame(updateActiveTOC);
         };
 
-        window.addEventListener('scroll', window._scrollSpyListener);
+        window.addEventListener('scroll', window._scrollSpyListener, { passive: true });
 
         // Initial call
         updateActiveTOC();
@@ -577,7 +579,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!hash.startsWith(`${lessonId}--`)) return;
         const target = Array.from(mainContentInner.querySelectorAll('h1, h2, h3'))
             .find(heading => heading.dataset.routeId === hash);
-        target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' });
     }
 
     function handleRoute() {
@@ -602,7 +604,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lessonExists) {
             renderContent(hash);
         } else if (sectionLesson) {
-            renderContent(sectionLesson.id);
+            if (mainContentInner.dataset.lessonId !== sectionLesson.id) renderContent(sectionLesson.id);
             scrollToCurrentSection();
         } else if (hash === '') {
             // A direct teaching-edition URL starts within its available course.

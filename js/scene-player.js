@@ -505,14 +505,31 @@
             this.camZoom = 1.0;
             this.camFocusX = 0.5;
             this.camFocusY = 0.45;
-            this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            this.motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+            this.reducedMotion = this.motionPreference.matches;
+            this.visible = false;
+            this.disposed = false;
+            this.onMotionChange = () => {
+                this.reducedMotion = this.motionPreference.matches;
+                this.requestPaint();
+            };
+            this.motionPreference.addEventListener('change', this.onMotionChange);
+            if ('IntersectionObserver' in window) {
+                this.visibilityObserver = new IntersectionObserver(([entry]) => {
+                    this.visible = entry.isIntersecting;
+                    if (this.visible) this.requestPaint();
+                });
+                this.visibilityObserver.observe(this.container);
+            } else {
+                this.visible = true;
+            }
             this.ringCircumference = 2 * Math.PI * 19;
 
             this.renderDOM();
             this.bindEvents();
             this.loadAssets();
             this.updateUI();
-            this.startLoop();
+            this.requestPaint();
         }
 
         renderDOM() {
@@ -654,8 +671,8 @@
             loadTimings().then(data => { this.timings = data || {}; });
             for (const [key, beat] of Object.entries(this.scene.beats)) {
                 const img = new Image();
+                img.onload = () => { this.images[key] = img; this.requestPaint(); };
                 img.src = beat.image;
-                img.onload = () => { this.images[key] = img; };
                 for (const actor of Object.values(beat.actors)) {
                     if (actor.hand) loadSpritePair(actor.hand.id);
                 }
@@ -670,6 +687,7 @@
             if (this.canvas.width !== w || this.canvas.height !== h) {
                 this.canvas.width = w;
                 this.canvas.height = h;
+                this.requestPaint();
             }
         }
 
@@ -708,6 +726,7 @@
                 this.audio.src = src;
             }
             this.audio.currentTime = 0;
+            this.requestPaint();
             this.audio.play().catch(() => {
                 this.isPlaying = false;
                 this.syncPlayIcons();
@@ -720,6 +739,7 @@
             this.isPlaying = false;
             this.autoAdvance = false;
             this.syncPlayIcons();
+            this.requestPaint();
         }
 
         syncPlayIcons() {
@@ -902,8 +922,11 @@
             ctx.restore();
         }
 
-        startLoop() {
-            const tick = (ts) => {
+        requestPaint() {
+            if (this.rafId || this.disposed || !this.visible) return;
+            this.rafId = window.requestAnimationFrame(ts => {
+                this.rafId = 0;
+                if (!this.visible) return;
                 if (!this.container.isConnected) {
                     this.destroy();
                     return;
@@ -943,12 +966,19 @@
                     ctx.restore();
                 }
 
-                this.rafId = window.requestAnimationFrame(tick);
-            };
-            this.rafId = window.requestAnimationFrame(tick);
+                // A static frame needs no recurring canvas work. Audio stays
+                // in charge of playback and can carry on while offscreen.
+                if (this.isPlaying || this.prevBeatKey ||
+                    Math.abs(this.camZoom - 1) > 0.002 || this.smoothEnergy > 0.015) {
+                    this.requestPaint();
+                }
+            });
         }
 
         destroy() {
+            this.disposed = true;
+            this.visibilityObserver?.disconnect();
+            this.motionPreference.removeEventListener('change', this.onMotionChange);
             window.cancelAnimationFrame(this.rafId);
             window.clearTimeout(this.nextTimer);
             this.audio.pause();
@@ -957,6 +987,8 @@
         }
     }
 
+    const mountedPlayers = new WeakMap();
+
     function mountAll(root) {
         const scope = root || document;
         scope.querySelectorAll('.nepali-scene-player[data-scene-id]').forEach((el) => {
@@ -964,12 +996,19 @@
             const sceneId = el.dataset.sceneId;
             if (!SCENES[sceneId]) return;
             el.dataset.sceneMounted = '1';
-            new ScenePlayer(el, sceneId);
+            mountedPlayers.set(el, new ScenePlayer(el, sceneId));
         });
     }
 
     window.NepaliScenePlayer = {
         mount: mountAll,
+        unmount(root) {
+            root.querySelectorAll('.nepali-scene-player[data-scene-mounted]').forEach(el => {
+                mountedPlayers.get(el)?.destroy();
+                mountedPlayers.delete(el);
+                delete el.dataset.sceneMounted;
+            });
+        },
         scenes: SCENES
     };
 })();
