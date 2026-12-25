@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Medicine</title><desc id="d">An amber medicine bottle with a plain label and two small capsules beside it.</desc>
+<path fill="#f7f2e7" d="M39 107C37 73 63 44 100 36c35-8 67-16 104-5 32 10 55 37 54 72-2 39-33 63-77 71-44 8-96 8-123-17-12-12-18-31-19-50Z"/>
+<ellipse cx="155" cy="176" rx="93" ry="5" fill="#e3deca"/>
+<path d="M100 61h39v16c0 4 11 8 15 13 4 4 6 9 6 17v50c0 9-5 15-14 16-17 2-34 2-51 0-10-1-15-7-15-17v-51c0-8 3-13 8-17 6-5 12-7 12-13Z" fill="#9c5837"/>
+<path d="M103 74h28c1 8 5 11 11 15 5 3 8 8 8 16v43c0 11-3 17-12 19-15 2-29 3-43 0-7-2-10-7-10-16v-46c0-15 17-18 18-31Z" fill="#bd7846"/>
+<path d="M92 94q4-6 12-9m-15 67v6q0 4 4 6" fill="none" stroke="#db9c63" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M80 106q40 5 80 0v42q-40 7-80 0Z" fill="#f5e9ce"/>
+<path d="M80 108q40 5 80 0v6q-40 5-80 0Z" fill="#86a89c"/>
+<g transform="rotate(-27 121 130)"><rect x="109" y="125" width="24" height="10.5" rx="5" fill="none" stroke="#618a81" stroke-width="2.7"/><path d="M121 125v10" stroke="#618a81" stroke-width="2.7"/></g>
+<rect x="94" y="49" width="51" height="22" rx="5" fill="#51756e"/>
+<path d="M96 50q22-4 46 0v5H96Z" fill="#7e9d91"/>
+<path d="M100 58v9m7-9v9m7-9v9m7-9v9m7-9v9m7-9v9" stroke="#71938a" stroke-width="2.2" stroke-linecap="round"/>
+<g transform="rotate(-28 189 154)"><rect x="165" y="144" width="48" height="20" rx="10" fill="#bc7050"/><path d="M189 144h14a10 10 0 0 1 0 20h-14Z" fill="#eac79a"/><path d="M172 150q3-4 9-4" stroke="#d99068" fill="none" stroke-width="2.8" stroke-linecap="round"/></g>
+<ellipse cx="213" cy="166" rx="16" ry="6.5" transform="rotate(-9 213 166)" fill="#c2b898"/><ellipse cx="213" cy="163" rx="16" ry="6.5" transform="rotate(-9 213 163)" fill="#eee4c7"/><path d="m211 158 4 10" stroke="#beb393" stroke-width="1.8"/>
+</svg>

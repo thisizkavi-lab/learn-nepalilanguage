@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d"><title id="t">Balance scales</title><desc id="d">A pair of brass pans hangs level from a central beam.</desc><path fill="#f6f1e7" d="M41 109c-2-39 25-64 64-69 34-4 47 2 80-4 25-4 53 3 66 26 14 24 2 67-26 89-25 21-49 25-90 25-56 1-88-15-94-67Z"/><path fill="#e5dec9" d="M40 176c28-7 62-4 107-5 45 0 81-2 111-2-29 11-164 16-218 7Z"/><path d="m94 169 5-7 37-3 8-12h12l8 12 37 3 5 7-5 4H100Z" fill="#896848"/><path d="M101 169h98" fill="none" stroke="#b8996a" stroke-width="2.2" stroke-linecap="round"/>
+<path d="m144 155 3-88h6l4 88Z" fill="#987548"/><path d="M150 148V84" stroke="#c1a16b" stroke-width="2.2"/>
+<path d="m73 82 64-10 13-7 13 7 64 10-1 6-63-9-13-5-13 5-63 9Z" fill="#896b46"/>
+<path d="M150 70V48" stroke="#9d7e53" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="45" r="6" fill="none" stroke="#92714b" stroke-width="3"/>
+<g fill="none" stroke="#766d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m76 85-24 45 48 1Z"/><path d="m225 85-23 45 48 1Z"/></g>
+<path d="M49 129q27 3 54 1c-3 12-13 19-27 19-14-1-24-8-27-20Zm150 1q27 2 54 0c-4 11-14 18-28 19-13-2-23-8-26-19Z" fill="#b69660"/>
+<path d="M52 131c13 2 36 2 49 0m100 0c12 2 35 2 50 0" fill="none" stroke="#dac391" stroke-width="2.6" stroke-linecap="round"/>
+<g fill="#c9ac74"><circle cx="150" cy="73" r="5"/><circle cx="76" cy="85" r="3"/><circle cx="225" cy="85" r="3"/></g></svg>

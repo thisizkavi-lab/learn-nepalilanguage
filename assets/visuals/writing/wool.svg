@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d"><title id="t">Wool</title><desc id="d">A softly wound ball of wool with its loose strand curling on the ground.</desc>
+<path fill="#f7f2e7" d="M51 64C75 36 112 41 150 31C194 20 231 29 250 59C269 90 256 122 234 146C211 170 178 174 148 176C107 180 69 162 51 132C38 109 34 85 51 64Z"/>
+<path fill="#e3deca" d="M43 171q48-7 96-4c51 4 74-3 117 1-29 10-63 11-109 11-44-1-83-2-104-8Z"/>
+<path d="M178 145c13 12 37-1 44 11 8 15-18 17-23 10-3-5 4-11 13-7 10 5 18 9 31 2" fill="none" stroke="#a77767" stroke-width="5" stroke-linecap="round"/>
+<path fill="#bd8a7b" d="M87 111c-2-30 21-57 53-60 30-3 60 17 66 46 8 31-11 60-39 68-35 10-78-12-80-54Z"/>
+<!-- Curving strands stop at the edge of the ball, rather than relying on a clip. -->
+<g fill="none" stroke-linecap="round">
+  <path stroke="#d7aa99" stroke-width="4" d="M110 69c13-6 29-7 45-2m-57 14c14-8 28-11 42-9m-48 18c10-6 23-10 35-11m-38 21c9-7 17-10 26-12"/>
+  <path stroke="#a67569" stroke-width="2.6" d="M103 73c13-7 29-10 44-8m-53 20c12-7 26-11 38-11m-42 22c7-5 17-10 27-12"/>
+  <path stroke="#a3756a" stroke-width="3" d="M93 127c9-31 40-60 67-73m-61 87c12-35 38-63 75-82m-66 93c12-35 41-66 80-84m-65 92c10-27 37-60 75-79"/>
+  <path stroke="#dcb29f" stroke-width="3" d="M95 131c11-33 38-60 70-75m-63 89c13-36 41-64 76-82m-65 93c13-36 42-65 77-83"/>
+  <path stroke="#d9ac9a" stroke-width="3.3" d="M135 150c9 7 19 12 30 14m-24-23c9 8 21 16 36 19m-29-29c12 13 23 21 39 23m-31-32c11 13 23 22 39 24m-31-33c11 12 23 20 35 22m-27-29c8 8 18 15 29 19"/>
+  <path stroke="#a97769" stroke-width="2" d="M139 147c9 7 20 13 32 15m-27-24c10 10 23 17 37 19m-28-29c11 12 23 20 38 23m-30-32c10 12 22 19 36 22m-27-32c8 8 18 15 29 18"/>
+</g></svg>

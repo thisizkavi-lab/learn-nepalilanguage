@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Fingernail</title><desc id="d">Close view of a natural fingernail on an extended index finger.</desc>
+<path fill="#f6f1e5" d="M31 116C24 81 51 43 80 37c29-7 66 5 92-3 27-8 60-9 78 15 17 22 17 59-1 85-18 28-61 42-99 43-40 1-72 0-96-19-11-9-20-25-23-42Z"/>
+<path fill="#dfd8c4" d="M46 168c36-9 79-10 109-6 16 2 30 7 27 10-7 5-69 8-115 5Z"/>
+<!-- The knuckles of the folded fingers sit behind the extended index. -->
+<path fill="#b37755" d="m44 143 24-37c5-9 16-16 27-17l18-4c7-2 16 1 20 7 3 5 2 11-1 17l-24 45-36 17Z"/>
+<path fill="#cd9271" d="m68 141 13-28c3-7 9-13 17-16l20-6c7-2 14 1 16 7l-18 38-23 15Z"/>
+<path fill="#d69a77" d="m44 146 26-22c11-10 24-20 39-25l26-10 35-19 35-20c11-6 20-5 25 2 6 9 2 17-10 25l-33 19-33 22c-8 5-16 14-20 24-5 12-17 24-32 28l-25 5c-12-1-27-16-33-29Z"/>
+<path fill="#bd805c" d="m70 168 26-5c13-3 20-7 27-14l15-16c-5 12-15 28-35 36l-24 5c-3 1-7-2-9-6Z"/>
+<path fill="#e9ad88" d="M125 94c14-6 26-10 42-21l30-17c7-4 13-6 18-8-4 6-10 10-15 13-14 8-35 18-52 30-9 6-18 8-23 8Z"/>
+<!-- Sleeve and cuff let the wrist continue naturally beyond the drawing. -->
+<path fill="#6e827f" d="m43 141 35 33-14 13c-14-4-29-13-37-26Z"/>
+<path fill="#a5b0a0" d="m46 136 37 35-8 8-37-35Z"/>
+<path d="m43 145 29 28" fill="none" stroke="#d8d7bf" stroke-width="1.3" stroke-dasharray="3 2"/>
+<!-- Nail plate, cuticle, and a slim white free edge. -->
+<path fill="#bd7c62" d="M194 62c2-5 10-11 17-14 8-3 13-1 16 4 2 4-1 8-6 11l-14 8c-3 2-8 1-10-2Z"/>
+<path fill="#e6b4a3" d="M197 62c2-4 9-10 16-12 5-2 10-1 12 3 1 3-1 6-5 9l-14 8c-3 1-6 0-8-2Z"/>
+<path fill="#f7e6d2" d="M215 50c5-1 8 0 10 3 1 2 0 5-3 7l-3 2c3-4 1-9-4-12Z"/>
+<path fill="none" stroke="#aa7259" stroke-width="1.7" stroke-linecap="round" d="M166 81c2 4 5 7 9 8m-12-5c1 4 4 7 7 8m-62 26c7-6 14-9 24-10m-33-9 8 2m-22 10 9 1"/>
+<g fill="none" stroke="#b69f69" stroke-width="2" stroke-linecap="round"><path d="m213 32 1-7m20 15 6-4m-4 23 8 1"/></g>
+</svg>

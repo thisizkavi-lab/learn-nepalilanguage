@@ -1,0 +1,575 @@
+/* Writing only. The sheet stays light in both themes so ink previews match print. */
+@media screen {
+  .ed-writing #section-characters:has(.nw-shell) { position:relative; min-width:0; width:100%; padding:0; }
+  .ed-writing .practice-main:has(.nw-shell) { min-width:0; width:100%; max-width:none; margin:0; padding:0; min-height:0; }
+  .ed-writing #stroke-studio-host:has(.nw-shell) { width:100%; max-width:none; margin:0; padding:0; border:0; box-shadow:none; background:none; }
+}
+.nw-shell {
+  --nw-ink:#182936; --nw-muted:#50616b; --nw-line:#d7deda; --nw-soft:#f0f3ef;
+  --nw-surface:#fffefa; --nw-accent:#164fa0; --nw-tint:#eaf1fc; --nw-pick:#c2d6f2;
+  width:min(100%,71rem); margin-inline:auto; padding:clamp(14px,2.6vw,34px) clamp(12px,3vw,36px) 40px;
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(230px,24vw,280px);
+  align-items:start; gap:clamp(16px,2.1vw,28px); color:var(--nw-ink);
+}
+.nw-shell, .nw-shell *, .nw-shell *::before, .nw-shell *::after { box-sizing:border-box; }
+.nw-shell [hidden] { display:none!important; }
+.nw-main,.nw-picker { min-width:0; border:1px solid var(--nw-line); border-radius:19px; background:var(--nw-surface); }
+.nw-main { padding:clamp(16px,2.5vw,30px); }
+.nw-header { display:flex; flex-flow:row wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.nw-title { margin:0; color:var(--nw-ink); letter-spacing:-.035em; line-height:1.2; font-size:clamp(1.3rem,2vw,1.65rem); font-weight:670; }
+.nw-header [lang="ne"], .nw-title [lang="ne"] { letter-spacing:normal; line-height:1.5; }
+.nw-toolbar,.nw-guide-actions { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
+.nw-guide-actions { justify-content:center; padding-top:12px; }
+.nw-toolbar { margin-block:8px; }
+.nw-shell :is(button,summary,select) { font:inherit; color:inherit; }
+.nw-shell button, .nw-shell select {
+  appearance:none; -webkit-appearance:none; cursor:pointer; margin:0; display:inline-flex; justify-content:center;
+  align-items:center; gap:.4em; border:1px solid var(--nw-line); border-radius:10px; background:var(--nw-surface); color:var(--nw-ink);
+  padding:7px 12px; min-height:39px; font-size:.875rem; font-weight:580; line-height:1.3; text-align:center; vertical-align:middle;
+  box-shadow:none; transition:background-color .14s ease,border-color .14s ease;
+}
+.nw-shell select { appearance:auto; padding-right:5px; }
+.nw-shell :is(button,summary,select):focus-visible { outline:3px solid #2f76d4; outline-offset:3px; z-index:1; }
+.nw-shell button:disabled { opacity:.48; cursor:default; }
+.nw-shell button[aria-pressed="true"], .nw-shell button[aria-selected="true"], .nw-shell button[aria-current="true"], .nw-shell button.is-active, .nw-shell button.selected {
+  color:var(--nw-accent); background:var(--nw-tint); border-color:var(--nw-pick);
+}
+@media (hover:hover) {
+  .nw-shell button:not(:disabled):hover { background:var(--nw-soft); border-color:var(--nw-muted); }
+  .nw-shell :is(summary,a):hover { color:var(--nw-accent); }
+}
+.nw-paper { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:1; width:min(100%,26rem); margin:16px auto 0;
+  border:1px solid #ccd4cd; border-radius:14px; background-color:#fffcf3;
+  background-image:linear-gradient(to bottom,transparent calc(50% - .5px),#e6e5d9 calc(50% - .5px),#e6e5d9 calc(50% + .5px),transparent calc(50% + .5px)),
+                   linear-gradient(to right,transparent calc(50% - .5px),#e6e5d9 calc(50% - .5px),#e6e5d9 calc(50% + .5px),transparent calc(50% + .5px));
+}
+.nw-paper > svg,.nw-paper > canvas { position:absolute; display:block; inset:0; width:100%; height:100%; max-width:none; margin:0; padding:0; }
+.nw-paper > svg { pointer-events:none; user-select:none; }
+.nw-paper > canvas { z-index:1; background-color:transparent; touch-action:none; cursor:crosshair; -webkit-user-select:none; user-select:none; }
+.nw-picker { padding:clamp(13px,1.75vw,20px); }
+.nw-picker summary,.nw-saved summary,.nw-sheet summary { cursor:pointer; font-size:.94rem; font-weight:650; line-height:1.4; padding-block:6px; }
+.nw-picker h2,.nw-picker h3,.nw-saved h2,.nw-sheet h2 { margin:0 0 10px; font-size:1rem; font-weight:660; letter-spacing:-.015em; }
+.nw-picker summary::marker,.nw-sheet summary::marker,.nw-saved summary::marker { color:var(--nw-muted); font-size:.8em; }
+.nw-picker-tabs { display:flex; flex-wrap:wrap; gap:5px; margin:12px 0; }
+.nw-picker-tabs button { min-height:34px; font-size:.79rem; padding:5px 8px; border-radius:8px; }
+.nw-letter-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(40px,1fr)); gap:5px; margin-block:8px 15px; }
+.nw-shell .nw-letter { position:relative; width:100%; min-width:0; min-height:44px; padding:4px 3px;
+  font-size:1.35rem; font-weight:470; line-height:1.5; border-radius:8px; letter-spacing:normal; }
+.nw-shell .nw-letter:is([aria-pressed="true"],[aria-selected="true"],[aria-current="true"],.is-active,.selected) { border:1.5px solid var(--nw-accent); }
+.nw-saved,.nw-sheet { min-width:0; }
+.nw-main > :is(.nw-saved,.nw-sheet),.nw-picker > :is(.nw-saved,.nw-sheet) { margin-top:18px; padding-top:13px; border-top:1px solid var(--nw-line); }
+.nw-shell > :is(.nw-saved,.nw-sheet) { grid-column:1/-1; }
+[data-theme="dark"] .nw-shell { --nw-ink:#edf0ed; --nw-muted:#abbcbf; --nw-line:#3e4d54; --nw-soft:#2b373b; --nw-surface:#202a2e; --nw-accent:#a6c8ff; --nw-tint:#293b52; --nw-pick:#657e9e; }
+.ed-writing #section-name-studio .name-text-input,.ed-writing #section-prompts .prompts-search-input { min-width:0; }
+.ed-writing #section-name-studio .name-input-row { flex-wrap:wrap; }
+.ed-writing .prompt-drawer-modal textarea { font-size:1rem; line-height:1.65; }
+@media (max-width:759px) {
+ .nw-shell { grid-template-columns:minmax(0,1fr); gap:12px; padding:12px 12px 24px; }
+ .nw-picker { grid-row:1; padding:10px 15px; border-radius:13px; }
+ .nw-main { padding:14px; border-radius:16px; }
+ .nw-paper { width:min(100%,24rem); margin-top:12px; }
+ .nw-shell button,.nw-shell select,.nw-shell summary { min-height:44px; }
+ .nw-shell summary { align-content:center; }
+ .nw-picker-tabs button { min-height:40px; }
+ .nw-letter-grid { grid-template-columns:repeat(auto-fill,minmax(44px,1fr)); }
+ .nw-title { font-size:1.3rem; }
+}
+@media (max-width:390px) {
+ .nw-shell { padding-inline:7px; } .nw-main { padding:11px; }
+ .nw-toolbar,.nw-guide-actions { gap:5px; }
+ .nw-shell button:not(.nw-letter) { padding-inline:8px; }
+}
+@media (prefers-reduced-motion:reduce) { .nw-shell :is(button,summary) { transition:none; } }
+/* Character header and interaction groups, after concrete markup is available. */
+.nw-title { display:flex; align-items:center; gap:13px; }
+.nw-title > [lang="ne"] { font-size:clamp(2.6rem,5vw,3.45rem); line-height:1.17; }
+.nw-title > div { display:grid; gap:2px; }
+.nw-title strong { font-size:1.06rem; letter-spacing:0; }
+.nw-title small { font-size:.8rem; line-height:1.4; font-weight:450; letter-spacing:0; color:var(--nw-muted); }
+.nw-toolbar[aria-label="Drawing mode"] { width:fit-content; max-width:100%; flex-wrap:nowrap; gap:2px; padding:3px; background:var(--nw-soft); border-radius:12px; }
+.nw-toolbar[aria-label="Drawing mode"] > button { min-height:34px; padding-inline:clamp(10px,2vw,20px); border:1px solid transparent; border-radius:9px; background:transparent; }
+.nw-toolbar[aria-label="Drawing mode"] > button[aria-pressed="true"] { color:var(--nw-accent); border-color:var(--nw-line); background:var(--nw-surface); box-shadow:0 1px 2px #101a2010; }
+.nw-guide-status { flex:0 1 200px; min-width:65px; display:grid; gap:3px; text-align:center; }
+.nw-guide-status strong { font-size:.89rem; }
+.nw-guide-status span,.nw-reference,.nw-saved p { color:var(--nw-muted); font-size:.8rem; line-height:1.45; }
+.nw-guide-actions button:is(#nw-prev,#nw-next) { font-size:1.25rem; min-width:36px; padding:2px 9px; }
+.nw-reference { margin:9px auto 0; max-width:32rem; text-align:center; }
+.nw-reference a { color:var(--nw-accent); text-underline-offset:2px; }
+.nw-ink-controls { margin:16px 0 0; border-top:1px solid var(--nw-line); padding-top:14px; }
+.nw-shell .nw-primary { margin-inline-start:auto; background:#1957a7; color:#fff; border-color:#1957a7; }
+.nw-shell .nw-primary:hover:not(:disabled) { background:#114586; border-color:#114586; }
+.nw-picker > button.nw-sheet { width:100%; padding:9px 12px; margin-top:14px; border:1px solid var(--nw-line); font-size:.82rem; }
+.nw-saved h3 { margin-top:0; }
+#nw-saved-list { display:grid; gap:6px; overflow-wrap:anywhere; }
+.nw-worksheet-panel[hidden] { display:none!important; }
+@media screen {
+ .ed-writing #section-characters:has(.nw-shell) { display:block; background:var(--ed-surface-soft); }
+ .nw-worksheet-panel { margin:0 auto; width:min(100%,71rem); padding:16px clamp(12px,3vw,36px) 36px; }
+ .nw-worksheet-heading { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-bottom:12px; }
+ .nw-worksheet-heading h2 { margin:0; font-size:1.25rem; }
+ .nw-worksheet-heading button { padding:8px 14px; border-radius:9px; border:1px solid var(--ed-border); background:var(--ed-surface); color:var(--ed-ink); cursor:pointer; font:inherit; }
+ .nw-worksheet-grid { display:grid; grid-template-columns:minmax(0,1fr) clamp(230px,24vw,280px); gap:16px; align-items:start; }
+ .nw-worksheet-grid > * { min-width:0; }
+ .ed-writing .nw-worksheet-grid .practice-sidebar { position:static; inset:auto; width:100%; max-height:65vh; visibility:visible; display:block; transform:none; border:1px solid var(--ed-border); padding:14px; border-radius:12px; box-shadow:none; }
+}
+@media (max-width:759px) {
+ .nw-header { margin-bottom:10px; }
+ .nw-worksheet-grid { grid-template-columns:minmax(0,1fr); }
+ .ed-writing .nw-worksheet-grid .practice-sidebar { grid-row:1; max-height:340px; }
+ .nw-toolbar[aria-label="Drawing mode"] > button { min-height:38px; }
+ .nw-guide-status { flex:1 1 100px; }
+ .nw-guide-actions { flex-wrap:wrap; }
+}
+@media print {
+ .ed-writing .nw-shell,.ed-writing .nw-worksheet-heading { display:none!important; }
+ .ed-writing .practice-layout { margin:0; min-height:0; }
+ .ed-writing #section-characters:not([hidden]) > .nw-worksheet-panel { display:block!important; padding:0; margin:0; width:100%; }
+ .ed-writing .nw-worksheet-panel .practice-sidebar { display:none!important; }
+}
+
+.nw-shell[hidden],.ed-writing #section-characters[hidden]{display:none!important;}
+
+@font-face{font-family:"Nepali Reference";src:url("../assets/reading/type/noto-sans-devanagari.woff2") format("woff2");font-weight:100 900;font-display:swap}
+.ed-writing #section-characters{flex-direction:column;display:flex;max-width:1180px;min-height:0;margin:0 auto;padding:24px clamp(12px,3vw,32px) 48px;gap:24px}
+.ed-writing .nw-title [lang="ne"],.ed-writing .nw-letter,.ed-writing .nw-reference-letter,.ed-writing .nw-picker [lang="ne"],.ed-writing .nw-name-reference{font-family:"Nepali Reference",sans-serif;font-language-override:"NEP"}
+.ed-writing .nw-paper #stroke-studio-svg,.ed-writing .nw-paper canvas{position:absolute;inset:0;width:100%;height:100%}
+.nw-picker summary{cursor:pointer;font-weight:650;list-style:none}.nw-picker summary::-webkit-details-marker{display:none}.nw-picker summary::after{content:"＋";float:right}.nw-picker[open] summary::after{content:"−"}
+.nw-title #stroke-char-title{font-size:3rem;line-height:1.2}.nw-title strong,.nw-title small{display:block}.nw-title small{font-size:.8rem;color:var(--ed-muted)}
+.nw-guide-status{flex:1;min-width:0;display:grid;gap:2px}.nw-guide-status span{font-size:.8rem;color:var(--ed-muted)}
+.nw-reference{margin:0;color:var(--ed-muted);font-size:.76rem;text-align:center}.nw-reference a{color:var(--ed-accent)}
+.nw-ink-controls{justify-content:center;flex-wrap:wrap}.nw-ink-controls .nw-primary{margin-inline-start:auto}
+.nw-picker-tabs{display:flex;flex-wrap:wrap;gap:5px}.nw-picker-tabs button{font-size:.79rem;min-height:34px}
+.nw-saved h3{font-size:.85rem;margin:0 0 8px}.nw-saved-list{display:flex;gap:6px;flex-wrap:wrap}
+.nw-picker .nw-letter-grid{max-height:330px;overflow:auto;scrollbar-width:thin;align-content:start}
+.nw-picker:not([open])>*:not(summary){display:none}
+.ed-writing .nw-worksheet-panel{border:1px solid var(--ed-border);border-radius:16px;padding:16px;background:var(--ed-surface)}
+.ed-writing .nw-worksheet-panel[hidden]{display:none}
+.nw-worksheet-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.nw-worksheet-heading h2{font-size:1rem;margin:0}
+.nw-worksheet-grid{display:grid;grid-template-columns:1fr minmax(190px,280px);gap:18px;align-items:start}
+.ed-writing .nw-worksheet-grid .practice-sidebar{position:static;width:auto;max-width:100%;height:auto;max-height:480px;overflow:auto;box-shadow:none;border:0;padding:10px}
+.ed-writing .nw-worksheet-grid #worksheet{min-width:0;overflow:auto}
+.ed-writing .nw-worksheet-grid .empty-state{padding:32px 12px}
+.ed-writing #sidebar-toggle{display:none!important}
+.ed-writing .name-studio-layout{max-width:1050px;margin-inline:auto}
+.ed-writing #name-single-title,.ed-writing #name-nepali-output{font-family:"Nepali Reference",sans-serif;font-language-override:"NEP"}
+.nw-letter:focus-visible,.nw-btn:focus-visible{outline:2px solid var(--ed-accent,#176dcc);outline-offset:2px}
+@media(max-width:760px){.nw-worksheet-grid{grid-template-columns:1fr}.ed-writing #section-characters{padding-top:14px}.nw-ink-controls .nw-primary{margin-inline-start:0}.nw-picker{order:-1}.nw-picker .nw-letter-grid{max-height:245px}}
+@media print{.nw-shell,.nw-worksheet-heading{display:none!important}.ed-writing #section-characters{margin:0!important;padding:0!important}.ed-writing .nw-worksheet-panel,.ed-writing .nw-worksheet-panel[hidden]{display:block!important;border:0!important;padding:0!important}.nw-worksheet-grid{display:block!important}.nw-worksheet-grid .practice-sidebar{display:none!important}}
+
+.nw-saved #nw-saved-list{display:flex;flex-wrap:wrap;gap:6px}.nw-saved #nw-saved-list .nw-letter{width:auto;min-width:40px}
+@media screen{.ed-writing #section-characters{margin-block-start:var(--total-header-height);padding:0 0 30px}.nw-picker .nw-letter-grid{overscroll-behavior:contain}}
+.ed-writing[data-writing-mode="name"] #print-btn{display:none!important}
+
+/* Keep the drawing surface ahead of its controls: one header, one piece of paper. */
+@media screen {
+ .ed-writing .nw-paper { background-image:none; }
+ .ed-writing .nw-picker-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 4px; padding:3px; margin-block:10px 13px; border-radius:11px; background:var(--nw-soft); }
+ .ed-writing .nw-picker-tabs button { min-width:0; min-height:33px; padding:4px 6px; border:1px solid transparent; border-radius:8px; font-size:.76rem; line-height:1.25; font-weight:550; color:var(--nw-muted); background:transparent; }
+ .ed-writing .nw-picker-tabs button[aria-pressed="true"] { background:var(--nw-surface); color:var(--nw-accent); border-color:var(--nw-line); box-shadow:0 1px 2px #101a200c; }
+ .ed-writing .nw-picker-tabs button:hover:not(:disabled) { color:var(--nw-ink); background:var(--nw-surface); }
+ .ed-writing .nw-picker .nw-letter { font-size:1.35rem; font-weight:450; }
+ .ed-writing .nw-picker .nw-letter-grid { overflow-y:auto; overscroll-behavior:contain; }
+ .ed-writing .nw-sheet { scroll-margin-block-start:calc(var(--total-header-height,110px) + 10px); }
+ .ed-writing .nw-worksheet-panel { scroll-margin-block-start:calc(var(--total-header-height,110px) + 10px); }
+}
+@media screen and (min-width:760px) {
+ .ed-writing .nw-main { display:grid; grid-template-columns:minmax(0,1fr) auto auto; column-gap:12px; align-items:center; }
+ .ed-writing .nw-header { display:contents; }
+ .ed-writing .nw-header .nw-title { grid-column:1;grid-row:1; }
+ .ed-writing .nw-toolbar[aria-label="Drawing mode"] { grid-column:2;grid-row:1;margin:0; }
+ .ed-writing #stroke-speak-btn { grid-column:3;grid-row:1; }
+ .ed-writing .nw-main > :is(.nw-paper,.nw-guide-actions,.nw-reference,.nw-ink-controls) { grid-column:1 / -1; }
+ .ed-writing .nw-paper { margin-top:14px; }
+ .ed-writing .nw-reference { margin:5px auto 0; line-height:1.4; }
+ .ed-writing .nw-guide-actions { padding-top:10px; }
+ .ed-writing .nw-ink-controls { padding-top:10px; margin-top:11px; }
+}
+@media screen and (max-width:759px) {
+ .ed-writing .nw-picker { padding:3px 12px; }
+ .ed-writing .nw-picker summary { padding-block:11px; }
+ .ed-writing .nw-picker[open] { padding-bottom:12px; }
+ .ed-writing .nw-picker-tabs { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .ed-writing .nw-picker-tabs button { min-height:41px; }
+ .ed-writing .nw-guide-actions { display:grid;grid-template-columns:38px minmax(0,1fr) 38px auto; gap:5px; }
+ .ed-writing .nw-guide-actions > button {padding-inline:6px; }
+ .ed-writing .nw-guide-status { gap:1px; }
+ .ed-writing .nw-guide-status span { line-height:1.3; }
+ .ed-writing .nw-reference { margin:6px 0 0; }
+ .ed-writing .nw-ink-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto; gap:4px; margin-top:10px;padding-top:9px; }
+ .ed-writing .nw-ink-controls button { min-width:0; padding:6px 5px; }
+ .ed-writing .nw-ink-controls .nw-primary {margin-inline-start:0;}
+}
+@media screen and (max-width:600px) {
+ .ed-writing .writing-subnav-inner { padding-inline:6px; gap:5px; }
+ .ed-writing .writing-mode-switcher { flex:1; min-width:0; display:grid; grid-template-columns:1fr 1fr 1fr; align-self:center; gap:1px; padding:2px; border-radius:9px; }
+ .ed-writing .writing-mode-tab { padding:2px 3px; min-width:0; min-height:42px; justify-content:center; text-align:center; }
+ .ed-writing .writing-mode-tab .mode-tab-title { font-size:clamp(.68rem,3vw,.8rem); line-height:1.13; }
+ .ed-writing .writing-subnav-actions .subnav-btn { padding:6px; width:36px;height:40px; justify-content:center; }
+ .ed-writing .nw-shell { gap:8px;padding-top:9px; }
+ .ed-writing .nw-header { margin-bottom:6px; }
+ .ed-writing .nw-paper { margin-top:8px; }
+ .ed-writing .nw-picker summary { min-height:42px; }
+}
+/* Interface labels use the system face; only Devanagari needs a script-specific face. */
+body.ed-writing .nw-shell,body.ed-writing .writing-subnav {
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Nepali Reference",sans-serif;
+}
+body.ed-writing .nw-picker-tabs button { white-space:nowrap; letter-spacing:0; }
+body.ed-writing .nw-reference { font-size:.75rem; max-width:100%; line-height:1.38; }
+@media screen and (max-width:600px) {
+ body.ed-writing .writing-subnav .writing-mode-switcher { display:grid;flex:1;grid-template-columns:1fr 1fr 1fr;gap:1px;padding:2px;min-width:0;max-height:50px; }
+ body.ed-writing .writing-subnav .writing-mode-tab { min-width:0; min-height:42px; padding:2px 3px;justify-content:center;text-align:center; }
+ body.ed-writing .writing-subnav .writing-mode-tab .mode-tab-title { font-size:clamp(.72rem,3.1vw,.8rem);line-height:1.12; }
+}
+.nw-base-label{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;font-weight:600;gap:8px;color:var(--nw-muted)}.nw-base-label select{flex:0 1 100px;min-width:0;font-family:"Nepali Reference",sans-serif;font-language-override:"NEP";font-size:1rem}
+@media screen {
+ body.ed-writing #section-name-studio { margin-block-start:var(--total-header-height,114px); }
+}
+@media screen and (max-width:600px) {
+ body.ed-writing #section-name-studio { padding:12px 12px 42px; }
+ body.ed-writing #section-name-studio .name-input-card,
+ body.ed-writing #section-name-studio .stroke-studio-card { padding:16px; }
+ body.ed-writing #section-name-studio .name-result-hero { gap:10px; }
+}
+@media screen and (min-width:760px) and (max-height:790px) {
+ body.ed-writing .nw-paper { width:min(100%,clamp(300px,calc(100svh - 396px),416px)); }
+}
+
+/* Writing is a path, not three unrelated apps. Keep the worksheet outside it. */
+@media screen {
+ body.ed-writing .writing-subnav { background:var(--ed-paper); box-shadow:none; }
+ body.ed-writing .writing-subnav-inner { width:min(100%,74rem); padding-inline:clamp(12px,3vw,35px); gap:14px; }
+ body.ed-writing .writing-subnav .writing-mode-switcher {
+   display:flex; align-items:stretch; height:100%; gap:clamp(8px,2.2vw,26px);
+   padding:0; border:0; border-radius:0; background:none; box-shadow:none;
+ }
+ body.ed-writing .writing-subnav .writing-mode-tab {
+   position:relative; display:flex; flex:0 1 auto; align-items:center; justify-content:flex-start;
+   min-height:44px; gap:8px; padding:0 2px; background:none; box-shadow:none; border:0; border-radius:0;
+   color:var(--ed-muted); transition:color .15s ease;
+ }
+ body.ed-writing .writing-subnav .writing-mode-tab[aria-selected="true"] { color:var(--ed-accent); }
+ body.ed-writing .writing-subnav .writing-mode-tab[aria-selected="true"]::after { content:""; position:absolute; height:3px; inset:auto 0 0; border-radius:2px 2px 0 0; background:currentColor; }
+ body.ed-writing .writing-subnav .mode-tab-num { display:grid; place-items:center; width:23px;height:23px; flex:0 0 23px;border:1px solid var(--ed-border);border-radius:50%;font-size:.70rem;font-weight:600;font-variant-numeric:tabular-nums;background:transparent;color:var(--ed-muted); }
+ body.ed-writing .writing-subnav [aria-selected="true"] .mode-tab-num { border-color:var(--ed-accent);color:var(--ed-accent); }
+ body.ed-writing .writing-subnav .mode-tab-title { font-weight:600; font-size:.88rem;line-height:1.2; }
+ body.ed-writing .writing-subnav .mode-tab-sub { display:none; }
+ body.ed-writing .writing-subnav .writing-mode-tab:focus-visible { outline:2px solid var(--ed-accent);outline-offset:-3px; border-radius:6px; }
+ body.ed-writing .writing-subnav #print-btn { font-size:.8rem; background:transparent; color:var(--ed-muted);border-radius:8px; }
+}
+/* The response stays put. Opening a single tool changes the paper's width, not its contents. */
+@media screen {
+ body.ed-writing #prompt-drawer-modal { width:min(1000px,calc(100vw - 32px)); border-radius:16px; background:var(--ed-surface); border-color:var(--ed-border); }
+ body.ed-writing #prompt-drawer-modal::backdrop { background:rgba(26,37,45,.42); }
+ .ed-writing .drawer-topline { padding:10px clamp(18px,3vw,32px); }
+ .ed-writing .drawer-topline h2,.ed-writing .drawer-writing-heading,.ed-writing .nw-compose-toolbar,.ed-writing .nw-compose-sidehead,.ed-writing .nw-compose-panel {
+   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Nepali Reference",sans-serif;
+ }
+ .ed-writing .drawer-header { padding:18px clamp(18px,3vw,32px) 9px; }
+ .ed-writing .nw-compose { min-width:0; padding:5px clamp(18px,3vw,32px) 17px; }
+ .ed-writing .nw-compose :is(button,select,textarea,summary):focus-visible { outline:2px solid var(--ed-accent);outline-offset:2px; }
+ .ed-writing .nw-compose-toolbar { display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:5px; padding:5px 0 12px; }
+ .ed-writing .nw-compose-toolbar button,.ed-writing .nw-compose-drawer button,.ed-writing .nw-compose-drawer select { cursor:pointer; min-height:36px; padding:6px 10px; color:var(--ed-ink); background:var(--ed-surface); border:1px solid var(--ed-border);border-radius:8px; font:inherit;font-size:.82rem; line-height:1.35; }
+ .ed-writing .nw-compose-toolbar button { font-weight:550; }
+ .ed-writing .nw-compose-toolbar button[aria-pressed="true"] { color:var(--ed-accent);border-color:var(--ed-accent);background:var(--ed-accent-soft); }
+ .ed-writing .nw-compose :is(button,select):disabled { cursor:default; opacity:.5; }
+ .ed-writing .nw-compose-workspace { min-width:0; display:grid;grid-template-columns:minmax(0,1fr); align-items:start;gap:0; }
+ .ed-writing .nw-compose-workspace:not([data-tool="none"]):has(.nw-compose-drawer:not([hidden])) { grid-template-columns:minmax(0,1fr) clamp(220px,28vw,290px); gap:clamp(12px,2vw,22px); }
+ .ed-writing .nw-compose-editor,.ed-writing .nw-compose-drawer,.ed-writing .nw-compose-panel { min-width:0; }
+ .ed-writing .nw-compose [hidden] { display:none!important; }
+ .ed-writing .nw-compose-editor .drawer-writing-heading { color:var(--ed-muted); margin-block:0 8px; }
+ .ed-writing .nw-compose-editor .drawer-textarea { box-sizing:border-box; border-radius:10px; border:1px solid var(--ed-border-strong); padding:15px 17px; min-height:clamp(210px,30vh,370px); font-family:"Nepali Reference",system-ui,sans-serif;font-size:1.1rem;line-height:1.9; }
+ .ed-writing .nw-compose-editor .drawer-textarea:focus { border-color:var(--ed-accent); }
+ .ed-writing .nw-compose-editor .drawer-symbols { margin-top:8px; }
+ .ed-writing .nw-compose-editor .drawer-writing-note { margin:7px 0 0; font-size:.74rem; line-height:1.4; color:var(--ed-muted); }
+ .ed-writing .nw-compose-drawer { padding:13px 14px 14px;background:var(--ed-surface-soft);border:1px solid var(--ed-border);border-radius:12px; }
+ .ed-writing .nw-compose-sidehead { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 9px; }
+ .ed-writing .nw-compose-sidehead h4 { margin:0; font-size:.93rem; line-height:1.3; }
+ .ed-writing .nw-compose-sidehead button { min-height:32px;padding:4px 7px; font-size:.76rem; background:transparent; }
+ .ed-writing .nw-compose-panel { color:var(--ed-ink);overflow-wrap:anywhere;font-size:.87rem;line-height:1.45; }
+ .ed-writing .nw-compose-panel :is(p,label,small) { margin-block:4px 8px; }
+ .ed-writing .nw-compose-panel label { display:block; }
+ .ed-writing .nw-compose-template { display:block; width:100%; }
+ .ed-writing .nw-compose-outline { padding-inline-start:1.35em; margin:12px 0 0; }
+ .ed-writing .nw-compose-outline li { margin:0 0 9px; }
+ .ed-writing .nw-compose-outline li::marker { color:var(--ed-muted); font-variant-numeric:tabular-nums; font-weight:600; }
+ .ed-writing .nw-compose-words { padding:0; margin:0; list-style:none; }
+ .ed-writing .nw-compose-words > li { display:flex; align-items:center; justify-content:space-between; gap:6px; padding-block:7px; border-top:1px solid var(--ed-border); }
+ .ed-writing .nw-compose-words > li:first-child { border-top:0; }
+ .ed-writing .nw-compose-word { display:grid;gap:1px;min-width:0;line-height:1.35; }
+ .ed-writing .nw-compose-word [lang="ne"] {font:500 1.02rem/1.5 "Nepali Reference",sans-serif;}
+ .ed-writing .nw-compose-word :is(small,[lang="en"]) { font-size:.77rem; color:var(--ed-muted); margin:0; }
+ .ed-writing .nw-compose-words > li button { flex:0 0 auto;min-height:34px;padding:4px 7px; font-size:.77rem; }
+ .ed-writing .nw-compose-paper { position:relative;width:100%; overflow:hidden;aspect-ratio:4/3; border:1px solid #c7cec9; background:#fffdf5;border-radius:8px; }
+ .ed-writing .nw-compose-paper canvas { display:block; position:absolute; inset:0; touch-action:none;user-select:none;width:100%;height:100%;cursor:crosshair; }
+ .ed-writing .nw-compose-actions { display:flex; flex-wrap:wrap; gap:4px; margin-block-start:6px; }
+ .ed-writing .nw-compose-actions button { min-height:32px; padding:4px 7px; font-size:.77rem; }
+ .ed-writing .nw-compose-notice { color:var(--ed-muted);font:inherit;font-size:.78rem;line-height:1.4; }
+ .ed-writing .nw-compose-notice:empty { display:none; }
+}
+@media screen and (max-width:680px) {
+ body.ed-writing #prompt-drawer-modal { width:calc(100% - 12px); max-height:calc(100dvh - 12px); border-radius:12px; }
+ .ed-writing #prompt-drawer-modal .prompt-drawer-content { max-height:calc(100dvh - 14px); }
+ .ed-writing .nw-compose { padding:4px 14px 14px; }
+ .ed-writing .nw-compose-workspace:not([data-tool="none"]):has(.nw-compose-drawer:not([hidden])) { grid-template-columns:minmax(0,1fr);gap:10px; }
+ .ed-writing .nw-compose-drawer { grid-row:1; padding:10px 12px; }
+ .ed-writing .nw-compose-toolbar { padding:3px 0 8px; }
+ .ed-writing .nw-compose-toolbar button,.ed-writing .nw-compose-drawer button,.ed-writing .nw-compose-drawer select { min-height:40px; }
+ .ed-writing .nw-compose-editor .drawer-textarea { min-height:190px;padding:12px; }
+ .ed-writing .nw-compose-paper { width:min(100%,340px); aspect-ratio:16/9; }
+ .ed-writing .drawer-footer { padding:7px 14px max(8px,env(safe-area-inset-bottom)); }
+ .ed-writing .drawer-save-row { margin-bottom:6px; }
+}
+@media screen and (max-width:600px) {
+ body.ed-writing .writing-subnav .writing-subnav-inner { padding-inline:6px;gap:5px; }
+ body.ed-writing .writing-subnav .writing-mode-switcher { max-height:none; display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;height:100%; }
+ body.ed-writing .writing-subnav .writing-mode-tab { min-width:0; padding:0 2px; justify-content:center;text-align:center; }
+ body.ed-writing .writing-subnav .mode-tab-num { display:none; }
+ body.ed-writing .writing-subnav .writing-mode-tab .mode-tab-title { font-size:clamp(.72rem,3vw,.83rem); line-height:1.17; }
+}
+@media print {
+ .ed-writing .nw-compose-toolbar,.ed-writing .nw-compose-drawer,.ed-writing .nw-compose-notice {display:none!important;}
+ .ed-writing .nw-compose-workspace,.ed-writing .nw-compose-editor { display:block!important; }
+}
+@media screen {
+ body.ed-writing:is([data-writing-mode="characters"],:not([data-writing-mode])) #print-btn,
+ body.ed-writing:is([data-writing-mode="name"],[data-writing-mode="prompts"]) #nw-sheet-toggle {display:none!important;}
+ .ed-writing #nw-sheet-toggle {width:auto;min-width:0;max-width:100%;min-height:36px;height:auto;padding:5px 10px;background:var(--ed-surface);border:1px solid var(--ed-border);border-radius:8px;font-size:.8rem;white-space:nowrap; }
+ .ed-writing #nw-sheet-toggle[aria-expanded="true"] { color:var(--ed-accent); border-color:var(--ed-accent); }
+ .ed-writing #nw-sheet-print { background:var(--ed-accent);border-color:var(--ed-accent);color:white; }
+ .ed-writing .nw-combination-lessons { border:1px solid var(--ed-border); background:var(--ed-surface); border-radius:16px; padding:clamp(15px,2.2vw,26px); margin:0 0 18px; }
+ .ed-writing .nw-combination-lessons h2 { margin:0 0 12px; font:650 clamp(1.25rem,2.5vw,1.6rem)/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; letter-spacing:-.025em; }
+ .ed-writing .nw-combination-tabs { display:flex;align-items:center;flex-wrap:wrap;gap:3px;padding-bottom:10px;border-bottom:1px solid var(--ed-border); }
+ .ed-writing .nw-combination-tabs button,.ed-writing .nw-combination-card button { min-height:38px; cursor:pointer;padding:6px 11px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ed-muted); font:550 .83rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
+ .ed-writing .nw-combination-tabs button:is([aria-pressed="true"],[aria-selected="true"],.is-active) {background:var(--ed-accent-soft);color:var(--ed-accent);border-color:var(--ed-border); }
+ .ed-writing .nw-combination-card {padding-top:15px; color:var(--ed-ink); }
+ .ed-writing .nw-combination-card :is(h3,h4,p) {margin-block:0 8px;}
+ .ed-writing .nw-combination-card :is(h3,h4) {font-size:1.05rem;font-weight:630;line-height:1.35;}
+ .ed-writing .nw-combination-parts {display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;width:fit-content;max-width:100%;min-height:52px; margin:12px 0; padding:8px 13px;border-radius:9px;background:var(--ed-surface-soft);font:500 clamp(1.4rem,3vw,1.9rem)/1.6 "Nepali Reference",sans-serif; overflow-wrap:anywhere;}
+ .ed-writing .nw-combination-parts [lang="ne"] {font-family:"Nepali Reference",sans-serif;}
+ .ed-writing .nw-combination-tip {color:var(--ed-muted);line-height:1.6;font-size:.9rem;max-width:68ch;}
+ .ed-writing .nw-combination-card button { border-color:var(--ed-border);color:var(--ed-accent); margin-top:5px; }
+ .ed-writing .nw-combination-card .nw-combination-next { font-size:.8rem; }
+ .ed-writing .nw-combination-lessons :is(a,button,select):focus-visible,.ed-writing .nw-syllable-detail summary:focus-visible {outline:2px solid var(--ed-accent);outline-offset:2px;}
+ .ed-writing .nw-syllable-detail {border:1px solid var(--ed-border);border-radius:12px;background:var(--ed-surface);}
+ .ed-writing .nw-syllable-detail > summary {cursor:pointer; min-height:45px; padding:11px 16px; font-weight:600; }
+ .ed-writing .nw-syllable-detail > .stroke-studio-card {margin:0;border:0;border-top:1px solid var(--ed-border);border-radius:0 0 12px 12px;box-shadow:none;}
+ .ed-writing .nw-play-all {min-width:65px;}
+}
+@media screen and (min-width:760px) {
+ .ed-writing .nw-main:not(:has(#stroke-speak-btn)) {grid-template-columns:minmax(0,1fr) auto;}
+}
+@media screen and (max-width:759px) {
+ .ed-writing .nw-guide-actions:has(#nw-play-all:not([hidden])) { display:grid;grid-template-columns:38px 38px minmax(72px,1fr) minmax(65px,1fr);gap:6px; }
+ .ed-writing .nw-guide-actions:has(#nw-play-all:not([hidden])) .nw-guide-status {grid-column:1/-1;grid-row:1;text-align:start;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px;}
+ .ed-writing .nw-guide-status strong {white-space:nowrap;}
+ .ed-writing .nw-combination-tabs {gap:2px;}
+ .ed-writing .nw-combination-tabs button {padding-inline:7px; min-height:40px;}
+ .ed-writing .nw-sheet-toggle,.ed-writing #nw-sheet-toggle {font-size:.76rem;padding-inline:6px;}
+}
+@media print {.ed-writing .nw-combination-lessons,.ed-writing .nw-syllable-detail{display:none!important;}}
+@media screen {
+ .ed-writing .nw-combination-header,.ed-writing .nw-combination-actions { display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px; }
+ .ed-writing .nw-combination-header small {margin-left:auto;color:var(--ed-muted);font-variant-numeric:tabular-nums;}
+ .ed-writing .nw-combination-parts .nw-combination-separator {font-family:system-ui,sans-serif;font-size:.68em;color:var(--ed-muted);}
+ .ed-writing .nw-combination-parts strong {color:var(--ed-accent);}
+ .ed-writing .nw-combination-actions a {margin-inline-start:auto;color:var(--ed-muted);font-size:.79rem;text-underline-offset:3px;}
+ .ed-writing .nw-combination-actions .nw-combination-practise {background:var(--ed-accent);color:white;border-color:var(--ed-accent);}
+ .ed-writing .nw-combination-card .nw-combination-reading {font-size:.91rem;color:var(--ed-ink);}
+ .ed-writing .nw-compose-words > li .nw-compose-actions {flex:0 1 auto;justify-content:flex-end; margin:0; }
+ .ed-writing .nw-compose-word > span {color:var(--ed-muted);font-size:.78rem;}
+ .ed-writing .nw-compose-plan {display:block;width:100%;box-sizing:border-box;min-height:85px;padding:8px 10px;font:inherit;font-size:.9rem;line-height:1.45;resize:vertical;color:var(--ed-ink);background:var(--ed-surface);border:1px solid var(--ed-border-strong);border-radius:8px;}
+ .ed-writing .nw-compose-hint {display:block;color:var(--ed-muted);font-size:.77rem;line-height:1.4;}
+ .ed-writing .nw-compose [aria-pressed="true"]:not(:disabled) {color:var(--ed-accent);border-color:var(--ed-accent);background:var(--ed-accent-soft);}
+}
+@media screen {
+ .ed-writing .nw-compose-drawer:not([hidden]) { display:flex; flex-direction:column; max-height:clamp(270px,42dvh,430px); }
+ .ed-writing .nw-compose-sidehead { flex-shrink:0; }
+ .ed-writing .nw-compose-panel:not([hidden]) { min-block-size:0;overflow-y:auto;overscroll-behavior:contain;padding:3px;scrollbar-width:thin;scroll-padding-block:4px; }
+}
+@media screen and (max-width:680px) {
+ .ed-writing .nw-compose-drawer:not([hidden]) {max-height:clamp(195px,29dvh,270px);}
+ .ed-writing .nw-compose-sidehead {margin-bottom:5px;}
+ .ed-writing .drawer-header {padding-top:12px;padding-bottom:6px;}
+ .ed-writing .drawer-header .drawer-badge-cat {margin-bottom:5px;}
+ .ed-writing .drawer-header .drawer-prompt-nepali {font-size:1.08rem;line-height:1.59;}
+ .ed-writing .drawer-header .drawer-prompt-english {font-size:.83rem;line-height:1.49;}
+ .ed-writing .nw-compose-workspace[data-tool="sketch"] .nw-compose-drawer {max-height:clamp(225px,38dvh,350px);}
+}
+@media screen and (max-width:680px) {
+ .ed-writing .nw-compose-paper {aspect-ratio:4/3;}
+ .ed-writing .nw-compose-workspace[data-tool="sketch"] .nw-compose-drawer {max-height:none;}
+}
+/* On phones the current character and tool selector share one line when they fit.
+   Longer words naturally move the selector to the next line, without truncation. */
+@media screen and (max-width:759px) {
+ .ed-writing .nw-main:not(:has(#stroke-speak-btn)) {display:flex;flex-flow:row wrap;align-items:center;column-gap:8px;}
+ .ed-writing .nw-main > .nw-header {margin:0 auto 0 0;min-width:0;max-width:100%;}
+ .ed-writing .nw-main .nw-title {gap:7px;max-width:100%;overflow-wrap:anywhere;}
+ .ed-writing .nw-title #stroke-char-title {font-size:2.5rem;}
+ .ed-writing .nw-main > .nw-toolbar[aria-label="Drawing mode"] {margin:2px 0;}
+ .ed-writing .nw-main > .nw-paper {flex:none;width:min(100%,24rem);}
+ .ed-writing .nw-main > :is(.nw-guide-actions,.nw-reference,.nw-ink-controls) {flex:0 0 100%;}
+}
+/* Stroke studio: one sheet. Playback is one quiet group below it; the
+   learner's editing tools have their own baseline. Neither function covers ink. */
+@media screen {
+ .ed-writing #stroke-studio-host .nw-paper {
+   background:#fefcf5;border-color:#cdd4d1;border-radius:12px;
+ }
+ .ed-writing #stroke-studio-host .nw-guide-actions:not([hidden]) {
+   max-inline-size:100%;align-items:center;column-gap:6px;
+ }
+ .ed-writing #stroke-studio-host .nw-guide-status {text-align:start;line-height:1.4;}
+ .ed-writing #stroke-studio-host .nw-guide-status strong {font-size:.82rem;font-weight:650;letter-spacing:0;font-variant-numeric:tabular-nums;}
+ .ed-writing #stroke-studio-host .nw-guide-status span {font-size:.79rem;line-height:1.45;}
+ .ed-writing #stroke-studio-host .nw-guide-actions :is(#nw-next,#nw-prev) {
+   min-width:0;padding-inline:0;color:var(--nw-ink);background:var(--nw-soft);border-color:transparent;
+   font:500 1.35rem/1 system-ui,sans-serif;
+ }
+ .ed-writing #stroke-studio-host #nw-replay {font-size:.8rem;font-weight:560;border-color:transparent;background:transparent;}
+ .ed-writing #stroke-studio-host #nw-play-all {font-size:.8rem;font-weight:650;color:var(--nw-accent);background:var(--nw-tint);border-color:var(--nw-pick);}
+ .ed-writing #stroke-studio-host #nw-play-all[aria-pressed="true"] {border-color:var(--nw-accent);}
+ .ed-writing #stroke-studio-host .nw-reference {font-size:.74rem;line-height:1.4;color:var(--nw-muted);text-wrap:pretty;}
+ .ed-writing #stroke-studio-host .nw-ink-controls {border-color:var(--nw-line);}
+ .ed-writing #stroke-studio-host .nw-ink-controls button:not(.nw-primary) {
+   border-color:transparent; background:transparent;font-weight:540;
+ }
+ .ed-writing #stroke-studio-host button:disabled {opacity:.53;}
+}
+@media screen and (min-width:760px) {
+ .ed-writing #stroke-studio-host .nw-guide-actions:not([hidden]) {
+  display:grid;grid-template-columns:36px 36px minmax(0,1fr) auto auto;
+  width:100%;max-width:36rem;justify-self:center;padding-top:13px;
+ }
+ .ed-writing #stroke-studio-host #nw-prev {grid-row:1;grid-column:1;}
+ .ed-writing #stroke-studio-host #nw-next {grid-row:1;grid-column:2;}
+ .ed-writing #stroke-studio-host .nw-guide-status {grid-row:1;grid-column:3;padding-inline:4px;}
+ .ed-writing #stroke-studio-host :is(#nw-replay,#nw-play-all) {padding-inline:9px;}
+ .ed-writing #stroke-studio-host .nw-reference {max-width:36rem;margin:7px auto 0;}
+}
+@media screen and (max-width:759px) {
+ .ed-writing #stroke-studio-host .nw-guide-actions:not([hidden]) {
+   grid-template-columns:44px 44px minmax(70px,1fr) minmax(58px,1fr);row-gap:6px;
+ }
+ .ed-writing #stroke-studio-host #nw-prev,.ed-writing #stroke-studio-host #nw-next {min-height:44px;}
+}
+@media (hover:hover) {
+ .ed-writing #stroke-studio-host .nw-guide-actions :is(#nw-prev,#nw-next,#nw-replay):hover:not(:disabled),
+ .ed-writing #stroke-studio-host .nw-ink-controls button:not(.nw-primary):hover:not(:disabled) {background:var(--nw-soft);border-color:var(--nw-line);}
+ .ed-writing #stroke-studio-host #nw-play-all:hover:not(:disabled) {border-color:var(--nw-accent);}
+}
+
+/* A letter lesson is a small workbook spread: printed form, memorable word,
+   matched handwriting, then a real one-page trace-and-write sheet. */
+@media screen {
+  body.ed-writing #stroke-studio-host.nw-main {display:block;padding:clamp(16px,2.1vw,28px)}
+  .nw-lesson-spread {display:grid;grid-template-columns:minmax(145px,.85fr) minmax(0,1.35fr);gap:clamp(20px,3vw,42px);align-items:start}
+  .nw-letter-intro {min-width:0;padding:4px 0 0;display:grid;align-content:start;gap:13px}
+  .nw-lesson-kicker {font-size:.73rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--nw-muted)}
+  body.ed-writing #stroke-studio-host .nw-header {display:block;margin:0}
+  body.ed-writing #stroke-studio-host .nw-title {display:grid;gap:3px;justify-content:start}
+  body.ed-writing #stroke-studio-host .nw-title #stroke-char-title {font:500 clamp(4.8rem,9vw,7.4rem)/1.2 "Nepali Reference",sans-serif;color:var(--nw-accent);letter-spacing:0}
+  body.ed-writing #stroke-studio-host .nw-title > div {display:flex;flex-wrap:wrap;gap:6px 9px;align-items:baseline}
+  body.ed-writing #stroke-studio-host .nw-title strong {font-size:1rem}
+  body.ed-writing #stroke-studio-host .nw-title small {font-size:.78rem}
+  .nw-word-example {display:grid;justify-items:start;gap:2px;min-width:0}
+  .nw-example-picture {display:grid;place-items:center;align-self:start;width:min(100%,184px);aspect-ratio:5/3;margin:5px 0 5px;background:var(--ed-surface-soft);border-radius:12px;color:var(--nw-ink);font-size:clamp(2.9rem,6vw,4.5rem);overflow:hidden}
+  .nw-example-picture img {width:100%;height:100%;object-fit:contain;display:block;padding:5px}
+  .nw-example-picture:empty {display:none}
+  #nw-example-word {font:500 clamp(1.4rem,3.2vw,1.85rem)/1.5 "Nepali Reference",sans-serif;overflow-wrap:anywhere}
+  #nw-example-reading {font-size:.82rem;line-height:1.4;color:var(--nw-muted);overflow-wrap:anywhere}
+  .nw-letter-intro .nw-print-letter {justify-self:start;margin-top:4px;border-color:var(--nw-line);color:var(--nw-accent)}
+  .nw-lesson-drawing {min-width:0;display:grid;justify-items:stretch;gap:0}
+  .nw-hand-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-toolbar[aria-label="Drawing mode"] {margin:0 0 0 auto;grid-column:auto;grid-row:auto}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-paper {width:min(100%,330px);margin:10px auto 0}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions {display:grid;grid-template-columns:34px 34px minmax(64px,1fr) minmax(60px,1fr);gap:5px;padding-top:10px}
+  .nw-lesson-drawing .nw-guide-status {grid-column:1/-1;grid-row:1;min-height:42px;text-align:left;align-content:start;gap:3px}
+  .nw-lesson-drawing .nw-guide-status span {font-size:.78rem}
+  .nw-lesson-drawing .nw-guide-actions > button {min-width:0;padding-inline:5px}
+  .nw-lesson-drawing .nw-reference {margin:8px 0 0;text-align:left;font-size:.72rem}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-ink-controls {margin:10px 0 0;padding-top:8px;gap:4px}
+  .nw-lesson-drawing .nw-ink-controls button {min-height:34px;padding:4px 7px;font-size:.75rem}
+  .nw-letter-practice {border-top:1px solid var(--nw-line);margin-top:25px;padding-top:17px;min-width:0}
+  .nw-letter-practice-top {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .nw-letter-practice-top h2 {font:650 1rem/1.3 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0 0 3px}
+  .nw-letter-practice-top p {color:var(--nw-muted);font-size:.78rem;margin:0}
+  #nw-letter-sheet .nw-letter-sheet-header,#nw-letter-sheet .nw-letter-sheet-footer {display:none}
+  #nw-letter-sheet-print-host {display:none!important}
+  #nw-letter-sheet .nw-letter-sheet-grid {display:block;width:100%;height:auto;max-height:540px;background:white;border-radius:6px}
+}
+@media screen and (max-width:960px) and (min-width:760px) {
+  .nw-shell {grid-template-columns:minmax(0,1fr) 220px;gap:14px;padding-inline:16px}
+  .nw-lesson-spread {grid-template-columns:minmax(110px,.75fr) minmax(0,1.25fr);gap:16px}
+  body.ed-writing #stroke-studio-host .nw-title #stroke-char-title {font-size:5rem}
+  .nw-hand-heading {align-items:flex-start}
+}
+@media screen and (max-width:759px) {
+  .nw-lesson-spread {grid-template-columns:1fr;gap:15px}
+  .nw-letter-intro {grid-template-columns:minmax(0, .78fr) minmax(0,1fr);gap:3px 16px;align-items:start}
+  .nw-letter-intro .nw-lesson-kicker {grid-column:1}
+  body.ed-writing #stroke-studio-host .nw-title #stroke-char-title {font-size:clamp(4.5rem,17vw,6.2rem)}
+  .nw-word-example {grid-column:2;grid-row:1/4;gap:3px}
+  .nw-example-picture {width:min(100%,160px);margin:0}
+  .nw-letter-intro .nw-print-letter {grid-column:1;align-self:end;padding-inline:6px;font-size:.74rem}
+  .nw-hand-heading {gap:5px}
+  .nw-letter-practice-top {align-items:flex-start}
+  .nw-letter-practice-top button {font-size:.75rem}
+}
+#nw-letter-sheet-print-host[hidden]{display:none}
+@page {size:A4 portrait;margin:12mm}
+@media print {
+  body.nw-printing-letter {display:block!important;margin:0!important;padding:0!important;min-width:0!important;background:white!important;color:#17242b!important}
+  body.nw-printing-letter > *:not(#nw-letter-sheet-print-host) {display:none!important}
+  body.nw-printing-letter #nw-letter-sheet-print-host {display:block!important;width:100%!important;margin:0!important;padding:0!important;color:#1b242a;background:white}
+  body.nw-printing-letter .nw-letter-sheet-page {width:100%;margin:0;page-break-inside:avoid;break-inside:avoid}
+  body.nw-printing-letter .nw-letter-sheet-header {display:flex!important;justify-content:space-between;align-items:center;gap:12mm;margin-bottom:8mm}
+  body.nw-printing-letter .nw-letter-sheet-grid {display:block;width:100%;height:auto;max-height:179mm}
+  body.nw-printing-letter .nw-letter-sheet-footer {display:block!important;margin-top:4mm;font-size:9pt;color:#45505a}
+  body.nw-printing-letter .nw-letter-sheet-title {font-size:16pt}
+  body.nw-printing-letter .nw-letter-sheet-example {font-size:13pt}
+}
+@media screen {
+ #nw-letter-sheet .nw-letter-sheet-example,#nw-letter-sheet .nw-letter-sheet-directions {display:none}
+}
+@media print {
+ body.nw-printing-letter .nw-letter-sheet-title-block {display:grid;gap:2mm}
+ body.nw-printing-letter .nw-letter-sheet-eyebrow {margin:0;font:600 10pt/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#4f5960}
+ body.nw-printing-letter .nw-letter-sheet-title {margin:0;display:flex;align-items:baseline;gap:5mm}
+ body.nw-printing-letter .nw-letter-sheet-letter {font:500 37pt/1.2 "Nepali Reference",sans-serif}
+ body.nw-printing-letter .nw-letter-sheet-roman {font:500 12pt/1.3 system-ui,sans-serif}
+ body.nw-printing-letter .nw-letter-sheet-fields {display:grid;gap:4mm;min-width:65mm}
+ body.nw-printing-letter .nw-letter-sheet-field {display:flex;align-items:baseline;gap:3mm;font-size:10pt}
+ body.nw-printing-letter .nw-letter-sheet-field-rule {flex:1;border-bottom:1px solid #87949b;min-width:35mm}
+ body.nw-printing-letter .nw-letter-sheet-example {display:flex;align-items:center;gap:5mm;margin:0 0 4mm}
+ body.nw-printing-letter .nw-letter-sheet-illustration {display:inline-grid;place-items:center;width:24mm;height:20mm;font-size:28pt}
+ body.nw-printing-letter .nw-letter-sheet-illustration img {width:100%;height:100%;object-fit:contain}
+ body.nw-printing-letter .nw-letter-sheet-word {font:500 20pt/1.2 "Nepali Reference",sans-serif}
+ body.nw-printing-letter .nw-letter-sheet-meaning {font-size:10pt;color:#48545a}
+ body.nw-printing-letter .nw-letter-sheet-directions {font-size:10pt;margin:0 0 4mm}
+ body.nw-printing-letter .nw-letter-sheet-footer {display:flex!important;justify-content:space-between;gap:4mm}
+ body.nw-printing-letter .nw-letter-sheet-source {color:#45505a;text-decoration:none}
+ body.nw-printing-letter .nw-letter-sheet-printed {font-family:"Nepali Reference",sans-serif}
+}
+
+@media screen {#nw-letter-sheet .nw-letter-sheet-sequence {display:none}}
+@media print {
+ body.nw-printing-letter .nw-letter-sheet-header {margin-bottom:4mm}
+ body.nw-printing-letter .nw-letter-sheet-example {margin-bottom:2mm}
+ body.nw-printing-letter .nw-letter-sheet-sequence {margin:0 0 3mm;break-inside:avoid}
+ body.nw-printing-letter .nw-letter-sheet-sequence-label {font-size:10pt;margin:0 0 1mm;color:#45505a;font-weight:600}
+ body.nw-printing-letter .nw-letter-sheet-sequence-svg {width:100%;height:auto;max-height:28mm;display:block}
+ body.nw-printing-letter .nw-letter-sheet-directions {margin-bottom:2mm}
+}
+@media screen {
+ body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-status {grid-column:1/-1;grid-row:1;text-align:left;min-height:0;display:grid;gap:2px;align-content:start}
+ body.ed-writing #stroke-studio-host .nw-lesson-drawing #nw-prev {grid-column:1;grid-row:2}
+ body.ed-writing #stroke-studio-host .nw-lesson-drawing #nw-next {grid-column:2;grid-row:2}
+ body.ed-writing #stroke-studio-host .nw-lesson-drawing #nw-replay {grid-column:3;grid-row:2;white-space:nowrap}
+ body.ed-writing #stroke-studio-host .nw-lesson-drawing #nw-play-all {grid-column:4;grid-row:2;white-space:nowrap}
+ body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-paper {width:min(100%,300px)}
+ body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions {grid-template-columns:34px 34px minmax(70px,1fr) minmax(65px,1fr)}
+ body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions > button {min-height:34px}
+}

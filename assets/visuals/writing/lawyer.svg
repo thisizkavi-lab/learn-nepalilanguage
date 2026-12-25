@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Lawyer</title><desc id="d">A lawyer in a jacket consults an open case file. A small balance stands beside the file.</desc>
+<path fill="#f7f2e7" d="M37 118c-7-29 7-59 36-72 27-13 46-8 69-16 34-13 73-14 97 7 23 21 26 60 11 89-19 37-58 50-105 51-40 0-95-7-108-59Z"/>
+<ellipse cx="148" cy="174" rx="100" ry="6" fill="#e0d9c6"/>
+<!-- Legal office: a case folder and balance, not a judge’s gavel -->
+<path d="M96 77c5-12 14-19 27-20 16-2 28 8 28 27 0 11-7 20-18 23l-23 1-14-10Z" fill="#4d423b"/>
+<path d="M111 99h19l4 16-14 8-13-10Z" fill="#ad795a"/><path d="M103 76c5-11 13-15 23-14 10 1 16 8 16 17 0 14-7 25-18 25-11-1-20-13-21-28Z" fill="#c28b64"/>
+<path d="M100 83c-1-18 5-29 19-31 12-1 22 5 25 19-14 1-23-2-30-8 0 10-6 16-11 21Z" fill="#50443c"/>
+<path d="M91 121c3-9 10-14 19-16l13 9 9-10c14 2 22 11 27 23l8 20-15 6-13-19 2 19-54 2Z" fill="#465f68"/>
+<path d="m110 104 13 10 10-11-4 25-8 12Z" fill="#f8eed6"/><path d="m111 105 10 34-15-14 3-6-8-3Zm22-1-11 35 16-17-4-4 7-5Z" fill="#657e83"/>
+<g fill="none" stroke="#614b3f" stroke-linecap="round" stroke-width="1.8"><path d="m127 80 3 1m7 0 3 0m-10 12q4 2 7-1"/></g>
+<path d="M60 150h179v7H60z" fill="#af835b"/><path d="M67 157h6v16h-6Zm159 0h6v16h-6Z" fill="#8c694d"/>
+<path d="m109 148 25-11 28 4 20-9 23 5-39 16Z" fill="#c99d58"/><path d="m117 147 19-8 27 4 19-9 17 3-34 14Z" fill="#fffae9"/><path d="m164 143 1 7" stroke="#c5b69b" stroke-width="2"/>
+<path d="M148 132c5-1 9 2 12 6l6 1c5 1 5 5 1 6l-13-2-9-7Z" fill="#bc8767"/><path d="m158 140 14-14" stroke="#5e5446" stroke-width="2.5" stroke-linecap="round"/>
+<g fill="none" stroke="#8f7553" stroke-linecap="round" stroke-linejoin="round"><path d="M210 140V87m-19 13 19-7 20 6m-20-10v-4" stroke-width="3"/><path d="m190 101-8 18h16Zm40-1-8 17h16Z" stroke-width="1.5"/></g>
+<path d="M181 118h18c-1 5-4 8-9 8s-8-3-9-8Zm40-2h18c-1 5-4 8-9 8s-8-3-9-8Zm-21 24h20l3 4h-26Z" fill="#aa8c56"/><circle cx="210" cy="88" r="3" fill="#b49a69"/>
+</svg>

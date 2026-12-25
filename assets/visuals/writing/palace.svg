@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d"><title id="t">Palace</title><desc id="d">A brick palace with carved dark windows, tiered roofs and low wings around the central entrance.</desc><path fill="#f6f1e7" d="M41 109c-2-39 25-64 64-69 34-4 47 2 80-4 25-4 53 3 66 26 14 24 2 67-26 89-25 21-49 25-90 25-56 1-88-15-94-67Z"/><path fill="#e5dec9" d="M40 176c28-7 62-4 107-5 45 0 81-2 111-2-29 11-164 16-218 7Z"/><path d="m45 165 10-10h191l10 10v7H45Z" fill="#a59073"/>
+<path d="M53 119h55v42H53Zm134-2h57v44h-57Z" fill="#be7956"/>
+<path d="M105 92h90v68h-90Z" fill="#ae6950"/>
+<path d="M117 65h70v35h-70Z" fill="#c68663"/>
+<path d="m48 114 66-6 1 11-67 6-10-2Zm145-5 54 1 12 9-8 4-58-4Z" fill="#685951"/>
+<path d="M109 66c17-1 35-14 43-25 8 11 25 21 43 24l8-2-7 7c-24 7-70 7-93 0l-5-6 9 2Z" fill="#6f6057"/>
+<path d="M97 97c15-2 30-9 39-15h33c11 7 25 13 38 14l8-2-7 7c-26 8-87 9-114 1l-5-6Z" fill="#655951"/>
+<path d="M114 78h75v6h-75Zm-13 31h98v6h-98Z" fill="#845943"/>
+<g fill="#493f36"><path d="M63 130h9v13h-9Zm18-2h10v14H81Zm124 0h10v14h-10Zm17 1h11v14h-11ZM121 79h6v9h-6Zm13 0h6v9h-6Zm14 0h6v9h-6Zm13 0h6v9h-6Zm13 0h6v9h-6Z"/>
+<path d="M122 119h12v13h-12Zm22 0h12v13h-12Zm23 0h12v13h-12Z"/>
+<path d="M139 158v-14q11-14 22 0v14Z"/></g>
+<g stroke="#cd9e74" stroke-width="1.3"><path d="M67 130v12m18-13v13m125-14v13m18-11v12m-101-23v12m23-12v12m23-12v12"/></g>
+<path d="M104 146h30v3h-30Zm60 0h31v3h-31ZM54 152h49v3H54Zm143 0h46v3h-46Z" fill="#8c5c43"/>
+<path d="m126 165 10-7h29l12 7Z" fill="#c3ad87"/><path d="M150 42v-7m-2 2h5" fill="none" stroke="#a88551" stroke-width="2" stroke-linecap="round"/></svg>

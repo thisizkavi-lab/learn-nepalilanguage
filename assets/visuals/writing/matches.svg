@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Matches</title><desc id="d">An open ochre matchbox shows a row of red-tipped wooden matches. Two unlit matches lie beside it.</desc>
+
+<path fill="#f6f1e7" d="M33 107c1-37 29-65 69-68 30-2 56 4 88-4 37-10 65 12 73 41 9 34-14 66-41 83-28 18-57 18-96 18-50 0-95-14-93-70Z"/>
+<path fill="#e7ddc8" d="M40 161c22-9 51-10 86-14 47-7 83-14 126-15-17 10-62 19-110 26-50 8-76 8-102 3Z"/>
+<g transform="rotate(-14 142 103)" stroke-linejoin="round">
+  <!-- Brown paper drawer slightly pulled out of its sleeve. -->
+  <path fill="#a67b51" d="m151 77 64-1 17 10v38l-64 1-17-11Z"/>
+  <path fill="#ead4ad" d="m152 77 63-1 15 9-62 2Z"/>
+  <path fill="#836449" d="m169 87 59-1v31l-59 2Z"/>
+  <g stroke="#eed3a1" stroke-width="3.8" stroke-linecap="round">
+    <path d="m176 91 42-1m-42 7 44-1m-43 8 41-1m-41 7 43-1"/>
+  </g>
+  <g fill="#985247">
+    <path d="M212 88q7-3 12 0 2 3-1 4l-10 1q-3-2-1-5Zm3 6q6-2 10 1 1 3-2 4l-8-1q-2-2 0-4Z"/>
+    <path d="M212 101q6-2 10 0 2 2 0 4l-8 1q-4 0-2-5Zm3 6q8-1 11 2 0 3-3 4l-8-2q-2-2 0-4Z"/>
+  </g>
+  <path fill="#dec19a" d="m168 116 64-2v10l-64 2Z"/>
+  <path fill="#f1dfbe" d="m168 116 60-2 4-2v4l-64 3Z"/>
+  <!-- Paper label, with a mountain seal rather than lettering. -->
+  <path fill="#c29359" d="m65 69 94-3 18 12-95 4Z"/>
+  <path fill="#e2b76c" d="m65 69 94-3 1 49-95 3Z"/>
+  <path fill="#c39358" d="m159 66 18 12v53l-17-12Z"/>
+  <path fill="#efcf91" d="m71 74 82-2 1 37-83 3Z"/>
+  <path d="m74 77 76-2 1 32-76 3Z" fill="none" stroke="#a58154" stroke-width="1"/>
+  <circle cx="113" cy="91" r="11.5" fill="#b9694c"/>
+  <path fill="#f4dfb1" d="m103 96 7-12 4 6 3-4 7 10Z"/>
+  <path fill="#e5cfaa" d="m65 116 95-3 1 6-96 4Z"/>
+  <path fill="#815f4e" d="m65 121 96-4 16 12-95 5Z"/>
+  <g fill="none" stroke="#bc8869" stroke-width="1.3" stroke-linecap="round"><path d="m79 124 1-1m7 4 1-1m3-4 1-1m8 5 1-1m4-5 1-1m7 5 1-1m5-4 1-1m9 5 1-1m4-4 1-1m8 4 1-1m6-5 1-1m8 4 1-1"/></g>
+  <path fill="#604b40" d="m82 133 95-5v3l-95 5Z"/>
+</g>
+<g stroke-linecap="round">
+  <path d="m141 156 69-12" fill="none" stroke="#b38b59" stroke-width="5"/><path d="m141 155 64-11" fill="none" stroke="#ead2a7" stroke-width="3"/>
+  <path fill="#af5d50" d="M203 142c4-1 10-3 13 0 2 2 1 5-2 6-4 1-9 0-12-1Z"/>
+  <path d="m165 167 57-10" fill="none" stroke="#bd9865" stroke-width="4.8"/><path d="m165 166 55-9" fill="none" stroke="#ead4ad" stroke-width="2.6"/>
+  <path fill="#9c5145" d="M216 155c4-1 9-3 12-1 2 2 1 5-2 6-4 2-8 0-11-1Z"/>
+</g></svg>

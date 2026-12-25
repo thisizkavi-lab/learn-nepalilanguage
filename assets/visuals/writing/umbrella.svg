@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Umbrella</title><desc id="d">A paneled, open umbrella with a hooked wooden handle.</desc>
+<path fill="#eaf0e9" d="M31 116C24 81 51 43 80 37c29-7 66 5 92-3 27-8 60-9 78 15 17 22 17 59-1 85-18 28-61 42-99 43-40 1-72 0-96-19-11-9-20-25-23-42Z"/>
+<path fill="#dddaca" d="M67 174c31-6 110-7 153-3 12 1 16 4 3 6-30 5-114 6-153 3-12-1-14-4-3-6Z"/>
+<g transform="rotate(-12 152 103)">
+<path fill="none" stroke="#4c5653" stroke-width="4.5" stroke-linecap="round" d="M151 31v116"/>
+<path fill="none" stroke="#916746" stroke-width="7" stroke-linecap="round" d="M151 145v15c0 21 23 25 27 7"/>
+<path fill="none" stroke="#c39564" stroke-width="2" stroke-linecap="round" d="M149.5 147v12c0 13 7 21 15 21"/>
+<path fill="#765148" d="M44 101c3-37 45-70 94-74 7-1 9-1 13-4 4 2 6 2 13 3 48 5 85 33 92 73-10-9-20-10-32-3-5-3-10-5-17-4-10 0-17 4-24 11-7-12-24-15-35-3-12-9-25-7-36 2-9-11-23-11-34-3-12-8-23-6-34 2Z"/>
+<path fill="#b55344" d="M44 98c6-37 44-67 105-74-32 7-58 38-71 72-12-8-24-6-34 2Z"/>
+<path fill="#d37b59" d="M78 96c11-36 36-64 71-72-23 14-35 42-37 75-10-12-24-12-34-3Z"/>
+<path fill="#d9a554" d="M112 99c2-29 13-58 37-75 3 19 5 48 0 73-13-9-26-7-37 2Z"/>
+<path fill="#ba6847" d="M149 97c4-27 3-53 0-73 19 12 31 43 34 75-8-11-22-12-34-2Z"/>
+<path fill="#79908c" d="M183 99c-2-29-14-57-34-75 38 12 61 39 75 69-16-7-29-3-41 6Z"/>
+<path fill="#435d64" d="M224 93c-12-33-42-60-73-69 51 2 95 29 105 72-12-8-22-10-32-3Z"/>
+<path fill="#815a42" d="M147 24c0-4 1-7 3-8 3 0 4 3 5 8l-4 2Z"/>
+</g>
+<g fill="none" stroke="#92a6a0" stroke-width="2" stroke-linecap="round"><path d="m48 51-3 9m29-30-3 8m169 11-3 8m16 61-3 9m-200 2-4 8"/></g>
+</svg>

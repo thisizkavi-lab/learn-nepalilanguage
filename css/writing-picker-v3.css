@@ -1,0 +1,307 @@
+/* The writing picker has three different units: a glyph, a cluster, or a word.
+   Load after writing-letter-layout-v2.css. Screen-only; no sheet/canvas rules. */
+@media screen {
+  body.ed-writing #nw-picker {
+    container: writing-picker / inline-size;
+    min-inline-size:0;
+    align-self:start;
+  }
+  body.ed-writing #nw-picker > summary {
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    min-block-size:38px; padding:2px 1px; margin:0;
+    color:var(--nw-ink); font-size:.88rem; line-height:1.4; text-align:start;
+  }
+  body.ed-writing #nw-picker > summary .nw-picker-current {
+    min-width:0; max-width:52%; margin-inline-start:auto; color:var(--nw-accent);
+    font:550 1rem/1.45 "Nepali Reference",sans-serif; letter-spacing:normal;
+    text-align:end; overflow-wrap:anywhere;
+  }
+  body.ed-writing #nw-picker > summary::after {
+    content:""; float:none; flex:0 0 7px; inline-size:7px; block-size:7px;
+    margin-inline:3px; border:solid var(--nw-muted); border-width:0 1.5px 1.5px 0;
+    transform:rotate(45deg) translateY(-2px);
+  }
+  body.ed-writing #nw-picker[open] > summary::after { transform:rotate(225deg) translate(-1px,-1px); }
+  body.ed-writing #nw-picker #nw-picker-tabs {
+    margin:6px 0 12px; padding:3px; gap:2px;
+    grid-template-columns:repeat(2,minmax(0,1fr)); border-radius:9px;
+  }
+  body.ed-writing #nw-picker #nw-picker-tabs button {
+    min-width:0; min-height:35px; padding:3px 2px;
+    font-size:.735rem; font-weight:540; line-height:1.25; letter-spacing:normal;
+    white-space:normal; overflow-wrap:normal; border-radius:6px;
+  }
+  body.ed-writing #nw-picker #nw-picker-tabs [aria-pressed="true"] {
+    border-color:var(--nw-line); background:var(--nw-surface); color:var(--nw-accent); font-weight:660;
+  }
+  body.ed-writing #nw-picker #nw-base-label { margin-bottom:8px; }
+  body.ed-writing #nw-picker #nw-base { max-width:100%; min-height:42px; }
+  body.ed-writing #nw-picker #nw-picker-body.nw-letter-grid {
+    --nw-picker-cell:2.7rem;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--nw-picker-cell)),1fr));
+    align-content:start; align-items:stretch; gap:5px;
+    width:100%; min-width:0; max-width:100%; margin:0;
+    max-height:min(22rem,49vh); max-block-size:min(22rem,49dvh);
+    overflow-x:hidden; overflow-y:auto; overscroll-behavior-y:contain; scrollbar-width:thin;
+    scroll-padding-block:3px;
+  }
+  body.ed-writing #nw-picker #nw-picker-body[data-picker-kind="compounds"] { --nw-picker-cell:3.5rem; }
+  body.ed-writing #nw-picker #nw-picker-body .nw-letter {
+    min-width:0; width:100%; min-height:44px; padding:4px 3px; border-radius:7px;
+    font-size:1.26rem; line-height:1.45; letter-spacing:normal; text-align:center;
+  }
+  body.ed-writing #nw-picker:has(#nw-picker-tabs [data-group="Words"][aria-pressed="true"]) #nw-picker-body:not([data-picker-kind]),
+  body.ed-writing #nw-picker #nw-picker-body[data-picker-kind="words"] {
+    /* One readable row in a rail. Wider top sheets may fit two or three columns. */
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));
+    gap:4px; padding:0; max-height:min(23rem,48vh); max-block-size:min(23rem,48dvh);
+  }
+  body.ed-writing #nw-picker :is(#nw-picker-body,.nw-saved) .nw-picker-word {
+    box-sizing:border-box; width:100%; min-width:0; max-width:100%; min-height:49px;
+    display:grid; grid-template-columns:minmax(0,1fr); align-content:center;
+    justify-items:start; align-items:center; gap:1px;
+    padding:6px 9px; border:1px solid var(--nw-line); border-radius:7px;
+    color:var(--nw-ink); background:var(--nw-surface); text-align:start;
+  }
+  body.ed-writing #nw-picker .nw-picker-option-label {
+    display:block; max-width:100%; min-width:0; margin:0;
+    font-family:"Nepali Reference",sans-serif; font-language-override:"NEP";
+    font-size:1.13rem; font-weight:520; line-height:1.45;
+    letter-spacing:normal; white-space:normal; word-break:normal; overflow-wrap:anywhere;
+  }
+  body.ed-writing #nw-picker .nw-picker-option-meta {
+    display:block; max-width:100%; min-width:0; margin:0;
+    color:var(--nw-muted); font:450 .72rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    letter-spacing:normal; white-space:normal; overflow-wrap:anywhere;
+  }
+  body.ed-writing #nw-picker :is(#nw-picker-body,.nw-saved) .nw-letter[aria-pressed="true"] {
+    background:var(--nw-tint); color:var(--nw-accent); border:1px solid var(--nw-accent);
+    box-shadow:inset 0 0 0 .5px var(--nw-accent);
+  }
+  body.ed-writing #nw-picker :is(#nw-picker-body,.nw-saved) .nw-picker-word[aria-pressed="true"] {
+    box-shadow:inset 3px 0 var(--nw-accent);
+  }
+  body.ed-writing #nw-picker .nw-picker-search:not([hidden]) {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:5px;
+    margin:0 0 8px;
+  }
+  body.ed-writing #nw-picker #nw-picker-search {
+    box-sizing:border-box; width:100%; max-width:100%; min-width:0; min-height:39px;
+    padding:6px 8px; border:1px solid var(--nw-line); border-radius:7px;
+    color:var(--nw-ink); background:var(--nw-surface);
+    font:450 .8rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","Nepali Reference",sans-serif;
+    -webkit-appearance:none; appearance:none;
+  }
+  body.ed-writing #nw-picker #nw-picker-search::placeholder { color:var(--nw-muted); opacity:1; }
+  body.ed-writing #nw-picker .nw-picker-result-count,
+  body.ed-writing #nw-picker .nw-picker-search label {
+    margin:0; color:var(--nw-muted); font:550 .72rem/1.4 system-ui,sans-serif;
+    letter-spacing:normal; overflow-wrap:anywhere;
+  }
+  body.ed-writing #nw-picker .nw-picker-empty {
+    margin:0; padding:12px 9px; color:var(--nw-muted);
+    font:450 .8rem/1.45 system-ui,"Nepali Reference",sans-serif;
+    border:1px dashed var(--nw-line); border-radius:7px; grid-column:1/-1;
+  }
+  body.ed-writing #nw-picker .nw-picker-empty p { margin:0 0 6px; }
+  body.ed-writing #nw-picker .nw-picker-empty button { min-height:40px; padding:5px 9px; font-size:.76rem; }
+  body.ed-writing #nw-picker .nw-saved { margin-top:12px; padding-top:10px; }
+  body.ed-writing #nw-picker .nw-saved h3 { font-size:.8rem; margin:0 0 4px; }
+  body.ed-writing #nw-picker #nw-saved-list {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,2.75rem),1fr)); gap:4px;
+    max-height:13rem; overflow-y:auto; overscroll-behavior-y:contain; scrollbar-width:thin;
+  }
+  body.ed-writing #nw-picker #nw-saved-list :is(small,.nw-picker-word) { grid-column:1/-1; }
+  body.ed-writing #nw-picker #nw-saved-list small { color:var(--nw-muted); font-size:.74rem; line-height:1.4; }
+  body.ed-writing #nw-picker :is(button,select,input,summary):focus-visible {
+    outline:2px solid var(--nw-accent); outline-offset:-3px;
+  }
+}
+@media screen and (hover:hover) {
+  body.ed-writing #nw-picker :is(#nw-picker-body,.nw-saved) .nw-letter:hover:not([aria-pressed="true"]) {
+    color:var(--nw-ink); background:var(--nw-soft); border-color:var(--nw-muted);
+  }
+}
+@media screen and (max-width:760px) {
+  /* Match the disclosure's script breakpoint (including exactly 760px). */
+  body.ed-writing #section-characters > .nw-shell:has(> #nw-picker) { grid-template-columns:minmax(0,1fr); }
+  body.ed-writing #nw-picker { grid-row:1; width:100%; padding:0 12px; }
+  body.ed-writing #nw-picker[open] { padding-bottom:12px; }
+  body.ed-writing #nw-picker > summary { min-height:46px; padding-block:8px; }
+  body.ed-writing #nw-picker #nw-picker-tabs {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,5.15rem),1fr)); margin-top:0; margin-bottom:9px;
+  }
+  body.ed-writing #nw-picker #nw-picker-tabs button,body.ed-writing #nw-picker #nw-base { min-height:44px; }
+  body.ed-writing #nw-picker #nw-picker-search { min-height:44px; font-size:1rem; }
+  body.ed-writing #nw-picker #nw-picker-body.nw-letter-grid {
+    max-height:min(17rem,42vh); max-block-size:min(17rem,42dvh);
+  }
+}
+@container writing-picker (min-width:17rem) and (max-width:26rem) {
+  /* A single wide word row can show its reading to the right. */
+  body.ed-writing #nw-picker #nw-picker-body .nw-picker-word {
+    grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:8px;
+  }
+}
+@media (forced-colors:active) {
+  body.ed-writing #nw-picker button[aria-pressed="true"] { outline:2px solid Highlight; outline-offset:-3px; }
+  body.ed-writing #nw-picker :is(button,select,input,summary):focus-visible { outline:3px dashed Highlight; }
+}
+
+/* Word-level material belongs to Words & sentences. When the chooser is
+   closed it is only a single disclosure, not another visible vocabulary grid. */
+@media screen {
+  body.ed-writing #nw-practice-words {
+    --pw-accent:#24579a; --pw-selected:#eaf1fa;
+    min-width:0; max-width:100%; margin:4px 0 0; padding:0;
+    color:var(--ed-ink); background:none; border:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  }
+  [data-theme="dark"] body.ed-writing #nw-practice-words,
+  body.ed-writing[data-theme="dark"] #nw-practice-words {
+    --pw-accent:#aacbff; --pw-selected:#2b3b50;
+  }
+  body.ed-writing #nw-practice-words,body.ed-writing #nw-practice-words *,
+  body.ed-writing #nw-practice-words ::after { box-sizing:border-box; }
+  body.ed-writing #nw-practice-words > summary {
+    display:flex; align-items:center; gap:8px; min-height:40px; width:fit-content; max-width:100%;
+    padding:3px 8px 3px 2px; border-radius:5px; color:var(--pw-accent);
+    font-family:inherit; font-size:.84rem; line-height:1.4; font-weight:590;
+    cursor:pointer; list-style:none;
+  }
+  body.ed-writing #nw-practice-words > summary::-webkit-details-marker { display:none; }
+  body.ed-writing #nw-practice-words > summary::before {
+    content:""; width:7px; height:7px; flex:none; border:solid currentColor;
+    border-width:0 1.5px 1.5px 0; transform:rotate(-45deg); margin:0 1px 0 2px;
+  }
+  body.ed-writing #nw-practice-words[open] > summary::before { transform:rotate(45deg) translateY(-2px); }
+  body.ed-writing #nw-practice-words .nw-picker-search {
+    display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px;
+    max-width:100%; margin:1px 0 7px; padding:0;
+  }
+  body.ed-writing #nw-practice-word-search {
+    width:min(100%,22rem); min-width:0; min-height:40px; max-width:100%;
+    padding:7px 10px; border:1px solid var(--ed-border-strong); border-radius:7px;
+    color:var(--ed-ink); background:var(--ed-surface);
+    font:450 .85rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","Nepali Reference",sans-serif;
+    -webkit-appearance:none; appearance:none;
+  }
+  body.ed-writing #nw-practice-word-search::placeholder { color:var(--ed-muted); opacity:1; }
+  body.ed-writing #nw-practice-words .nw-picker-result-count {
+    margin:0; color:var(--ed-muted); font-size:.74rem; line-height:1.4;
+  }
+  body.ed-writing #nw-practice-word-list {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,11.75rem),1fr));
+    width:100%; max-width:100%; min-width:0; gap:5px; align-content:start; align-items:stretch;
+    margin:0 0 10px; padding:0; max-height:min(18.25rem,44vh); max-block-size:min(18.25rem,44dvh);
+    overflow-y:auto; overscroll-behavior-y:contain; scrollbar-width:thin; scroll-padding:3px;
+  }
+  body.ed-writing #nw-practice-word-list .nw-picker-word {
+    appearance:none; display:grid; align-content:center; align-items:center; justify-items:start;
+    grid-template-columns:minmax(0,1fr); gap:1px; min-height:51px; min-width:0; max-width:100%; width:100%;
+    margin:0; padding:6px 10px; border-radius:7px; border:1px solid var(--ed-border);
+    background:var(--ed-surface); color:var(--ed-ink); text-align:start; box-shadow:none; cursor:pointer;
+  }
+  body.ed-writing #nw-practice-word-list .nw-picker-option-label {
+    min-width:0; max-width:100%; font:520 1.11rem/1.46 "Nepali Reference",sans-serif;
+    font-language-override:"NEP"; letter-spacing:normal; white-space:normal; overflow-wrap:anywhere;
+  }
+  body.ed-writing #nw-practice-word-list .nw-picker-option-meta {
+    min-width:0; max-width:100%; color:var(--ed-muted);
+    font:450 .73rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    letter-spacing:normal; white-space:normal; overflow-wrap:anywhere;
+  }
+  body.ed-writing #nw-practice-word-list .nw-picker-word[aria-pressed="true"] {
+    box-shadow:inset 3px 0 var(--pw-accent); border-color:var(--pw-accent);
+    color:var(--pw-accent); background:var(--pw-selected);
+  }
+  body.ed-writing #nw-practice-word-list .nw-picker-empty {
+    grid-column:1/-1; margin:0; padding:9px 10px; border:1px dashed var(--ed-border-strong);
+    border-radius:7px; color:var(--ed-muted); font-size:.83rem; line-height:1.45;
+  }
+  body.ed-writing #nw-practice-word-list .nw-picker-empty p { margin:0 0 3px; }
+  body.ed-writing #nw-practice-word-list .nw-picker-empty button {
+    display:inline-block; min-block-size:40px; border:0; border-radius:4px; padding:5px;
+    background:transparent; color:var(--pw-accent); font:inherit; text-decoration:underline; cursor:pointer;
+  }
+  body.ed-writing #nw-practice-words :is(summary,input,button):focus-visible {
+    outline:2px solid var(--pw-accent); outline-offset:-3px;
+  }
+}
+@media screen and (hover:hover) {
+  body.ed-writing #nw-practice-word-list .nw-picker-word:hover:not([aria-pressed="true"]) {
+    background:var(--ed-surface-soft); border-color:var(--ed-border-strong);
+  }
+}
+@media screen and (max-width:600px) {
+  body.ed-writing #nw-practice-words > summary,body.ed-writing #nw-practice-word-search,
+  body.ed-writing #nw-practice-word-list .nw-picker-empty button { min-height:44px; }
+  body.ed-writing #nw-practice-word-search { flex:1 1 9rem; width:0; font-size:1rem; }
+  body.ed-writing #nw-practice-word-list { max-block-size:min(16.5rem,40dvh); }
+}
+@media screen and (max-width:428px) {
+  body.ed-writing #nw-practice-word-list .nw-picker-word {
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.12fr); gap:8px;
+  }
+}
+@media (forced-colors:active) {
+  body.ed-writing #nw-practice-word-list [aria-pressed="true"] { outline:2px solid Highlight; outline-offset:-3px; }
+  body.ed-writing #nw-practice-words :is(summary,input,button):focus-visible { outline:3px dashed Highlight; }
+}
+
+/* Character cabinet: a small, readable foundry specimen rather than a bank of
+   identical buttons. Keep the native disclosure and native OS select. */
+@media screen {
+  body.ed-writing #nw-picker > summary {border-radius:6px;cursor:pointer}
+  body.ed-writing #nw-picker > summary::after {transition:transform .18s cubic-bezier(.2,.7,.15,1),border-color .15s}
+  body.ed-writing #nw-picker #nw-picker-tabs {padding:4px;gap:3px}
+  body.ed-writing #nw-picker #nw-picker-tabs button {
+    color:var(--nw-muted);transition:color .15s,background-color .15s,box-shadow .15s;border-color:transparent;
+  }
+  body.ed-writing #nw-picker #nw-picker-tabs button[aria-pressed=true] {
+    color:var(--nw-accent);background:var(--nw-surface);border-color:var(--nw-line);box-shadow:0 1px 3px #1c354514;
+  }
+  body.ed-writing #nw-picker #nw-base-label:not([hidden]) {
+    display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;
+    font-weight:560;margin-bottom:10px;
+  }
+  body.ed-writing #nw-picker #nw-base {min-width:4.9rem;padding:4px 26px 4px 12px;
+    text-align:start;text-align-last:start;border-radius:8px;appearance:none;-webkit-appearance:none;
+    color:var(--nw-ink);background:var(--nw-surface);border:1px solid var(--nw-line);
+    font:550 1.17rem/1.5 "Nepali Reference",sans-serif;transition:border-color .14s,background-color .14s;}
+  body.ed-writing #nw-picker #nw-base-label:not([hidden])::after {
+    content:"";position:absolute;pointer-events:none;inset-inline-end:12px;top:50%;
+    width:7px;height:7px;transform:translateY(-70%) rotate(45deg);border:solid var(--nw-muted);border-width:0 1.5px 1.5px 0;
+  }
+  body.ed-writing #nw-picker #nw-picker-body.nw-letter-grid {gap:4px}
+  body.ed-writing #nw-picker #nw-picker-body .nw-letter:not(.nw-picker-word) {
+    border-color:color-mix(in srgb,var(--nw-line) 72%,var(--nw-surface));border-radius:8px;
+    font-size:1.31rem;transition:background-color .13s,border-color .13s,color .13s;
+  }
+  body.ed-writing #nw-picker #nw-picker-body .nw-letter[aria-pressed=true] {
+    color:var(--nw-accent);border-color:var(--nw-accent);background:var(--nw-tint);
+    box-shadow:inset 0 -2px 0 var(--nw-accent);
+  }
+}
+@media screen and (max-width:760px){
+  body.ed-writing #nw-picker #nw-picker-tabs {grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-bottom:10px}
+  body.ed-writing #nw-picker #nw-picker-tabs button {min-height:42px}
+}
+/* Animate the drawer, not the letter positions inside it. Native closed
+   content stays non-interactive even if the browser ignores this enhancement. */
+@supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+  @media screen and (prefers-reduced-motion:no-preference){
+    body.ed-writing #nw-picker {interpolate-size:allow-keywords}
+    body.ed-writing #nw-picker::details-content {
+      block-size:0;overflow:clip;transition:block-size .18s cubic-bezier(.2,.7,.15,1),content-visibility .18s allow-discrete;
+    }
+    body.ed-writing #nw-picker[open]::details-content {block-size:auto}
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  body.ed-writing #nw-picker :is(button,select,summary),body.ed-writing #nw-picker > summary::after {transition:none}
+}
+@media (forced-colors:active) {
+  body.ed-writing #nw-picker #nw-base {appearance:auto}
+  body.ed-writing #nw-picker #nw-base-label:not([hidden])::after {display:none}
+}

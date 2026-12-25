@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d"><title id="t">Turtle</title><desc id="d">A green turtle with a domed shell lifts its head by the edge of the water.</desc><path fill="#f6f1e7" d="M41 109c-2-39 25-64 64-69 34-4 47 2 80-4 25-4 53 3 66 26 14 24 2 67-26 89-25 21-49 25-90 25-56 1-88-15-94-67Z"/><path fill="#e5dec9" d="M40 176c28-7 62-4 107-5 45 0 81-2 111-2-29 11-164 16-218 7Z"/>
+<path fill="#96b7af" d="M32 165c15-3 26-3 45-2-15 3-31 4-45 2Zm172 4c17-4 37-4 54-2-13 3-38 4-54 2Z"/>
+<path fill="#6d7952" d="m91 142 18-2c-3 10-7 19-19 22l-10-1 5-5Z"/>
+<path fill="#6f7954" d="m175 137 13 2 9 13 1 7-10-1-10-7Z"/>
+<path fill="#889264" d="M77 137c-10 6-18 8-28 8 13 4 27 5 41 1Z"/>
+<path fill="#9ca576" d="M170 119c15 0 26-3 36-12 6-6 11-13 20-13 12-1 19 4 22 10 4 8-3 14-13 16l-12 2c-14 14-25 24-44 24Z"/>
+<path fill="#d3c78e" d="M190 138c16-5 24-13 31-19 9 1 17-1 25-7-1 6-6 9-15 10l-8 1c-13 14-25 21-37 22Z"/>
+<path fill="#4f5940" d="M238 102a2.8 2.8 0 1 0 .1 0Z"/><path d="M238 113c4 0 6-1 8-3" fill="none" stroke="#727656" stroke-width="1.6" stroke-linecap="round"/>
+<path fill="#a1a877" d="M94 140c-2 11-8 16-12 24l-8 2 3 3c11 1 19-2 24-7l14-16Z"/>
+<path fill="#9da273" d="M163 141c-2 9-3 18-2 25l-3 5 15-1 2-6 5-20Z"/>
+<path fill="#a4a67a" d="m73 169 6-4 8-1-3 5Zm86 2 5-5 8-1v5Z"/>
+<path fill="#68775a" d="M65 137c3-17 13-37 28-50 14-13 33-19 51-17 26 3 48 23 52 48 2 7 1 16-2 21-20 15-52 20-81 16-22-2-38-7-48-18Z"/>
+<path fill="#8d9868" d="M70 133c8-30 33-55 62-57 25-2 47 14 57 36 3 8 4 15 4 22-16 12-47 17-78 13-20-2-35-6-45-14Z"/>
+<g fill="#74855e" stroke="#a3ad7f" stroke-linejoin="round" stroke-width="1.9"><path d="m81 117 15-20 18 3 3 16-15 14-17-3Z"/><path d="m97 97 13-13 20-7 10 4-3 16-23 3Z"/><path d="m114 100 23-3 16 12-5 18-20 5-11-16Z"/><path d="m140 81 13 1 20 14-4 12-16 1-16-12Z"/><path d="m170 109 7-9 9 14 5 15-11 6-14-9Z"/></g>
+<path d="M68 135c30 19 90 23 124 2" fill="none" stroke="#56694e" stroke-width="4" stroke-linecap="round"/>
+<g stroke="#a4ad80" stroke-width="2" fill="none" stroke-linecap="round"><path d="m43 165-1-15m0 14 7-10m-8 10-5-7m213 5 2-14m-2 15 7-9"/></g></svg>

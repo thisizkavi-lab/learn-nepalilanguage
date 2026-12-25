@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+  <title id="t">Deer</title><desc id="d">A spotted deer stands in grass, its head lifted and one foreleg raised.</desc>
+  <defs>
+    <clipPath id="body"><path d="M61 107c4-18 21-29 42-29 19-1 36 6 54 4 17-2 28-12 35-26 4-7 7-11 13-13l12 14-11 19c-5 9-5 24-14 37-5 8-14 16-24 19-12 3-27-2-43-4-13-2-23 0-34 5-11 5-23-1-27-10-3-5-4-10-3-16Z"/></clipPath>
+  </defs>
+  <!-- Drawn for this vocabulary example. No workbook image is embedded. -->
+  <path fill="#f7f2e7" d="M35 111c-6-26 12-62 44-71 23-7 47-1 68-7 34-10 70-20 98 4 29 24 15 66-1 92-20 31-55 42-91 44-38 3-81-1-104-22-11-10-12-23-14-40Z"/>
+  <circle cx="230" cy="46" r="22" fill="#f2d595"/>
+  <path d="M25 177c38-8 69-6 109-4 46 3 83-4 135-3-30 10-94 12-131 11-54 0-88 0-113-4Z" fill="#e3deca"/>
+  <g fill="none" stroke-linecap="round" stroke-width="2.1">
+    <path stroke="#a2aa80" d="m37 174-2-11m2 11 5-8m-7 9-7-5m214 0 5-12m-5 12-3-9m7 9 9-7"/>
+    <path stroke="#bbb78c" d="m55 175-1-6m180 3 2-5m-5 5-3-4"/>
+  </g>
+  <!-- Far legs are darker and sit behind the body. -->
+  <path fill="#975b3c" d="M89 116c-3 9-3 18 2 27l9 11-2 15-4 6 7 1 3-5 2-19-7-16 8-16Z"/>
+  <path fill="#44362c" d="m98 169 6 1-3 7-8-1Z"/>
+  <path fill="#975b3c" d="m169 119 13-6 3 15 17 10c3 2 5 5 3 9l-7 13-1 6-7 3 1-8 9-16-19-7c-6-2-9-8-12-19Z"/>
+  <path fill="#44362c" d="m193 160 5 1-1 6-8 3 1-6Z"/>
+  <!-- Delicate, branched antlers: farther beam, then nearer. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#977751" stroke-width="2.7" d="M210 47c6-13 5-18 8-25 2-5 6-9 8-14m-9 21 9-7m-7 0-2-10"/>
+    <path stroke="#674b32" stroke-width="3.2" d="M207 49c-1-6-5-12-10-19l-4-10 1-12m3 22c-5-1-10-4-14-10m12 6 8-9 1-7m-10 11-8-7"/>
+  </g>
+  <path fill="#aa6740" d="M202 49c-8-4-12-8-12-16 9 2 16 7 18 14Z"/>
+  <path fill="#dea871" d="M201 47c-4-2-7-6-8-10 5 3 8 6 10 10Z"/>
+  <path fill="#a96843" d="M68 100c-5-3-9-8-9-16-5 3-7 10-5 14 3 5 9 8 13 8Z"/>
+  <path fill="#f5e6c9" d="M54 91c2 5 6 8 11 10l-2 3c-5-2-9-6-9-13Z"/>
+  <path fill="#bd7849" d="M61 107c4-18 21-29 42-29 19-1 36 6 54 4 17-2 28-12 35-26 4-7 7-11 13-13l12 14-11 19c-5 9-5 24-14 37-5 8-14 16-24 19-12 3-27-2-43-4-13-2-23 0-34 5-11 5-23-1-27-10-3-5-4-10-3-16Z"/>
+  <g clip-path="url(#body)">
+    <path fill="#ce8d56" d="M58 112c6-19 26-27 44-27 22 0 37 6 53 4 17-2 31-10 41-22-3 15-12 29-31 36-14 5-33 2-55 1-24-1-39 3-52 8Z"/>
+    <path fill="#f2dabb" d="M82 132c18-16 36-18 62-14 15 3 29 1 41-4-9 23-26 26-47 23l-39 1Z"/>
+    <path fill="#e8bb87" d="M187 107c3-11 7-27 17-40l6-8 8 1c-9 20-15 33-31 47Z"/>
+    <g fill="#f7e9ce">
+      <ellipse cx="78" cy="97" rx="2.4" ry="1.9" transform="rotate(-23 78 97)"/><ellipse cx="88" cy="92" rx="3.0" ry="1.9" transform="rotate(-15 88 92)"/>
+      <ellipse cx="99" cy="90" rx="3.1" ry="1.8"/><ellipse cx="111" cy="91" rx="2.7" ry="1.7"/><ellipse cx="123" cy="93" rx="2.7" ry="1.7"/>
+      <ellipse cx="137" cy="95" rx="2.4" ry="1.6"/><ellipse cx="150" cy="94" rx="2.5" ry="1.5"/><ellipse cx="163" cy="91" rx="2.3" ry="1.5"/>
+      <ellipse cx="84" cy="105" rx="2.1" ry="1.6"/><ellipse cx="96" cy="101" rx="2.8" ry="1.8"/><ellipse cx="108" cy="101" rx="2.8" ry="1.8"/>
+      <ellipse cx="121" cy="103" rx="2.2" ry="1.5"/><ellipse cx="134" cy="104" rx="2.3" ry="1.4"/><ellipse cx="148" cy="103" rx="2.2" ry="1.3"/>
+    </g>
+  </g>
+  <!-- Near legs: articulated knee, hock and small split hooves. -->
+  <path fill="#b9794d" d="M66 112c0 8 1 17 6 24l7 11c1 3 0 7-2 11l-6 13-4 4 7 2 6-8 7-18c3-4 4-8 2-13l-4-10 8-9Z"/>
+  <path fill="#44362c" d="m71 170 6 2-3 6-9-2Z"/>
+  <path fill="#bb7d50" d="M166 118c1 11 4 23 7 32l1 21-3 6 8 1 2-7-1-24 1-23Z"/>
+  <path fill="#44362c" d="m174 171 7 1-2 7-9-1Z"/>
+  <!-- Face and closest ear. -->
+  <path fill="#c88952" d="M197 51c4-7 10-11 17-11s12 4 17 11l10 5c3 1 4 4 1 7-3 5-10 7-17 6l-13-2-9 8-6-12Z"/>
+  <path fill="#f4dfbc" d="M219 58c5 3 13 5 24 2-1 6-9 10-18 9l-12-3Z"/>
+  <path fill="#5c412e" d="M239 55c4 0 6 2 5 4-1 3-4 4-7 3l-2-4Z"/>
+  <path fill="#583925" d="M220 51c2-2 4-2 6 0-1 2-4 3-6 0Z"/>
+  <path fill="none" stroke="#9a6843" stroke-width="1.5" stroke-linecap="round" d="M232 65c3 1 5 0 7-1"/>
+  <path fill="#b67143" d="M206 50c-7 2-19-1-24-6 7-3 18-3 26 2Z"/>
+  <path fill="#edbf88" d="M204 47c-5 1-12 1-17-2 6-1 12-1 17 2Z"/>
+</svg>

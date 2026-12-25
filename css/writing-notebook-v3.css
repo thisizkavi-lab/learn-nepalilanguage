@@ -1,0 +1,357 @@
+/* Writing prompts, v3. A quiet index and one shared writing page.
+   All layout is scoped to the notebook; nothing here affects the writing pad or worksheet. */
+@media screen {
+  body.ed-writing #section-prompts.nw-notebook {
+    --nb-page:#fffefa; --nb-rail:#f4f5f1; --nb-ink:#24303a; --nb-muted:#56636c;
+    --nb-faint:#627078; --nb-line:#d9dedb; --nb-rule:#e4e8e4; --nb-blue:#24579a;
+    --nb-active:#e3ebf2; --nb-hover:#e9ede9; --nb-gold:#9e742b;
+    --nb-pad:clamp(20px,3vw,43px); --nb-font:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    box-sizing:border-box; width:min(100%,77rem); max-width:none;
+    margin:var(--total-header-height,112px) auto 0; padding:clamp(14px,2vw,25px) clamp(12px,2.7vw,36px) 40px;
+    color:var(--nb-ink); font-family:var(--nb-font);
+  }
+  [data-theme="dark"] body.ed-writing #section-prompts.nw-notebook,
+  body.ed-writing[data-theme="dark"] #section-prompts.nw-notebook {
+    --nb-page:#22272a; --nb-rail:#1c2225; --nb-ink:#e6eae8; --nb-muted:#b3bec4;
+    --nb-faint:#a3b0b7; --nb-line:#444d50; --nb-rule:#343f42; --nb-blue:#a3c6ff;
+    --nb-active:#303f4b; --nb-hover:#2b3438; --nb-gold:#d6b06b;
+  }
+  .nw-notebook *, .nw-notebook *::before, .nw-notebook *::after {box-sizing:border-box}
+  #section-prompts.nw-notebook [hidden] {display:none!important}
+  .nw-notebook :is(input,button,summary,select) {font-family:var(--nb-font);color:inherit}
+  .nw-notebook :is(button,select,summary) {cursor:pointer}
+  .nw-notebook :is(button,textarea,input,select,summary,a):focus-visible {
+    outline:2px solid var(--nb-blue);outline-offset:2px;scroll-margin-block:12px;
+  }
+  .nw-notebook .nw-notebook-shell {
+    display:grid;grid-template-columns:clamp(235px,26.5%,307px) minmax(0,1fr);
+    align-items:stretch;min-width:0;border:1px solid var(--nb-line);border-radius:17px;
+    background:var(--nb-page);box-shadow:0 2px 5px #25303707;
+  }
+  .nw-notebook .nw-notebook-library {
+    min-width:0;background:var(--nb-rail);padding:clamp(15px,2vw,24px) 13px 12px;
+    color:var(--nb-ink);border-radius:16px 0 0 16px;border-inline-end:1px solid var(--nb-line);
+    display:flex;flex-direction:column;gap:0;
+  }
+  .nw-notebook .nw-notebook-heading {padding:0 7px 13px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+  .nw-notebook .nw-notebook-heading :is(h1,h2,.prompts-header-title) {font:690 clamp(1.35rem,2.3vw,1.65rem)/1.14 var(--nb-font);letter-spacing:-.046em;color:var(--nb-ink);margin:0}
+  .nw-notebook .nw-notebook-heading p {margin:3px 0 0;color:var(--nb-muted);font-size:.78rem;line-height:1.42}
+  .nw-notebook .nw-notebook-heading .prompts-eyebrow {color:var(--nb-faint);margin:0 0 4px}
+  .nw-notebook .prompts-list-toolbar {display:block;border:0;margin:0}
+  .nw-notebook .prompts-list-views {
+    display:flex;align-items:stretch;gap:2px;padding:3px;border:1px solid var(--nb-rule);
+    border-radius:9px;background:color-mix(in srgb,var(--nb-ink) 4%,var(--nb-rail));
+  }
+  .nw-notebook .prompts-list-views button {
+    border:1px solid transparent;border-radius:6px;flex:1 1 0;min-height:32px;
+    color:var(--nb-muted);font:590 .78rem/1.3 var(--nb-font);background:transparent;padding:4px 3px;
+  }
+  .nw-notebook .prompts-list-views button[aria-pressed="true"] {
+    color:var(--nb-ink);background:var(--nb-page);border-color:var(--nb-line);
+    box-shadow:0 1px 3px #182d3610;font-weight:675;
+  }
+  .nw-notebook #prompts-draft-count {font-size:.7rem;margin-inline-start:3px;color:var(--nb-faint)}
+  .nw-notebook .prompts-filter-bar {display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:11px 2px 1px;border:0}
+  .nw-notebook .prompts-filter-bar label {font-size:.74rem;font-weight:570;margin:0 0 3px;color:var(--nb-muted)}
+  .nw-notebook .prompts-search-container {min-width:0}
+  .nw-notebook .prompts-search-container .search-icon {left:10px;width:15px}
+  .nw-notebook :is(.prompts-search-input,.prompts-category-select) {
+    min-height:36px;height:36px;max-width:100%;border:1px solid var(--nb-line);border-radius:8px;
+    background:var(--nb-page);color:var(--nb-ink);font:470 .81rem/1.3 var(--nb-font);
+    margin:0;padding:5px 10px;
+  }
+  .nw-notebook .prompts-search-input {padding-inline-start:32px}
+  .nw-notebook .prompts-search-input::placeholder {opacity:1;color:var(--nb-faint)}
+  .nw-notebook .prompts-results-heading {min-height:33px;gap:4px;line-height:1.35;margin:0;padding:2px 5px;color:var(--nb-muted)}
+  .nw-notebook .prompts-results-heading :is(p,button), .nw-notebook .prompts-english-toggle {font-size:.72rem;margin:0}
+  .nw-notebook .prompts-results-heading button {min-height:29px}
+  .nw-notebook .prompts-main-container {min-width:0;flex:1}
+  .nw-notebook #prompts-list-container {min-width:0;margin:0;scrollbar-width:thin;scrollbar-color:var(--nb-line) transparent}
+  .nw-notebook .nw-note-row {
+    position:relative;width:100%;min-width:0;display:grid;align-content:center;justify-items:start;
+    gap:3px;min-height:82px;text-align:start;color:var(--nb-ink);border:0;border-radius:8px;
+    background:transparent;box-shadow:none;padding:10px 11px;overflow:hidden;
+  }
+  .nw-notebook .nw-note-row::after {content:"";position:absolute;inset:auto 10px 0;border-bottom:1px solid var(--nb-line)}
+  .nw-notebook .nw-note-row:hover:not(:disabled) {background:var(--nb-hover)}
+  .nw-notebook .nw-note-row[aria-current="true"] {background:var(--nb-active)}
+  .nw-notebook .nw-note-row[aria-current="true"]::after {border-color:transparent}
+  .nw-notebook .nw-note-row:focus-visible {outline-offset:-3px}
+  .nw-notebook .nw-note-kicker {max-width:100%;color:var(--nb-muted);font:570 .69rem/1.45 var(--nb-font);text-align:start}
+  .nw-notebook .nw-note-title {
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    font:600 1rem/1.42 "Nepali Reference","Kohinoor Devanagari",sans-serif;
+    color:var(--nb-ink);letter-spacing:0;min-width:0;overflow-wrap:anywhere;
+  }
+  .nw-notebook .nw-note-preview {
+    display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font:450 .78rem/1.5 var(--nb-font);color:var(--nb-muted)
+  }
+  .nw-notebook .prompts-empty-search {padding:20px 8px}
+  .nw-notebook .prompts-empty-search h2 {margin:0 0 6px;font:640 1rem/1.3 var(--nb-font);letter-spacing:-.02em}
+  .nw-notebook .prompts-empty-search p {font:.84rem/1.5 var(--nb-font);color:var(--nb-muted)}
+  .nw-notebook .prompts-pagination {gap:4px;margin:9px 0 0;padding-top:6px;color:var(--nb-muted);border-top:1px solid var(--nb-line)}
+  .nw-notebook .prompts-pagination button, .nw-notebook .prompts-btn-random {
+    border:0;background:transparent;color:var(--nb-blue);font:590 .75rem/1.35 var(--nb-font);min-height:32px;
+    padding:5px 6px;border-radius:5px;
+  }
+  .nw-notebook #prompts-page-status {color:var(--nb-muted);font:500 .7rem/1.4 var(--nb-font);text-align:center}
+  /* The page is inline rather than a native modal: page scroll and tab order stay natural. */
+  body.ed-writing #section-prompts #prompt-drawer-modal.nw-notebook-page {
+    display:block;position:relative;inset:auto;min-width:0;width:100%;max-width:none;max-height:none;
+    margin:0;padding:0;border:0;border-radius:0 16px 16px 0;
+    background:var(--nb-page);color:var(--nb-ink);box-shadow:none;container:notepage / inline-size;
+  }
+  .nw-notebook .prompt-drawer-content {min-width:0;height:100%;max-height:none;display:flex;flex-direction:column}
+  .nw-notebook .drawer-topline {
+    min-width:0;min-height:51px;align-items:center;justify-content:space-between;gap:8px;padding:6px var(--nb-pad);
+    border-bottom:1px solid var(--nb-rule);background:transparent;
+  }
+  .nw-notebook .drawer-topline h2 {font:600 .77rem/1.4 var(--nb-font);color:var(--nb-muted);margin:0}
+  .nw-notebook #drawer-prompt-num {font:540 .75rem/1.4 var(--nb-font);color:var(--nb-faint);font-variant-numeric:tabular-nums;margin:0}
+  .nw-notebook .nw-notebook-back {border:0;padding:3px;font:600 .8rem/1.35 var(--nb-font);color:var(--nb-blue);background:transparent}
+  .nw-notebook .nw-note-actions {margin-inline-start:auto;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+  .nw-notebook #drawer-save-note {
+    min-height:33px;max-width:100%;border:1px solid var(--nb-line);border-radius:7px;
+    padding:5px 11px;background:var(--nb-page);color:var(--nb-blue);font:620 .78rem/1.3 var(--nb-font);
+  }
+  .nw-notebook #drawer-save-note:hover:not(:disabled) {background:var(--nb-active);border-color:var(--nb-active)}
+  .nw-notebook .nw-note-more {position:relative;color:var(--nb-muted)}
+  .nw-notebook .nw-note-more > summary {list-style:none;display:flex;align-items:center;justify-content:center;min-height:34px;min-width:34px;border-radius:6px;font-size:.78rem;padding:2px 7px}
+  .nw-notebook .nw-note-more > summary::-webkit-details-marker {display:none}
+  .nw-notebook .nw-note-more[open] > summary {background:var(--nb-hover)}
+  .nw-notebook .nw-note-more > :not(summary) {
+    position:absolute;z-index:3;inset:calc(100% + 4px) 0 auto auto;
+    width:max-content;max-width:calc(100vw - 44px);min-width:155px;margin:0;padding:5px;display:grid;gap:1px;
+    border:1px solid var(--nb-line);border-radius:10px;background:var(--nb-page);box-shadow:0 5px 22px #1c32331b;
+  }
+  .nw-notebook .nw-note-more :is(button,a) {text-align:start;justify-content:flex-start;border:0;border-radius:6px;background:transparent;color:var(--nb-ink);min-height:34px;margin:0;padding:5px 9px;font:500 .8rem/1.35 var(--nb-font)}
+  .nw-notebook .drawer-scroll-area {min-width:0;overflow:visible;overscroll-behavior:auto;flex:1}
+  .nw-notebook .drawer-header {padding:clamp(19px,2.6vw,34px) var(--nb-pad) 13px}
+  .nw-notebook .drawer-header .drawer-badge-cat {
+    margin:0 0 9px;color:var(--nb-faint);font:600 .73rem/1.48 var(--nb-font);letter-spacing:.017em;
+  }
+  .nw-notebook .drawer-header .drawer-prompt-nepali {
+    margin:0;max-width:36em;color:var(--nb-ink);overflow-wrap:break-word;text-wrap:pretty;
+    font:600 clamp(1.25rem,1.7vw,1.55rem)/1.54 "Nepali Reference","Kohinoor Devanagari",sans-serif;letter-spacing:0;
+  }
+  .nw-notebook .drawer-header #drawer-toggle-english {display:inline-flex;align-items:center;min-height:28px;margin:2px 0 0;padding:3px 0;font:535 .73rem/1.4 var(--nb-font);color:var(--nb-blue);background:transparent}
+  .nw-notebook .drawer-header .drawer-prompt-english {
+    margin:4px 0 0;max-width:72ch;color:var(--nb-muted);font:430 .9rem/1.58 var(--nb-font);
+  }
+  .nw-notebook .drawer-body.nw-compose {padding:1px var(--nb-pad) 18px;min-width:0}
+  .nw-notebook .nw-compose-toolbar {display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding:7px 0 13px;margin:0}
+  .nw-notebook .nw-compose-toolbar button {
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;
+    border:1px solid var(--nb-rule);border-radius:7px;margin:0;padding:4px 9px;
+    color:var(--nb-muted);background:transparent;font:550 .77rem/1.35 var(--nb-font)
+  }
+  .nw-notebook .nw-compose-toolbar button[aria-expanded="true"] {background:var(--nb-active);border-color:var(--nb-active);color:var(--nb-blue)}
+  .nw-notebook .nw-compose-workspace {display:grid;align-items:start;grid-template-columns:minmax(0,1fr);gap:0}
+  .nw-notebook .nw-compose-workspace:not([data-tool="none"]):has(.nw-compose-drawer:not([hidden])) {
+    grid-template-columns:minmax(0,1fr);gap:14px
+  }
+  .nw-notebook .nw-compose-editor {min-width:0}
+  .nw-notebook .drawer-writing-heading {
+    border-top:1px solid var(--nb-line);margin:0 0 3px;padding-top:14px;
+    font:500 .75rem/1.5 var(--nb-font);color:var(--nb-faint);
+  }
+  .nw-notebook .drawer-writing-heading label {font:640 .84rem/1.4 var(--nb-font);color:var(--nb-ink)}
+  .nw-notebook .nw-compose-editor #drawer-textarea {
+    display:block;width:100%;min-height:clamp(208px,31dvh,320px);padding:5px 1px 2px;margin:0;
+    border:0;border-radius:0;box-shadow:none;resize:vertical;color:var(--nb-ink);
+    font:450 1.09rem/2.03 "Nepali Reference","Kohinoor Devanagari",sans-serif;letter-spacing:0;
+    background-color:transparent;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2.03em - 1px),var(--nb-rule) calc(2.03em - 1px),var(--nb-rule) 2.03em);
+    background-position:0 5px;background-attachment:local;caret-color:var(--nb-blue);scrollbar-width:thin;
+  }
+  .nw-notebook .nw-compose-editor #drawer-textarea::placeholder {color:var(--nb-faint);opacity:1}
+  .nw-notebook .nw-compose-editor #drawer-textarea:focus-visible {outline:2px solid var(--nb-blue);outline-offset:3px;border-radius:2px}
+  .nw-notebook .nw-compose-editor .drawer-symbols {margin:11px 0 0;font:.76rem/1.45 var(--nb-font);color:var(--nb-muted)}
+  .nw-notebook .nw-compose-editor .drawer-symbols summary {min-height:31px;align-content:center;cursor:pointer}
+  .nw-notebook .nw-compose-editor .drawer-writing-note {max-width:72ch;color:var(--nb-faint);font:450 .73rem/1.53 var(--nb-font);margin:3px 0 0}
+  .nw-notebook .nw-compose-drawer:not([hidden]) {
+    background:var(--nb-rail);border:1px solid var(--nb-line);border-radius:10px;
+    padding:12px;min-width:0;max-height:none;grid-row:auto;overflow:visible
+  }
+  .nw-notebook .nw-compose-panel:not([hidden]) {max-height:none;overflow:visible}
+  .nw-notebook .nw-compose-sidehead h4 {font:660 .88rem/1.4 var(--nb-font);letter-spacing:-.018em}
+  .nw-notebook .nw-compose-template, .nw-notebook .nw-compose-plan {max-width:100%;color:var(--nb-ink);background:var(--nb-page)}
+  .nw-notebook .drawer-footer {min-width:0;padding:8px var(--nb-pad);background:transparent;border-top:1px solid var(--nb-rule)}
+  .nw-notebook .drawer-save-row {margin:0;gap:8px;flex-wrap:wrap}
+  .nw-notebook .drawer-save-row .drawer-stat-status {max-width:100%;color:var(--nb-faint);font:.73rem/1.45 var(--nb-font)}
+  .nw-notebook .drawer-stat-status[data-state="error"] {font-weight:650;text-decoration:underline}
+  .nw-notebook .drawer-nav-group {gap:4px}
+  .nw-notebook .drawer-nav-group button {min-height:32px;padding:3px 4px;font:570 .76rem/1.4 var(--nb-font);color:var(--nb-blue)}
+}
+@media screen and (min-width:761px) {
+  .nw-notebook .nw-notebook-back {display:none}
+  .nw-notebook #prompts-list-container {overflow-y:auto;max-height:clamp(250px,calc(100dvh - 445px),610px);overscroll-behavior:auto}
+}
+@media screen {
+  /* Use the editor's available width, not the window width. A third pane at 960px
+     would otherwise leave barely enough room to type. */
+  @container notepage (min-width:710px) {
+    .nw-notebook .nw-compose-workspace:not([data-tool="none"]):has(.nw-compose-drawer:not([hidden])) {
+      grid-template-columns:minmax(0,1fr) minmax(200px,34%);gap:17px
+    }
+    .nw-notebook .nw-compose-panel:not([hidden]) {max-height:330px;overflow-y:auto;scrollbar-width:thin;scroll-margin-block:5px}
+    .nw-notebook .nw-compose-panel[data-panel="sketch"] {max-height:none}
+  }
+  @container notepage (max-width:709px) {
+    .nw-notebook .nw-compose-workspace:not([data-tool="none"]):has(.nw-compose-drawer:not([hidden])) .nw-compose-drawer {grid-row:1}
+    .nw-notebook .nw-compose-paper {max-width:330px;aspect-ratio:4/3}
+  }
+}
+@media screen and (max-width:760px) {
+  body.ed-writing #section-prompts.nw-notebook {--nb-pad:clamp(14px,4.2vw,22px);padding:10px clamp(5px,2vw,12px) 24px;min-height:0}
+  .nw-notebook .nw-notebook-shell {display:block;border-radius:13px}
+  .nw-notebook .nw-notebook-library {border:0;border-radius:12px;padding:17px 11px 12px}
+  body.ed-writing #section-prompts #prompt-drawer-modal.nw-notebook-page {border-radius:12px}
+  #section-prompts.nw-notebook[data-pane="editor"] .nw-notebook-library,
+  body.ed-writing #section-prompts.nw-notebook[data-pane="library"] #prompt-drawer-modal.nw-notebook-page {display:none}
+  .nw-notebook .nw-notebook-heading {padding:0 6px 13px}
+  .nw-notebook .prompts-list-views button {min-height:38px}
+  .nw-notebook :is(.prompts-search-input,.prompts-category-select) {font-size:1rem;min-height:42px}
+  .nw-notebook .nw-note-row {min-height:86px}
+  .nw-notebook .nw-notebook-back, .nw-notebook #drawer-save-note, .nw-notebook .nw-note-more > summary, .nw-notebook .nw-compose-toolbar button {min-height:38px}
+  .nw-notebook .drawer-topline {min-height:51px;gap:5px;padding:5px var(--nb-pad)}
+  .nw-notebook .drawer-header {padding:17px var(--nb-pad) 8px}
+  .nw-notebook .drawer-header .drawer-prompt-nepali {font-size:1.22rem;line-height:1.5}
+  .nw-notebook .drawer-header .drawer-badge-cat {margin:0 0 5px}
+  .nw-notebook .drawer-header .drawer-prompt-english {font-size:.85rem;line-height:1.5}
+  .nw-notebook .drawer-body.nw-compose {padding-bottom:15px}
+  .nw-notebook .nw-compose-toolbar {padding:4px 0 9px;gap:4px}
+  .nw-notebook .nw-compose-editor #drawer-textarea {min-height:clamp(190px,30dvh,270px)}
+  .nw-notebook .nw-compose-workspace[data-tool="sketch"] .nw-compose-drawer {max-height:none}
+  .nw-notebook .drawer-nav-group button,.nw-notebook .prompts-pagination button {min-height:38px}
+}
+@media screen and (max-width:360px) {
+  .nw-notebook .nw-note-actions {gap:2px}
+  .nw-notebook .drawer-topline {padding-inline:10px}
+  .nw-notebook .nw-compose-toolbar button {padding:4px 7px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .nw-notebook *, .nw-notebook *::before, .nw-notebook *::after {scroll-behavior:auto!important;transition:none!important}
+}
+@media screen {
+  body.ed-writing #section-prompts #prompt-drawer-modal.nw-notebook-page:not([open]) {display:none}
+  .nw-notebook .nw-notebook-heading {display:grid;justify-content:start;gap:0}
+  .nw-notebook .nw-notebook-heading .prompts-eyebrow {font:.82rem/1.45 "Nepali Reference","Kohinoor Devanagari",sans-serif;color:var(--nb-muted)}
+  .nw-notebook #drawer-title {font:570 .78rem/1.4 var(--nb-font);color:var(--nb-muted)}
+  .nw-notebook .nw-note-group-title {margin:12px 9px 4px;color:var(--nb-muted);font:640 .73rem/1.4 var(--nb-font)}
+  .nw-notebook .prompts-english-toggle {margin:8px 4px 0;min-height:30px}
+  .nw-notebook #prompts-empty-browse {
+    margin-top:6px;border:0;border-radius:7px;background:var(--nb-active);color:var(--nb-blue);
+    font:620 .8rem/1.35 var(--nb-font);min-height:36px;padding:6px 11px
+  }
+  .nw-notebook .nw-notebook-welcome {
+    min-width:0;min-height:280px;padding:var(--nb-pad);display:grid;place-content:center;justify-items:center;
+    border-radius:0 16px 16px 0;background:var(--nb-page);color:var(--nb-muted);
+  }
+  .nw-notebook .nw-notebook-welcome p {
+    margin:0;max-width:25ch;text-align:center;font:520 1.04rem/1.58 var(--nb-font);text-wrap:balance
+  }
+  .nw-notebook .nw-notebook-welcome::before {
+    content:"";display:block;margin:0 0 13px;width:29px;height:34px;border:1.5px solid var(--nb-faint);
+    border-radius:3px 5px 5px 3px;background:linear-gradient(90deg,transparent 4px,var(--nb-line) 4px,var(--nb-line) 5.5px,transparent 5.5px);
+    box-shadow:inset 0 -4px var(--nb-rule);
+  }
+}
+@media screen and (max-width:760px) {
+  #section-prompts.nw-notebook[data-pane="library"] .nw-notebook-welcome {display:none}
+}
+@media print {
+  /* Print explicitly selected content, never the library, hidden tools or other writing sections. */
+  body.ed-writing[data-writing-mode="prompts"].nw-note-selected > :not(#section-prompts) {display:none!important}
+  body.ed-writing[data-writing-mode="prompts"].nw-note-selected #section-prompts,
+  body.ed-writing.nw-note-selected .nw-notebook .nw-notebook-shell {display:block!important;max-width:none;margin:0!important;padding:0!important}
+  body.ed-writing.nw-note-selected .nw-notebook :is(.nw-notebook-library,.nw-notebook-welcome,.drawer-topline,.drawer-footer,.nw-compose-toolbar,.nw-compose-drawer,.drawer-writing-heading,.drawer-writing-note,.drawer-symbols,.drawer-textarea) {display:none!important}
+  body.ed-writing.nw-note-selected .nw-notebook #prompt-drawer-modal[open] {
+    display:block!important;position:static!important;max-width:none;max-height:none;width:100%;margin:0;padding:0;
+    overflow:visible;border:0;box-shadow:none;background:#fff;color:#172421;
+  }
+  .nw-notebook .nw-notebook-page:not([open]) {display:none!important}
+  body.ed-writing.nw-note-selected .nw-notebook :is(.drawer-header,.drawer-body,.prompt-drawer-content,.drawer-scroll-area) {
+    position:static!important;display:block;max-height:none;overflow:visible;margin:0;padding:0;border:0;
+  }
+  .nw-notebook .drawer-badge-cat {font:10pt/1.5 sans-serif;color:#374342;margin:0 0 2mm}
+  .nw-notebook .drawer-prompt-nepali {font:600 16pt/1.5 "Nepali Reference","Kohinoor Devanagari",sans-serif;margin:0 0 2mm;break-after:avoid}
+  .nw-notebook .drawer-prompt-english {font:11pt/1.5 sans-serif;color:#374342;margin:0 0 5mm;break-after:avoid}
+  .nw-notebook .drawer-print-response {border-top:.7pt solid #b6bdb9;padding:5mm 0 0;margin:2mm 0 0;font:12pt/1.8 "Nepali Reference","Kohinoor Devanagari",sans-serif}
+}
+@media screen {
+  /* Rows retain their legacy IDs for saved links, not the old catalog's three-column layout. */
+  .nw-notebook #prompts-list-container .prompt-card {display:block;width:100%;min-width:0;min-height:0;padding:0;margin:0;border:0}
+  .nw-notebook #prompts-list-container .prompt-card>.nw-note-row {display:grid;align-items:start;justify-content:stretch;justify-items:stretch;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;text-align:start}
+  .nw-notebook .nw-note-state {display:inline-block;font-size:.67rem;color:var(--nb-blue);margin-inline-start:6px}
+  .nw-notebook .nw-note-state[hidden] {display:none}
+  .writing-hide-english .nw-notebook .nw-note-preview.prompt-english-help {display:none}
+  .nw-notebook .nw-note-reading {font:470 1.02rem/1.85 "Nepali Reference","Kohinoor Devanagari",sans-serif;color:var(--nb-ink);overflow-wrap:anywhere;padding-block:6px;min-height:100px}
+  @container notepage (min-width:595px) {
+    .nw-notebook .nw-compose-workspace:not([data-tool="none"]):has(.nw-compose-drawer:not([hidden])) {
+      grid-template-columns:minmax(0,1fr) minmax(190px,35%);gap:13px
+    }
+    .nw-notebook .nw-compose-workspace .nw-compose-drawer:not([hidden]) {grid-column:2;grid-row:1}
+    .nw-notebook .nw-compose-workspace .nw-compose-editor {grid-column:1;grid-row:1}
+    .nw-notebook .nw-compose-panel:not([hidden]) {max-height:320px;overflow-y:auto;scrollbar-width:thin}
+    .nw-notebook .nw-compose-panel[data-panel="sketch"] {max-height:none}
+  }
+  @container notepage (max-width:594px) {
+    .nw-notebook .nw-compose-workspace:not([data-tool="none"]):has(.nw-compose-drawer:not([hidden])) .nw-compose-drawer {grid-column:1;grid-row:2}
+    .nw-notebook .nw-compose-workspace .nw-compose-editor {grid-row:1}
+    .nw-notebook .nw-compose-workspace:not([data-tool="none"]) .nw-compose-editor #drawer-textarea {min-height:155px}
+  }
+}
+@media screen {
+  /* Outrank the removed modal's ID-scoped mobile height cap. No footer floating on top of a tool. */
+  #section-prompts.nw-notebook #prompt-drawer-modal .prompt-drawer-content {height:auto;min-height:100%;max-height:none}
+  .nw-notebook .nw-compose-toolbar button[data-tool] {
+    --icon:none; background:transparent;border-color:transparent;border-radius:6px;
+    padding-inline:8px;color:var(--nb-muted);font:550 .77rem/1.35 var(--nb-font);
+  }
+  .nw-notebook .nw-compose-toolbar button[data-tool]:first-child {margin-inline-start:-7px}
+  .nw-notebook .nw-compose-toolbar button[data-tool]::before {
+    content:"";display:block;width:14px;height:14px;flex:none;background:currentColor;
+    -webkit-mask:var(--icon) center / contain no-repeat;mask:var(--icon) center / contain no-repeat;
+  }
+  .nw-notebook button[data-tool="outline"] {--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M7.5 5h9m-9 5h9m-9 5h9m-13-10h.1m-.1 5h.1m-.1 5h.1'/%3E%3C/svg%3E")!important}
+  .nw-notebook button[data-tool="lexicon"] {--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5.4C7.1 3 4.5 3.4 2.6 3.8v11.4c2.5-.6 5.1-.1 7.4 1.5 2.3-1.6 4.9-2.1 7.4-1.5V3.8C15.5 3.4 12.9 3 10 5.4Zm0 0v11.3'/%3E%3C/svg%3E")!important}
+  .nw-notebook button[data-tool="sketch"] {--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12.6 9.4-9.4a1.1 1.1 0 0 1 1.6 0l1.8 1.8a1.1 1.1 0 0 1 0 1.6L7.4 16l-4.6 1.2L4 12.6Zm7.7-7.7 3.4 3.4'/%3E%3C/svg%3E")!important}
+  .nw-notebook button[data-tool="preview"] {--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M1.7 10s3.1-5.6 8.3-5.6 8.3 5.6 8.3 5.6-3.1 5.6-8.3 5.6-8.3-5.6-8.3-5.6Z'/%3E%3Ccircle cx='10' cy='10' r='2.1'/%3E%3C/svg%3E")!important}
+  .nw-notebook .nw-compose-toolbar button[data-tool]:hover:not(:disabled) {background:var(--nb-hover);color:var(--nb-ink)}
+  .nw-notebook .nw-compose-toolbar button[data-tool][aria-expanded="true"] {background:var(--nb-active);color:var(--nb-blue)}
+  @container notepage (max-width:594px) {
+    .nw-notebook .nw-compose-panel[data-panel="lexicon"]:not([hidden]) {max-height:310px;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:auto}
+  }
+}
+@media screen and (max-width:359px) {
+  .nw-notebook .nw-compose-toolbar {column-gap:0}
+  .nw-notebook .nw-compose-toolbar button[data-tool] {padding-inline:4px;gap:3px}
+  .nw-notebook .nw-compose-toolbar button[data-tool]:first-child {margin-inline-start:-3px}
+}
+@media screen {
+  .nw-notebook .prompts-list-views button {white-space:nowrap; min-width:0}
+  .nw-notebook .prompts-list-views button:last-child {flex-grow:1.18}
+}
+@media print {
+  /* A closed editor prints only visible catalog rows. Draft and plan previews
+     are intentionally excluded from the public-facing prompt list. */
+  body.ed-writing[data-writing-mode="prompts"]:not(.nw-note-selected) > :not(#section-prompts) {display:none!important}
+  body.ed-writing[data-writing-mode="prompts"]:not(.nw-note-selected) :is(#section-prompts,.nw-notebook-shell,.nw-notebook-library,.prompts-main-container,#prompts-list-container) {
+    display:block!important;max-height:none!important;overflow:visible!important;
+    padding:0!important;margin:0!important;border:0!important;background:white;color:#172421;
+  }
+  body.ed-writing[data-writing-mode="prompts"]:not(.nw-note-selected) .nw-notebook :is(.nw-notebook-page,.nw-notebook-welcome,.prompts-list-views,.prompts-results-heading,.prompts-filter-bar,.prompts-english-toggle,.prompts-pagination,.nw-note-preview:not(.prompt-english-help),.nw-note-state,#prompts-empty-browse) {display:none!important}
+  body.ed-writing[data-writing-mode="prompts"]:not(.nw-note-selected) .nw-notebook .nw-note-row.prompt-btn-write {
+    display:block!important;text-align:start;width:100%;padding:2.5mm 0;border:0;background:white;color:#172421;
+  }
+  .nw-notebook .nw-notebook-library .prompt-card {display:block;border:0;border-bottom:.6pt solid #c7cecb;padding:0;break-inside:avoid}
+  .nw-notebook .nw-notebook-library .nw-note-group-title {break-after:avoid;margin:4mm 0 2mm;font:600 11pt/1.45 sans-serif}
+  .nw-notebook .nw-notebook-library .nw-note-kicker {font:9pt/1.45 sans-serif;color:#4f5653;display:block}
+  .nw-notebook .nw-notebook-library .nw-note-title {font:500 12pt/1.6 "Nepali Reference","Kohinoor Devanagari",sans-serif;display:block}
+  .nw-notebook .nw-notebook-library .prompt-english-help {font:10pt/1.5 sans-serif;color:#3f4943;display:block}
+  .writing-hide-english .nw-notebook .nw-notebook-library .prompt-english-help,.nw-notebook .nw-notebook-library.writing-hide-english .prompt-english-help {display:none}
+}
+/* The selected note already owns Print in its More menu. Keep catalog printing
+   available when there is no selected note, without duplicating the command. */
+@media screen {body.ed-writing[data-writing-mode="prompts"].nw-note-selected #print-btn {display:none!important}}

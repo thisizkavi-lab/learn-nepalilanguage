@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">A share or portion</title><desc id="d">One quarter of a round pie is pulled away so the share is visible.</desc>
+<path fill="#f7f2e7" d="M34 115c-4-30 17-66 55-78 28-9 56 0 85-8 31-9 62-4 79 20 20 28 12 68-12 96-24 28-65 33-103 34-45 1-96-12-104-64Z"/>
+<ellipse cx="153" cy="170" rx="100" ry="5" fill="#e3deca"/>
+<ellipse cx="148" cy="135" rx="103" ry="33" fill="#99afa5"/><ellipse cx="148" cy="131" rx="103" ry="34" fill="#ced9c9"/><ellipse cx="148" cy="130" rx="91" ry="26" fill="#acc4b8"/>
+<path d="M145 101l59-31v29c-12-6-23-12-31-15l-28 17 38 32v16c-15 8-33 14-56 13-37-1-65-13-67-36V98Z" fill="#b77346"/>
+<path d="M145 96 207 65v16l-62 31Z" fill="#cb8c52"/>
+<path d="M145 96l36 37v18l-36-38Z" fill="#985d3e"/>
+<path d="M145 96l62-31c-14-15-36-21-62-21-46 0-86 22-86 51 0 30 38 51 82 51 15 0 28-3 42-10Z" fill="#d9a361"/>
+<path d="M144 95l53-29c-13-11-31-16-54-16-40 0-76 18-76 44 0 25 32 44 73 44 12 0 23-2 33-6Z" fill="#e8ba78"/>
+<g fill="none" stroke="#c18a50" stroke-width="3" stroke-linecap="round"><path d="m80 90 10-11m2 25 13-13m9-18 8-10m-1 58 12-12m9-32 8-9m-50 54 4-4"/></g>
+<path d="M171 102l56-29c12 9 19 20 19 30v13c-2 15-13 26-34 34l-41-35Z" fill="#9c603f"/>
+<path d="M171 102l56-29c12 9 19 20 19 31-1 13-13 26-34 34Z" fill="#e8ba78"/>
+<path d="M171 102l41 36v12l-41-35Z" fill="#c98c55"/><path d="m171 104 41 34v4l-41-34Z" fill="#e7bc78"/><path d="m213 136c18-7 28-16 31-27" stroke="#d29b5e" stroke-width="4" fill="none"/>
+<path d="m210 110 11-12m-6 23 7-8" fill="none" stroke="#c18a50" stroke-width="3" stroke-linecap="round"/>
+</svg>

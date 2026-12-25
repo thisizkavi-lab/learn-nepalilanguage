@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d"><title id="t">Arrow</title><desc id="d">One arrow in profile, with a metal point and a feathered tail.</desc><path fill="#f6f1e7" d="M41 109c-2-39 25-64 64-69 34-4 47 2 80-4 25-4 53 3 66 26 14 24 2 67-26 89-25 21-49 25-90 25-56 1-88-15-94-67Z"/><path fill="#e5dec9" d="M40 176c28-7 62-4 107-5 45 0 81-2 111-2-29 11-164 16-218 7Z"/><g transform="rotate(-18 150 109)">
+<path d="m57 103 136-1 19 3-19 4-136-1Z" fill="#956d44"/>
+<path d="m60 106 134-2" stroke="#bd9768" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M99 104 82 88 54 87l12 12-15 1 11 9Z" fill="#b56c4a"/>
+<path d="m64 108-15 13 30 1 21-14Z" fill="#cc8c5a"/>
+<path d="m70 99 15 6m-16 11 16-7" stroke="#8e5b44" stroke-linecap="round" stroke-width="1.9"/>
+<path d="m190 96 18-1-5-9 44 18-42 18 4-10-19-2Z" fill="#687b7c"/>
+<path d="m192 105 52-1-38 13 3-6-17-2Z" fill="#455b5c"/>
+<g fill="none" stroke="#dfc093" stroke-width="2.2"><path d="m96 101-1 9m4-9-1 9m4-9-1 9m91-11 1 13m3-14 1 14"/></g></g></svg>

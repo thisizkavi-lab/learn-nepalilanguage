@@ -194,6 +194,8 @@ try{
     await title.waitFor({state:'attached',timeout:30000})
     assert((await title.evaluate(el=>getComputedStyle(el).fontFamily)).includes('Yatra One'))
     await page.goto(base+'practice.html',{waitUntil:'domcontentloaded'})
+    await page.locator('#nw-picker-body .nw-letter').first().waitFor({state:'visible',timeout:30000})
+    await page.locator('#nw-sheet-toggle').click()
     const character=page.locator('.char-btn').first()
     await character.waitFor({state:'visible',timeout:30000})
     const pickerFont=await character.evaluate(el=>({family:getComputedStyle(el).fontFamily,weight:getComputedStyle(el).fontWeight}))

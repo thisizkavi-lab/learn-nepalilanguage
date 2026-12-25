@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Flowerpot</title><desc id="d">A broad terracotta pot with a young flowering plant and visible soil.</desc>
+<path fill="#f7f2e7" d="M34 115c-4-30 17-66 55-78 28-9 56 0 85-8 31-9 62-4 79 20 20 28 12 68-12 96-24 28-65 33-103 34-45 1-96-12-104-64Z"/>
+<ellipse cx="148" cy="177" rx="87" ry="5" fill="#e3deca"/>
+<g stroke-linecap="round" fill="none"><path d="M148 104c-2-17 3-39 14-59m-13 40c-11-11-23-17-37-19m38 9c13-8 25-12 38-13" stroke="#5a7452" stroke-width="4"/></g>
+<path d="M143 81c-9-18-17-24-38-24 4 16 18 24 38 24Z" fill="#80946b"/>
+<path d="M153 76c9-17 22-27 44-25-3 16-21 27-44 25Z" fill="#658965"/>
+<path d="M154 61c-12-11-16-23-13-34 14 7 20 20 13 34Z" fill="#8d9f72"/>
+<g fill="#d89165"><ellipse cx="165" cy="31" rx="6" ry="10"/><ellipse cx="175" cy="39" rx="10" ry="6" transform="rotate(-16 175 39)"/><ellipse cx="171" cy="48" rx="6" ry="9" transform="rotate(-29 171 48)"/><ellipse cx="159" cy="47" rx="6" ry="9" transform="rotate(30 159 47)"/><ellipse cx="154" cy="37" rx="9" ry="6" transform="rotate(17 154 37)"/></g><circle cx="165" cy="39" r="6.3" fill="#deb65b"/>
+<path d="M90 102h121l-13 54c-2 11-8 16-20 18-19 3-37 3-54-1-12-2-16-6-19-17Z" fill="#bc7653"/>
+<path d="M94 105h23l10 52c2 7 6 13 13 17-20-1-32-5-35-17Z" fill="#d2966c"/>
+<path d="M200 109h10l-12 48c-3 10-8 14-20 16 6-4 10-10 12-18Z" fill="#9f6249"/>
+<path d="M82 96q67-14 136 0l-1 14c0 5-30 9-67 9-39 0-66-4-67-9Z" fill="#ab664a"/>
+<ellipse cx="150" cy="96" rx="68" ry="12" fill="#dc9c70"/><ellipse cx="150" cy="95" rx="58" ry="7.8" fill="#725741"/>
+<path d="M146 96q-1-6 1-12l5-1q-2 8-1 13Z" fill="#6d8059"/>
+<path d="M86 104q54 10 124 2m-98 19 4 18" fill="none" stroke="#d69a72" stroke-width="2.3" stroke-linecap="round"/>
+</svg>

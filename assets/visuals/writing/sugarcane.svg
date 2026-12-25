@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d"><title id="t">Sugarcane</title><desc id="d">Segmented sugarcane stems with blade-shaped leaves and a pair of cut cane pieces.</desc>
+<path fill="#f7f2e7" d="M42 113C37 78 54 54 83 44C112 33 133 44 158 30C186 16 222 23 245 48C265 70 268 100 250 127C228 161 200 177 151 179C99 181 50 162 42 113Z"/>
+<path fill="#e3deca" d="M43 171q48-7 96-4c51 4 74-3 117 1-29 10-63 11-109 11-44-1-83-2-104-8Z"/>
+<!-- Long bending blades rather than bamboo's small branching leaves. -->
+<path fill="#78936d" d="M150 74c-7-25-17-38-33-57 21 12 36 31 41 49Zm6-2c2-31 8-50 23-62-11 23-8 41-15 65Z"/>
+<path fill="#8eab70" d="M156 65c21-24 40-32 65-34-19 7-43 24-62 41Z"/>
+<path fill="#5f8561" d="M165 72c31-17 53-9 76 2-25-5-47-5-72 7Z"/><path fill="#91a56b" d="M154 69c-28-17-44-13-62-7 13-15 36-21 63 0Z"/>
+<path fill="#7d8b58" d="M130 95c-15-30-48-40-69-33 18-18 52-12 75 27Z"/><path fill="#9aaf77" d="M133 97c-2-22-9-41-26-55 23 7 34 30 33 50Z"/>
+<g transform="rotate(19 150 111)"><path fill="#98785c" d="M143 61q6-3 13 0l-1 109q-5 5-13 0Z"/><path fill="#bfaa73" d="M147 61l5 0-1 108-5 0Z"/><g fill="none" stroke="#d2bf8c" stroke-width="3"><path d="M141 80q8 4 16 0m-16 25q7 4 15 0m-16 26q8 5 16 0m-16 24q8 4 16 0"/></g><g fill="none" stroke="#7f7353" stroke-width="1.6"><path d="M142 84q7 3 15-1m-15 26q7 3 14-1m-15 27q8 3 15-1"/></g></g>
+<g transform="rotate(32 127 133)"><path fill="#af845d" d="M120 84q6-3 12 0v91q-6 4-12 0Z"/><path fill="#c6a76d" d="M123 85l5-1-1 92-4 0Z"/><path d="M119 98q7 3 14 0m-14 23q7 3 14 0m-14 23q7 3 14 0m-14 20q7 3 14 0" stroke="#d9c68d" stroke-width="3" fill="none"/></g>
+<path fill="#a88b5d" d="m152 157 58-23c6 1 10 7 8 13l-59 25Z"/><ellipse cx="156" cy="165" rx="6" ry="9" transform="rotate(-22 156 165)" fill="#e7d59f"/><path d="m179 148 5 14m19-23 5 13" stroke="#d1bc80" stroke-width="3" fill="none"/>
+<path fill="#bc9465" d="m178 168 43-12c5 0 9 6 7 12l-44 12Z"/><ellipse cx="181" cy="174" rx="6" ry="8" transform="rotate(-24 181 174)" fill="#f0dba5"/><path d="m207 160 3 14" stroke="#d8c182" stroke-width="3"/>
+</svg>

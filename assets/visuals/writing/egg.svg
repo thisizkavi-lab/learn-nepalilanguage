@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d"><title id="t">Egg</title><desc id="d">A speckled brown egg nestles in a shallow bed of straw.</desc>
+<path fill="#f7f2e7" d="M47 100C40 65 66 36 109 34C140 33 161 20 188 28C232 34 258 53 256 99C255 145 223 169 183 172C138 176 96 180 67 155C56 145 50 124 47 100Z"/>
+<path fill="#e3deca" d="M43 171q48-7 96-4c51 4 74-3 117 1-29 10-63 11-109 11-44-1-83-2-104-8Z"/>
+<!-- Strands cross at different depths, leaving the silhouette of the egg clear. -->
+<path fill="#c8a36d" d="M53 149c24 10 50 12 87 8 44-5 68-11 106-23-22 26-67 43-111 46-27 1-58-8-82-31Z"/>
+<g fill="none" stroke-linecap="round"><path stroke="#b89158" stroke-width="4" d="M53 145q46 29 98 20m11-1q45-16 78-34m-58 32 58-18M70 150l-13-16"/><path stroke="#ddbf84" stroke-width="4" d="M78 146q44 23 83 11m27-5 33-17m-10 16 37-9"/></g>
+<path fill="#d8ab78" d="M148 41c18-3 40 29 45 62 4 24-1 41-16 51-11 8-29 9-43 3-19-8-26-29-23-51 3-27 20-61 37-65Z"/>
+<path fill="#eac490" d="M148 41c14-2 29 15 34 34 7 28 1 53-21 63-18 8-36 4-47-5-8-25 4-62 18-80 6-7 11-11 16-12Z"/>
+<path fill="#f0d2a6" d="M141 54c-7 8-16 23-18 36-1 7 3 9 7 3 5-11 11-18 16-26 4-9 2-15-5-13Z"/>
+<g fill="#bd8f64"><circle cx="145" cy="96" r="1.5"/><circle cx="179" cy="110" r="1.4"/><circle cx="135" cy="115" r="1"/><circle cx="150" cy="142" r="1.4"/><circle cx="167" cy="119" r="1"/><circle cx="151" cy="65" r=".9"/><circle cx="122" cy="127" r="1.4"/></g>
+<g fill="none" stroke-linecap="round"><path stroke="#ae8551" stroke-width="3.8" d="M65 151q48 31 109 16 34-8 51-20m-117 24-29-6m67 10 41-9"/><path stroke="#dec38c" stroke-width="3.8" d="M89 151q34 20 71 14m-35 9 34-2m6-9 56-18M74 158l-19-6"/></g>
+</svg>

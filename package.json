@@ -33,7 +33,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "build:writing": "node scripts/build-writing.mjs",
+    "test:writing": "node scripts/test-writing-workspace.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.12.4",

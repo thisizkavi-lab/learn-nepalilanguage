@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Mirror</title><desc id="d">An oval hand mirror with a warm carved wooden handle and a pale blue reflection.</desc>
+<path fill="#f7f2e7" d="M39 107C37 73 63 44 100 36c35-8 67-16 104-5 32 10 55 37 54 72-2 39-33 63-77 71-44 8-96 8-123-17-12-12-18-31-19-50Z"/>
+<ellipse cx="153" cy="185" rx="75" ry="5" fill="#e3deca"/>
+<g transform="rotate(22 150 104)">
+ <path d="M141 113c-1 8-7 13-7 19 0 4 3 7 7 9l-2 32c-1 8 3 14 11 14s12-6 11-14l-2-32c5-2 7-5 7-9 0-6-6-11-7-19Z" fill="#9c633f"/>
+ <path d="M145 135h6l2 44c0 3-2 5-4 5-4 0-5-3-5-7Z" fill="#c38c57"/>
+ <path d="M138 139q12 6 24 0m-21 11q9 3 18 0" fill="none" stroke="#754d35" stroke-width="2.5"/>
+ <ellipse cx="150" cy="79" rx="49" ry="61" fill="#a56b46"/>
+ <ellipse cx="148" cy="76" rx="47" ry="58" fill="#ce9a63"/>
+ <ellipse cx="148" cy="76" rx="40" ry="50" fill="#b6cfd1" stroke="#805e48" stroke-width="3"/>
+ <path d="M125 54c6-13 16-18 26-19l-34 49c-1-10 1-20 8-30Zm34-18q4 1 8 4l-42 59q-4-5-5-8Z" fill="#edf5ee"/>
+ <path d="M118 101c14 14 35 14 49 0 11-10 16-26 14-39 7 23-6 53-23 59-15 6-31-1-40-20Z" fill="#8eb3b8"/>
+ <ellipse cx="148" cy="75" rx="44.5" ry="55" fill="none" stroke="#e6c38f" stroke-width="2"/>
+</g>
+</svg>

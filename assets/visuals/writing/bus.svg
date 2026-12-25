@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Bus</title><desc id="d">A teal passenger bus has a row of windows, a double door and two wheels.</desc>
+<path fill="#f7f2e7" d="M37 118c-7-29 7-59 36-72 27-13 46-8 69-16 34-13 73-14 97 7 23 21 26 60 11 89-19 37-58 50-105 51-40 0-95-7-108-59Z"/>
+<path d="M25 166c56-4 150-6 245-4-8 8-75 12-151 12-47 0-75-3-94-8Z" fill="#dcdcc9"/>
+<path d="M44 75c0-13 12-21 26-21l150-3c12 0 22 7 27 22l9 44v27c0 9-6 13-15 13l-181 4c-11 0-18-6-18-15Z" fill="#417d7d"/>
+<path d="m44 77 177-4-2-18-148 3c-15 0-24 6-27 19Z" fill="#548f86"/>
+<path d="m218 53 7-2c11 2 19 9 22 22l9 44-5 30-29 4Z" fill="#376567"/>
+<path d="M218 60c11 0 18 5 22 15l7 31-23 2Z" fill="#c0d5cf"/>
+<path d="m222 63 6 0 9 42-7 1Z" fill="#dfebe1"/>
+<g fill="#c3d6d1"><path d="m54 79 26-.7v27l-27 .7Z"/><path d="m86 78 27-.6v27l-27 .7Z"/><path d="m119 77.4 27-.6v27l-27 .7Z"/><path d="m152 76.7 26-.6v27l-26 .7Z"/></g>
+<g fill="#819fa0"><path d="m55 101 24-.6v5l-25 .6Z"/><path d="m86 99.8 27-.6v5l-27 .6Z"/><path d="m120 99 26-.6v5l-27 .6Z"/><path d="m152 98.7 26-.6v5l-26 .7Z"/></g>
+<path d="m43 117 139-3v9l-139 3Zm177-4 33-1 1 8-34 1Z" fill="#dfab5c"/>
+<path d="m184 75 29-.5 4 74-33 1Z" fill="#284e54"/><g fill="#b5cdca"><path d="m188 79 8-.2.6 46-8 .2Z"/><path d="m200 78.8 9-.2 2.4 46-10.8.3Z"/></g><path d="m186 146 28-.5" stroke="#b8c1ad" stroke-width="3"/>
+<path d="M43 140h11v5H43Zm190-19 16-.6 1 5-17 1Z" fill="#efd38b"/>
+<path d="m226 140 27-.8" stroke="#223e45" stroke-width="4" stroke-linecap="round"/>
+<g fill="#324346"><circle cx="81" cy="155" r="16"/><circle cx="220" cy="151" r="15"/></g><g fill="#929c91"><circle cx="81" cy="155" r="7.8"/><circle cx="220" cy="151" r="7.2"/></g>
+<path d="m62 69 146-3" stroke="#a7b9a7" stroke-width="2" stroke-linecap="round"/>
+</svg>

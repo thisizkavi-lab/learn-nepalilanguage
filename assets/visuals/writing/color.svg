@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Color</title><desc id="d">Five distinct pools of paint sit on a wooden artist’s palette beside a paintbrush.</desc>
+<path fill="#f7f2e7" d="M37 118c-7-29 7-59 36-72 27-13 46-8 69-16 34-13 73-14 97 7 23 21 26 60 11 89-19 37-58 50-105 51-40 0-95-7-108-59Z"/>
+<ellipse cx="150" cy="166" rx="88" ry="7" fill="#dfd9c3"/>
+<path fill="#b78755" fill-rule="evenodd" d="M71 125c-10-35 16-69 58-81 33-9 66 2 77 18 7 11 1 22-13 25-14 4-22 9-17 17 3 5 14 4 22 8 13 6 12 21-3 34-15 13-42 22-66 17-32-6-50-17-58-38Zm92 12a9 8 0 1 0 18 0 9 8 0 1 0-18 0Z"/>
+<path fill="#dab77d" fill-rule="evenodd" d="M69 121c-9-34 18-66 59-78 33-9 64 1 75 16 7 10 1 21-14 26-15 5-21 11-16 20 4 8 17 6 24 10 10 5 9 17-5 29-15 13-40 20-63 15-32-5-53-17-60-38Zm91 15a10 9 0 1 0 20 0 10 9 0 1 0-20 0Z"/>
+<path d="M88 88c3-9 15-12 23-7 8 6 1 16-9 18-8 1-16-2-14-11Z" fill="#c8664d"/><path d="M119 69c7-7 15-6 22-2 5 5 2 10-4 13-10 5-24 0-18-11Z" fill="#eac35a"/><path d="M155 65c4-6 16-8 22-3 6 6 1 11-7 14-9 4-19 0-15-11Z" fill="#79996b"/><path d="M82 117c1-8 8-13 17-11 9 2 10 9 3 16-9 7-18 5-20-5Z" fill="#4a879a"/><path d="M105 139c3-8 12-11 20-6 8 4 6 11-3 15-9 4-19 0-17-9Z" fill="#877792"/>
+<!-- Tapered brush laid across the palette, ferrule and dark wet bristles -->
+<path d="M116 125 224 44c5-4 9-1 5 3l-105 87Z" fill="#6b5746"/><path d="m120 124 17-12 5 6-16 13Z" fill="#a5b5af"/><path d="m122 124 5 7c-5 10-15 11-24 12 7-4 7-14 19-19Z" fill="#4f6e79"/><path d="M105 142q5-9 13-13" stroke="#86a9ac" fill="none" stroke-width="2"/>
+</svg>

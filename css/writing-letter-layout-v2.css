@@ -1,0 +1,340 @@
+/* Local Writing lesson only. Load after writing-workspace.css. No print overrides.
+   All pad layers retain the same square viewBox/transforms and pointer geometry. */
+@media screen {
+  body.ed-writing #section-characters > .nw-shell {
+    width:min(100%,82rem); padding:18px clamp(12px,2.2vw,32px) 36px;
+    grid-template-columns:minmax(0,1fr) clamp(180px,18.6vw,238px);gap:clamp(12px,1.5vw,21px);
+  }
+  body.ed-writing #stroke-studio-host.nw-main {
+    display:block; min-width:0; padding:clamp(16px,2.1vw,30px);
+    border-color:var(--nw-line); border-radius:16px;
+  }
+  #stroke-studio-host .nw-lesson-spread {
+    display:grid;grid-template-columns:minmax(140px,.64fr) minmax(0,1.6fr);
+    gap:clamp(12px,2.5vw,40px);align-items:start;
+  }
+  #stroke-studio-host .nw-letter-intro {padding:0;gap:10px;align-content:start}
+  #stroke-studio-host .nw-lesson-kicker {font-size:.68rem;line-height:1.35;letter-spacing:.085em;font-weight:650;color:var(--nw-muted)}
+  body.ed-writing #stroke-studio-host .nw-title {display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;justify-content:flex-start;min-width:0}
+  body.ed-writing #stroke-studio-host .nw-title #stroke-char-title {
+    color:var(--nw-ink);font-size:clamp(3.4rem,5.9vw,5.25rem);line-height:1.22;
+    overflow-wrap:anywhere;min-width:0;max-width:100%;
+  }
+  body.ed-writing #stroke-studio-host .nw-title > div {display:grid;gap:1px;align-self:center}
+  body.ed-writing #stroke-studio-host .nw-title strong {font-size:.94rem;line-height:1.36}
+  body.ed-writing #stroke-studio-host .nw-title small {font-size:.73rem;line-height:1.4}
+  #stroke-studio-host .nw-word-example {margin-top:4px;gap:1px}
+  #stroke-studio-host .nw-example-picture {
+    width:min(100%,210px);aspect-ratio:10/7;background:transparent;
+    margin:0 0 4px;overflow:visible;border-radius:0;
+  }
+  #stroke-studio-host .nw-example-picture img {padding:0;object-fit:contain}
+  #stroke-studio-host #nw-example-word {font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.45}
+  #stroke-studio-host #nw-example-reading {font-size:.81rem;line-height:1.4}
+  /* The worksheet below has its own explicit print action; avoid a competing CTA. */
+  #stroke-studio-host .nw-letter-intro #nw-print-letter {display:none}
+  #stroke-studio-host .nw-lesson-drawing {width:min(100%,clamp(22rem,44vw,29rem));justify-self:center;display:grid;justify-items:stretch;gap:0}
+  #stroke-studio-host .nw-hand-heading {min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-toolbar[aria-label="Drawing mode"] {
+    flex:none;display:inline-grid;grid-template-columns:repeat(3,1fr);width:auto;margin:0;
+    border:1px solid var(--nw-line);border-radius:10px;padding:2px;gap:0;background:var(--nw-soft);
+  }
+  body.ed-writing #stroke-studio-host .nw-hand-heading .nw-toolbar button {
+    margin:0;padding:5px 9px;min-height:33px;border-radius:7px;font-size:.78rem;line-height:1.35;
+  }
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-paper {
+    box-sizing:border-box;inline-size:100%;max-inline-size:none;aspect-ratio:1;block-size:auto;
+    margin:10px 0 0;border:1px solid #cbd1ca;border-radius:7px;background:#fdfbf5;background-image:none;
+  }
+  #stroke-studio-host .nw-lesson-drawing #nw-step-strip:not([hidden]) {
+    display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:flex-start;max-width:100%;margin:10px 0 0;
+  }
+  #stroke-studio-host .nw-lesson-drawing #nw-step-strip button {
+    box-sizing:border-box;flex:0 0 40px;width:40px;min-width:0;height:40px;min-height:40px;
+    padding:1px;position:relative;display:grid;place-items:center;gap:0;
+    border-radius:6px;border:1px solid var(--nw-line);color:var(--nw-muted);background:var(--nw-surface);
+  }
+  #stroke-studio-host #nw-step-strip .nw-step-chip svg {display:block;width:31px;height:31px;transform:translate(2px,-1px)}
+  #stroke-studio-host #nw-step-strip .nw-step-chip span {position:absolute;left:3px;bottom:1px;font:550 9px/1.15 system-ui}
+  #stroke-studio-host #nw-step-strip .nw-step-chip:is([aria-pressed="true"],[aria-current="step"],[aria-current="true"],.is-active) {
+    border-color:var(--nw-accent);color:var(--nw-accent);background:var(--nw-tint);
+  }
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions:not([hidden]) {
+    width:100%;max-width:none;margin:0;padding:9px 0 0;display:grid;column-gap:5px;row-gap:7px;
+    grid-template-columns:34px 34px minmax(0,1fr) auto auto;align-items:center;
+  }
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-status {
+    grid-row:1;grid-column:1/-1;min-width:0;min-height:0;padding:0;display:flex;align-items:baseline;
+    flex-flow:row wrap;justify-content:flex-start;gap:2px 8px;text-align:start;
+  }
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-status strong {font-size:.8rem;white-space:nowrap;color:var(--nw-ink)}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-status span {font-size:.8rem;line-height:1.4}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions > button {min-height:36px;font-size:.78rem}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing #nw-prev {grid-row:2;grid-column:1}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing #nw-next {grid-row:2;grid-column:2}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing :is(#nw-prev,#nw-next) {font-size:1.12rem}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing #nw-replay {grid-row:2;grid-column:4}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing #nw-play-all {grid-row:2;grid-column:5;padding-inline:12px;color:var(--nw-surface);background:var(--nw-accent);border-color:var(--nw-accent)}
+  #stroke-studio-host .nw-lesson-drawing .nw-reference {margin:8px 0 0;justify-self:start;text-align:start;max-width:100%;font-size:.69rem}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing:has(#nw-watch[aria-pressed="true"]) .nw-ink-controls {display:none}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-ink-controls {gap:5px;margin:9px 0 0;width:100%}
+  #stroke-studio-host .nw-letter-practice {margin-top:22px;padding-top:17px}
+  #stroke-studio-host .nw-letter-practice-top {margin-bottom:10px;align-items:center}
+  #stroke-studio-host .nw-letter-practice-top h2 {font-size:.98rem}
+  #stroke-studio-host .nw-letter-practice-top button {font-size:.78rem;flex-shrink:0}
+  .ed-writing #nw-picker {border-radius:13px;padding:clamp(12px,1.4vw,18px);box-shadow:none}
+  .ed-writing #nw-picker summary {font-weight:600}
+}
+@media screen and (min-width:760px) and (max-width:1030px) {
+  body.ed-writing #section-characters > .nw-shell {padding-inline:14px;grid-template-columns:minmax(0,1fr) clamp(164px,19.5vw,200px);gap:12px}
+  body.ed-writing #stroke-studio-host.nw-main {padding:18px}
+  #stroke-studio-host .nw-lesson-spread {grid-template-columns:minmax(118px,.59fr) minmax(0,1.5fr);gap:14px}
+  #stroke-studio-host .nw-lesson-drawing {width:min(100%,26rem)}
+  body.ed-writing #stroke-studio-host .nw-title > div {flex-basis:100%;display:flex;gap:7px;align-items:baseline}
+  .ed-writing #nw-picker .nw-picker-tabs {gap:2px}
+  .ed-writing #nw-picker .nw-picker-tabs button {padding:4px;font-size:.72rem}
+  .ed-writing #nw-picker .nw-letter-grid {grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px}
+  .ed-writing #nw-picker .nw-letter {min-height:39px}
+}
+@media screen and (max-width:759px) {
+  body.ed-writing #section-characters > .nw-shell {grid-template-columns:minmax(0,1fr);padding:7px 8px 23px;gap:7px}
+  .ed-writing #nw-picker {padding:0 12px}
+  .ed-writing #nw-picker summary {display:flex;align-items:center;justify-content:space-between;min-height:42px;font-size:.83rem}
+  body.ed-writing #stroke-studio-host.nw-main {padding:12px;border-radius:12px}
+  #stroke-studio-host .nw-lesson-spread {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  #stroke-studio-host .nw-letter-intro {display:grid;grid-template-columns:minmax(70px,.72fr) minmax(0,1.4fr);gap:0 7px;align-items:center;padding:0}
+  #stroke-studio-host .nw-letter-intro .nw-lesson-kicker {display:none}
+  #stroke-studio-host .nw-letter-intro .nw-header {grid-area:1/1/2/2;align-self:center}
+  body.ed-writing #stroke-studio-host .nw-title {gap:0 5px}
+  body.ed-writing #stroke-studio-host .nw-title #stroke-char-title {font-size:clamp(2.7rem,13vw,3.6rem)}
+  body.ed-writing #stroke-studio-host .nw-title > div {display:grid;gap:0}
+  body.ed-writing #stroke-studio-host .nw-title small {font-size:.64rem}
+  #stroke-studio-host .nw-word-example {margin:0;grid-area:1/2/2/3;grid-template-columns:minmax(42px,.8fr) minmax(0,1fr);display:grid;align-content:center;align-items:center;gap:0 4px;min-height:76px}
+  #stroke-studio-host .nw-example-picture {grid-column:1;grid-row:1/3;width:100%;margin:0}
+  #stroke-studio-host #nw-example-word {grid-column:2;align-self:end;font-size:1.12rem;line-height:1.4}
+  #stroke-studio-host #nw-example-reading {grid-column:2;align-self:start;font-size:.7rem;line-height:1.36}
+  #stroke-studio-host .nw-lesson-drawing {width:min(100%,26rem)}
+  #stroke-studio-host .nw-hand-heading {border-top:1px solid var(--nw-line);padding-top:9px}
+  body.ed-writing #stroke-studio-host .nw-hand-heading .nw-toolbar button {min-height:36px;padding-inline:9px}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-paper {margin-top:7px}
+  #stroke-studio-host .nw-lesson-drawing #nw-step-strip:not([hidden]) {gap:3px;margin-top:7px}
+  #stroke-studio-host .nw-lesson-drawing #nw-step-strip button {flex-basis:clamp(34px,9.6vw,42px);width:clamp(34px,9.6vw,42px);height:42px;min-height:42px}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions:not([hidden]) {grid-template-columns:40px 40px minmax(0,1fr) auto auto}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions > button {min-height:42px}
+  #stroke-studio-host .nw-letter-practice {margin-top:18px;padding-top:14px}
+}
+@media screen and (max-width:350px) {
+  #stroke-studio-host .nw-letter-intro {grid-template-columns:minmax(60px,.6fr) minmax(0,1.4fr)}
+  #stroke-studio-host .nw-lesson-drawing #nw-step-strip:not([hidden]) {column-gap:2px}
+  #stroke-studio-host .nw-lesson-drawing #nw-step-strip button {flex:0 1 calc((100% - 14px) / 8);min-width:30px}
+}
+/* Optional transfer: the same character in a few real words. */
+@media screen {
+  #stroke-studio-host #nw-word-practice:not([hidden]) {
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:center;
+    border-top:1px solid var(--nw-line);padding:15px 0 0;margin:20px 0 0;
+  }
+  #nw-word-practice-title {font:630 .87rem/1.4 system-ui,sans-serif;color:var(--nw-ink);margin:0}
+  #nw-word-practice-list {display:flex;align-items:stretch;flex-flow:row wrap;gap:5px;min-width:0}
+  #stroke-studio-host #nw-word-practice-list button {
+    min-width:0;min-height:46px;max-width:100%;display:grid;align-content:center;justify-items:start;
+    text-align:start;line-height:1.2;gap:1px;padding:5px 10px;border:1px solid var(--nw-line);
+    border-radius:7px;background:var(--nw-surface);color:var(--nw-ink);
+  }
+  #stroke-studio-host #nw-word-practice-list button strong {
+    font:500 1rem/1.4 "Nepali Reference",sans-serif;overflow-wrap:anywhere;
+  }
+  #stroke-studio-host #nw-word-practice-list button small {
+    font:460 .66rem/1.3 system-ui,sans-serif;color:var(--nw-muted);overflow-wrap:anywhere;
+  }
+  #stroke-studio-host #nw-word-practice-list button:focus-visible {outline-offset:1px}
+  @media (hover:hover) {
+    #stroke-studio-host #nw-word-practice-list button:hover {border-color:var(--nw-pick);background:var(--nw-tint)}
+  }
+}
+@media screen and (max-width:759px) {
+  #stroke-studio-host #nw-word-practice:not([hidden]) {grid-template-columns:1fr;gap:6px;margin-top:16px;padding-top:12px}
+  #stroke-studio-host #nw-word-practice-list button {padding:5px 7px}
+}
+/* The action that teaches the letter belongs before the drawing, not below the
+   fold. Preserve the existing real button and its keyboard/action semantics. */
+@media screen {
+  #stroke-studio-host .nw-lesson-drawing {position:relative}
+  #stroke-studio-host .nw-lesson-drawing:has(.nw-guide-actions:not([hidden])) .nw-hand-heading > .nw-lesson-kicker {visibility:hidden}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions:not([hidden]) #nw-play-all {
+    position:absolute;inset:auto;inset-inline-start:0;inset-block-start:1px;z-index:1;
+    grid-column:auto;grid-row:auto;align-self:auto;min-height:36px;
+    gap:6px;padding:6px 12px;line-height:1.2;
+  }
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing #nw-play-all::before {
+    content:"";display:block;width:0;height:0;border:0;border-inline-start:7px solid currentColor;
+    border-block:4px solid transparent;margin-left:1px;
+  }
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing #nw-play-all[aria-pressed="true"]::before {
+    width:7px;height:7px;border:0;background:currentColor;
+  }
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions:not([hidden]) {grid-template-columns:34px 34px minmax(0,1fr) auto}
+}
+@media screen and (max-width:759px) {
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions:not([hidden]) #nw-play-all {
+    inset-block-start:10px;min-height:41px;
+  }
+}
+/* Two real workbook columns on wide screens: vocabulary continues naturally
+   beneath the example, while the entire drawing lesson keeps its own rail.
+   The mobile DOM order remains letter -> drawing -> more words -> worksheet. */
+@media screen and (min-width:760px) {
+  body.ed-writing #stroke-studio-host.nw-main {
+    display:grid;grid-template-columns:minmax(133px,.68fr) minmax(0,1.5fr);
+    grid-template-rows:min-content minmax(0,1fr) auto;column-gap:clamp(14px,2.7vw,38px);
+    align-content:start;align-items:start;
+  }
+  #stroke-studio-host .nw-lesson-spread {display:contents}
+  #stroke-studio-host .nw-letter-intro {grid-column:1;grid-row:1}
+  #stroke-studio-host .nw-lesson-drawing {grid-column:2;grid-row:1 / 3}
+  #stroke-studio-host #nw-word-practice:not([hidden]) {
+    grid-column:1;grid-row:2;align-self:start;display:block;
+    margin:13px 0 0;padding:10px 0 0;border-top:1px solid var(--nw-line);
+    width:100%;max-width:16rem;
+  }
+  #stroke-studio-host #nw-word-practice-title {font-size:.75rem;color:var(--nw-muted);margin:0 0 3px}
+  #stroke-studio-host #nw-word-practice-list {display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  #stroke-studio-host #nw-word-practice-list button {
+    position:relative;min-height:37px;width:100%;margin:0;grid-template-columns:auto minmax(0,1fr);
+    justify-content:start;align-items:baseline;align-content:center;gap:1px 7px;padding:4px 13px 4px 0;
+    border:none;border-radius:4px;background:transparent;
+  }
+  #stroke-studio-host #nw-word-practice-list button + button {border-top:1px solid var(--nw-line)}
+  #stroke-studio-host #nw-word-practice-list button::after {
+    position:absolute;content:"›";right:1px;top:50%;transform:translateY(-50%);color:var(--nw-muted);
+    font:400 .96rem/1 system-ui;
+  }
+  #stroke-studio-host #nw-word-practice-list button small {font-size:.65rem;line-height:1.35}
+  #stroke-studio-host #nw-word-practice-list button:hover {color:var(--nw-accent);background:var(--nw-tint)}
+  #stroke-studio-host .nw-letter-practice {grid-column:1/-1;grid-row:3}
+}
+@media screen {
+  #stroke-studio-host #nw-step-strip .nw-step-chip svg {width:34px;height:34px}
+  #stroke-studio-host #nw-step-strip .nw-step-chip svg path {stroke-width:13}
+}
+@media screen and (min-width:760px) {
+  #stroke-studio-host #nw-word-practice-list button small {font-size:.72rem;line-height:1.32}
+}
+
+/* Character studio controls. The selection plate moves behind the REAL
+   buttons; every mode, focus ring and disabled state remains native to its
+   button. Keep the picture, stroke paths, canvas and print coordinate space
+   untouched. */
+@media screen {
+  #section-characters {--nw-ease:cubic-bezier(.2,.7,.15,1)}
+  body.ed-writing #stroke-studio-host .nw-hand-heading .nw-toolbar[aria-label="Drawing mode"] {
+    --mode:0;--well:3px;position:relative;isolation:isolate;display:inline-grid;
+    inline-size:min(11.75rem,63%);grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch; /* stationary equal thumb tracks */
+    padding:var(--well);gap:0;border:0;border-radius:11px;
+    background:var(--nw-soft);box-shadow:inset 0 0 0 1px var(--nw-line);
+  }
+  #stroke-studio-host .nw-hand-heading .nw-toolbar:has(#nw-trace[aria-pressed=true]) {--mode:1!important}
+  #stroke-studio-host .nw-hand-heading .nw-toolbar:has(#nw-write[aria-pressed=true]) {--mode:2!important}
+  body.ed-writing #stroke-studio-host .nw-hand-heading .nw-toolbar::before {
+    content:"";position:absolute;z-index:-1;pointer-events:none;inset-block:var(--well);inset-inline-start:var(--well);
+    inline-size:calc((100% - var(--well) * 2) / 3);border-radius:8px;background:var(--nw-surface);
+    box-shadow:inset 0 0 0 1px var(--nw-line),0 1px 3px #122b4421;
+    transform:translateX(calc(var(--mode)*100%));transition:transform .19s var(--nw-ease);
+  }
+  body.ed-writing #stroke-studio-host .nw-hand-heading .nw-toolbar button,
+  body.ed-writing #stroke-studio-host .nw-hand-heading .nw-toolbar button[aria-pressed=true] {
+    position:relative;z-index:0;min-inline-size:0;inline-size:100%;min-height:34px;padding:4px 8px;background:transparent;
+    color:var(--nw-muted);border:0;border-radius:8px;box-shadow:none;line-height:1.25;
+    transition:color .14s var(--nw-ease);font-size:.8rem;font-weight:600;
+  }
+  body.ed-writing #stroke-studio-host .nw-hand-heading .nw-toolbar button:not(:disabled):is([aria-pressed=true],:hover) {color:var(--nw-accent)}
+  body.ed-writing #stroke-studio-host .nw-hand-heading .nw-toolbar button:focus-visible {outline:2px solid var(--nw-accent);outline-offset:-2px}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions:not([hidden]) #nw-play-all {
+    min-height:38px;min-width:5.45rem;justify-content:center;border-radius:9px;
+    gap:6px;transition:background-color .15s,border-color .15s,transform .13s var(--nw-ease);
+  }
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing :is(#nw-prev,#nw-next,#nw-replay),
+  body.ed-writing #stroke-studio-host :is(#nw-step-strip button,.nw-ink-controls button,#nw-print-letter-bottom){
+    transition:color .15s,background-color .15s,border-color .15s,box-shadow .15s,transform .13s var(--nw-ease);
+  }
+  #stroke-studio-host #nw-step-strip .nw-step-chip span {
+    bottom:2px;left:4px;font:650 .64rem/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+  }
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing #nw-step-strip button {
+    min-width:0;flex-basis:42px;width:42px;min-height:42px;height:42px;border-radius:8px;
+  }
+  body.ed-writing #stroke-studio-host #nw-step-strip button[aria-pressed=true] {border-color:var(--nw-accent);box-shadow:inset 0 -2px 0 var(--nw-accent)}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions:not([hidden]) {
+    grid-template-columns:41px 41px minmax(0,1fr) auto;column-gap:4px;row-gap:5px;
+  }
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions :is(#nw-prev,#nw-next,#nw-replay) {min-height:40px}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing :is(#nw-prev,#nw-next) {grid-row:2;width:100%;border-radius:8px}
+  /* A returning nib line, a filed sheet and an A4 margin. Use icons sparingly
+     for recognition at the action points, not as ornaments beside every label. */
+  #section-characters :is(#nw-replay,#nw-save,#nw-print-letter-bottom,#nw-sheet-print)::before {
+    content:"";width:16px;height:16px;display:inline-block;flex:none;background:currentColor;
+    -webkit-mask:var(--nw-action-mark) center / contain no-repeat;mask:var(--nw-action-mark) center / contain no-repeat;
+  }
+  #nw-replay {--nw-action-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='black' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.3C5.4 4 11.8 3.4 14.7 7a5.7 5.7 0 0 1-3.8 9H9'/%3E%3Cpath d='M4.1 4.3 3.5 8.9l4.4-.8'/%3E%3C/g%3E%3C/svg%3E")}
+  #nw-save {--nw-action-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='black' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.7 3.3h9.1l1.5 1.6v12.2L10 14.3l-5.3 2.8Z'/%3E%3Cpath d='M7.6 7h4.8M7.6 9.7h3'/%3E%3C/g%3E%3C/svg%3E")}
+  #section-characters :is(#nw-print-letter-bottom,#nw-sheet-print) {
+    --nw-action-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 2.4h7l3.3 3.3v11.9H5Z'/%3E%3Cpath d='M11.8 2.9v3.2H15M7.4 9.1h5.5M7.4 12.3h5.5M7.4 15h3.4'/%3E%3C/g%3E%3C/svg%3E");
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  }
+  #section-characters .nw-worksheet-heading {min-height:44px}
+  #section-characters .nw-worksheet-heading > div {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  #section-characters .nw-worksheet-heading :is(#nw-sheet-print,#nw-sheet-close) {
+    min-height:41px;font-size:.84rem;line-height:1.3;font-weight:590;
+  }
+  #section-characters .nw-worksheet-heading #nw-sheet-print:not(:disabled) {color:var(--ed-surface);background:var(--ed-accent);border-color:var(--ed-accent)}
+  #section-characters .nw-worksheet-heading #nw-sheet-print:disabled {opacity:.55;cursor:not-allowed}
+  #section-characters .nw-guide-actions .nw-guide-status {line-height:1.45}
+}
+@media screen and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #section-characters :is(#nw-play-all,#nw-prev,#nw-next,#nw-replay,#nw-print-letter-bottom,.nw-step-chip,.nw-ink-controls button):not(:disabled):active {transform:translateY(1px)}
+}
+@media screen and (max-width:759px) {
+  body.ed-writing #stroke-studio-host .nw-hand-heading .nw-toolbar button[aria-pressed] {min-height:38px;padding-inline:6px}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions:not([hidden]) #nw-play-all {min-height:43px}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-guide-actions:not([hidden]) {
+    grid-template-columns:44px 44px minmax(0,1fr) auto;
+  }
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing :is(#nw-prev,#nw-next,#nw-replay),
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing .nw-ink-controls button,
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing #nw-step-strip button {min-height:44px}
+  body.ed-writing #stroke-studio-host .nw-lesson-drawing #nw-step-strip button {width:44px;flex-basis:44px}
+  #section-characters .nw-worksheet-heading > div {width:100%}
+  #section-characters .nw-worksheet-heading :is(#nw-sheet-print,#nw-sheet-close) {min-height:44px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #section-characters :is(button,summary,select)::before,
+  #section-characters #stroke-studio-host :is(button,.nw-toolbar)::before,
+  #section-characters #stroke-studio-host button {transition:none!important;animation:none!important}
+}
+
+@media screen {
+  /* The compact ‘All / Clear’ pair used to be smaller than most thumbs.
+     Avoid another pair of filled CTAs: the surrounding space is the target. */
+  #nw-worksheet-panel #practice-sidebar .sidebar-section-header {
+    min-height:37px;align-items:center;gap:6px;margin-bottom:5px;
+  }
+  #nw-worksheet-panel #practice-sidebar .sidebar-actions {gap:2px}
+  #nw-worksheet-panel #practice-sidebar .sidebar-actions button {
+    min-width:37px;min-height:34px;padding:3px 7px;border:1px solid transparent;border-radius:6px;
+    background:transparent;color:var(--ed-muted);font:560 .76rem/1.25 system-ui,sans-serif;
+    transition:background-color .14s,color .14s;
+  }
+  #nw-worksheet-panel #practice-sidebar .sidebar-actions button:is(:hover,:focus-visible) {
+    background:var(--ed-surface-soft);color:var(--ed-accent);
+  }
+  #nw-worksheet-panel #practice-sidebar .char-btn {transition:background-color .14s,border-color .14s,color .14s}
+  #nw-worksheet-panel :is(.char-btn,.sidebar-actions button,#nw-sheet-print,#nw-sheet-close):focus-visible {
+    outline:2px solid var(--ed-accent);outline-offset:-3px;
+  }
+}
+@media screen and (max-width:760px) {
+  #nw-worksheet-panel #practice-sidebar .sidebar-actions button {min-width:42px;min-height:42px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #nw-worksheet-panel :is(.char-btn,.sidebar-actions button) {transition:none!important}
+}

@@ -21,15 +21,20 @@
             } catch (_) { /* Keep the default theme when browser storage is unavailable. */ }
         })();
     </script>
-    <link rel="preload" href="assets/fonts/stroke-kalam/Kalam-Regular.ttf" as="font" type="font/ttf" crossorigin>
-    <style>
-      @font-face{font-family:"Stroke Kalam";src:url("assets/fonts/stroke-kalam/Kalam-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:block}
-      #stroke-studio-host .stroke-studio-body{display:block}
-      #stroke-studio-host .stroke-canvas-stage{width:min(100%,26rem);height:auto;aspect-ratio:1;margin-inline:auto}
-      #stroke-font-template{font-family:"Stroke Kalam";font-weight:400;fill:#8999ae;opacity:.56}
-      #stroke-font-template.is-hidden{visibility:hidden}
-      #stroke-font-caption{margin:.6rem 0 0;text-align:center;color:var(--ed-muted);font-size:.82rem}
-    </style>
+    <link rel="stylesheet" href="css/writing-workspace.css?v=1">
+    <link rel="stylesheet" href="css/writing-letter-layout-v2.css?v=2">
+    <link rel="stylesheet" href="css/writing-letter-print-v2.css?v=2">
+    <link rel="stylesheet" href="css/writing-picker-v3.css?v=3">
+    <link rel="stylesheet" href="css/writing-notebook-v3.css?v=2">
+    <link rel="stylesheet" href="css/writing-prompt-gallery-v4.css?v=3">
+    <link rel="stylesheet" href="css/writing-prompt-theme-emblems.css?v=11">
+    <link rel="stylesheet" href="css/writing-entry-v5.css?v=3">
+    <link rel="stylesheet" href="css/writing-paper-picker-v6.css?v=3">
+    <link rel="stylesheet" href="css/writing-focus-v7.css?v=7">
+    <link rel="stylesheet" href="css/writing-prompt-print.css?v=3">
+    <link rel="stylesheet" href="css/writing-text-studio.css?v=5">
+    <link rel="stylesheet" href="css/writing-passage-worksheet.css?v=3">
+    <link rel="stylesheet" href="css/writing-navigation-polish.css?v=1">
 </head>
 
 <body data-nepali-font="kalam" class="ed-polished ed-writing">
@@ -81,27 +86,29 @@
                 <button type="button" class="writing-mode-tab active" id="tab-btn-practice" role="tab" aria-selected="true" aria-controls="section-characters" data-mode="practice">
                     <span class="mode-tab-num">1</span>
                     <span class="mode-tab-content">
-                        <strong class="mode-tab-title">Stroke Studio</strong>
-                        <span class="mode-tab-sub">अक्षर & बाह्रखरी • Study & Trace</span>
+                        <strong class="mode-tab-title">Learn to write</strong>
+                        <span class="mode-tab-sub">Letters & combinations</span>
                     </span>
                 </button>
                 <button type="button" class="writing-mode-tab" id="tab-btn-name" role="tab" aria-selected="false" aria-controls="section-name-studio" tabindex="-1" data-mode="name">
                     <span class="mode-tab-num">2</span>
                     <span class="mode-tab-content">
-                        <strong class="mode-tab-title">Write Your Name</strong>
-                        <span class="mode-tab-sub">तपाईंको नाम • Name & Sentences</span>
+                        <strong class="mode-tab-title">Words &amp; sentences</strong>
+                        <span class="mode-tab-sub">Names, words & sentences</span>
                     </span>
                 </button>
                 <button type="button" class="writing-mode-tab" id="tab-btn-more" role="tab" aria-selected="false" aria-controls="section-prompts" tabindex="-1" data-mode="more">
                     <span class="mode-tab-num">3</span>
                     <span class="mode-tab-content">
-                        <strong class="mode-tab-title">Writing Prompts</strong>
-                        <span class="mode-tab-sub">विस्तृत लेखन • 215 Prompts</span>
+                        <strong class="mode-tab-title">Writing prompts</strong>
+                        <span class="mode-tab-sub">Compose your own Nepali</span>
                     </span>
                 </button>
             </div>
 
             <div class="writing-subnav-actions">
+                <button type="button" class="subnav-btn" id="nw-sheet-toggle" aria-expanded="false" aria-controls="nw-worksheet-panel">Worksheet</button>
+                <button type="button" class="subnav-btn" id="nw-text-top-worksheet">Worksheet</button>
                 <button class="subnav-btn" id="print-btn" title="Print Practice Worksheet">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -120,40 +127,79 @@
 
     <!-- Character Practice Section -->
     <div class="practice-layout" id="section-characters" role="tabpanel" aria-labelledby="tab-btn-practice">
-        <div class="practice-main">
-            <!-- Interactive Geometric Stroke Studio -->
-            <section class="stroke-studio-card" id="stroke-studio-host" aria-label="Devanagari tracing studio">
-                <div class="stroke-studio-top">
-                    <div class="stroke-char-meta">
-                        <span class="stroke-char-title" id="stroke-char-title" lang="ne">अ</span>
-                        <span class="stroke-char-roman" id="stroke-char-roman">a</span>
-                        <span class="stroke-char-tag" id="stroke-char-tag">Vowel · स्वर</span>
+        <div class="nw-shell">
+            <section class="nw-main" id="stroke-studio-host" aria-label="Devanagari writing studio">
+                <div class="nw-lesson-spread">
+                   <div class="nw-letter-intro">
+                    <span class="nw-lesson-kicker">The letter</span>
+                    <div class="nw-header">
+                    <div class="nw-title">
+                        <span id="stroke-char-title" lang="ne">अ</span>
+                        <div><strong id="stroke-char-roman">a</strong><small id="stroke-char-tag">Vowel · स्वर</small></div>
                     </div>
-                    <div class="stroke-controls-row">
-                        <button type="button" class="ed-pill-btn" id="stroke-guide-btn">Hide Guide</button>
-                        <button type="button" class="ed-pill-btn" id="stroke-speak-btn">🔊 Listen</button>
-                        <button type="button" class="ed-pill-btn" id="stroke-undo-btn">Undo</button>
-                        <button type="button" class="ed-pill-btn" id="stroke-clear-btn">Clear</button>
-                    </div>
+
                 </div>
-                <div class="stroke-studio-body">
-                    <div class="stroke-canvas-stage">
-                        <svg class="stroke-svg-layer" id="stroke-studio-svg" viewBox="0 0 100 100" aria-hidden="true"><text id="stroke-font-template" x="50" y="68" text-anchor="middle" font-size="65" lang="ne">अ</text></svg>
-                        <canvas class="stroke-draw-canvas" id="stroke-studio-canvas" aria-label="Trace the character here"></canvas>
+                    <div id="nw-word-example" class="nw-word-example" aria-label="Example word" hidden>
+                       <div id="nw-example-picture" class="nw-example-picture" aria-hidden="true"></div>
+                       <strong id="nw-example-word" lang="ne"></strong>
+                       <span id="nw-example-reading"></span>
                     </div>
-                    <p id="stroke-font-caption">Kalam · handwriting-style Devanagari</p>
+                    <button type="button" id="nw-print-letter" class="nw-print-letter">Print this letter <span aria-hidden="true">↗</span></button>
+                   </div>
+                   <div class="nw-lesson-drawing">
+                    <div class="nw-hand-heading"><span class="nw-lesson-kicker">Handwriting</span>
+                <div class="nw-toolbar" aria-label="Drawing mode">
+                    <button type="button" id="nw-watch" aria-pressed="false">Watch</button>
+                    <button type="button" id="nw-trace" aria-pressed="true">Trace</button>
+                    <button type="button" id="nw-write" aria-pressed="false">Write</button>
                 </div>
+                    </div>
+                <div class="nw-paper">
+                    <svg id="stroke-studio-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+                    <canvas id="stroke-studio-canvas" aria-label="Draw the selected character"></canvas>
+                </div>
+                <div id="nw-step-strip" class="nw-step-strip" role="group" aria-label="Stroke order" hidden></div>
+                <div class="nw-guide-actions" id="nw-guide-actions">
+                    <button type="button" class="nw-btn" id="nw-prev" aria-label="Previous stroke">‹</button>
+                    <div class="nw-guide-status"><strong id="nw-step" aria-live="polite"></strong><span id="nw-instruction"></span></div>
+                    <button type="button" class="nw-btn" id="nw-next" aria-label="Next stroke">›</button>
+                    <button type="button" class="nw-btn" id="nw-replay">Replay step</button>
+                    <button type="button" class="nw-btn nw-play-all" id="nw-play-all" aria-pressed="false">Play all</button>
+                </div>
+                <p class="nw-reference"><span id="nw-source-note"></span> <a id="nw-source" target="_blank" rel="noopener noreferrer" hidden>Source</a></p>
+                <div class="nw-toolbar nw-ink-controls">
+                    <button type="button" id="stroke-undo-btn">Undo</button>
+                    <button type="button" id="nw-redo">Redo</button>
+                    <button type="button" id="stroke-clear-btn">Clear</button>
+                    <button type="button" id="nw-save" class="nw-primary">Save practice</button>
+                </div>
+                   </div>
+                </div>
+                <section id="nw-word-practice" class="nw-word-practice" aria-labelledby="nw-word-practice-title" hidden>
+                    <h2 id="nw-word-practice-title">More words</h2>
+                    <div id="nw-word-practice-list"></div>
+                </section>
+                <section class="nw-letter-practice" aria-labelledby="nw-letter-practice-title">
+                    <div class="nw-letter-practice-top">
+                        <div><h2 id="nw-letter-practice-title">Practice sheet</h2><p>Trace the letter and words, then write from memory.</p></div>
+                        <button type="button" id="nw-print-letter-bottom" class="nw-print-letter">Print A4 sheet</button>
+                    </div>
+                    <div id="nw-letter-sheet"></div>
+                </section>
             </section>
+            <details class="nw-picker" id="nw-picker" open>
+                <summary>Choose a character</summary>
+                <div class="nw-picker-tabs" id="nw-picker-tabs" aria-label="Character groups"></div>
+                <label id="nw-base-label" class="nw-base-label" hidden>Consonant <select id="nw-base" lang="ne" aria-label="Choose consonant for Barakhari"></select></label>
+                <div id="nw-picker-body" class="nw-letter-grid" lang="ne"></div>
+                <div class="nw-saved"><h3>My practice</h3><div id="nw-saved-list"></div></div>
 
-            <!-- Printable & Traceable Worksheet Area -->
-            <main id="worksheet">
-                <div class="empty-state">
-                    <div class="empty-icon">लेख्नुहोस्</div>
-                    <p>Select characters from the sidebar to build a printable tracing sheet below.</p>
-                </div>
-            </main>
+            </details>
         </div>
-
+        <section class="nw-worksheet-panel" id="nw-worksheet-panel" hidden aria-label="Printable worksheet">
+            <div class="nw-worksheet-heading"><h2>Worksheet</h2><div><button type="button" id="nw-sheet-print" class="nw-btn" disabled>Print worksheet</button> <button type="button" id="nw-sheet-close" class="nw-btn">Back to practice</button></div></div>
+            <div class="nw-worksheet-grid">
+            <main id="worksheet"><div class="empty-state"><p>Choose characters to build your worksheet.</p></div></main>
         <!-- Right Sidebar -->
         <aside class="practice-sidebar" id="practice-sidebar">
             <!-- Vowels -->
@@ -240,176 +286,174 @@
                 <div class="char-grid" id="word-grid"></div>
             </div>
         </aside>
+            </div>
+        </section>
     </div>
 
-        <!-- Write Your Name / Sentence Studio -->
-    <section id="section-name-studio" class="name-studio-layout" role="tabpanel" aria-labelledby="tab-btn-name" style="display: none;">
-        <div class="name-input-card">
-            <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ed-muted);">Write Your Name or Sentence in Nepali</div>
-            <div class="name-input-row">
-                <input type="text" id="name-studio-input" class="name-text-input" value="Kavi" placeholder="Type your name or a phrase (e.g. Maya, Kenji, Namaste, Mero naam Kavi ho)" autocomplete="off">
-                <button type="button" class="ed-pill-btn" id="name-speak-btn">🔊 Hear It</button>
-            </div>
-            <div class="name-presets">
-                <button type="button" class="name-preset-chip" data-sample="Kavi">Kavi</button>
-                <button type="button" class="name-preset-chip" data-sample="Maya">Maya</button>
-                <button type="button" class="name-preset-chip" data-sample="Kenji">Kenji</button>
-                <button type="button" class="name-preset-chip" data-sample="Sarah">Sarah</button>
-                <button type="button" class="name-preset-chip" data-sample="Namaste">Namaste</button>
-                <button type="button" class="name-preset-chip" data-sample="Mero naam Kavi ho">Mero naam Kavi ho</button>
-            </div>
-            <div class="name-result-hero">
-                <div>
-                    <div style="font-size:0.78rem;color:var(--ed-muted);margin-bottom:4px;">In Nepali (Devanagari)</div>
-                    <div class="name-nepali-output" id="name-nepali-output" lang="ne">कवि</div>
+    <!-- Copy handwriting from a model. Open composition lives in Writing prompts. -->
+    <section id="section-name-studio" role="tabpanel" aria-labelledby="tab-btn-name" style="display:none">
+        <div class="nw-shell nw-text-shell">
+            <section class="nw-main nw-text-main" aria-label="Words and sentences handwriting studio">
+                <header class="nw-text-intro">
+                    <div><p class="nw-lesson-kicker" id="nw-text-kind">Basic word</p>
+                        <h1 id="name-nepali-output" lang="ne" tabindex="-1"></h1>
+                        <p id="nw-text-gloss"></p>
+                        <details id="nw-text-language" hidden><summary>Reading &amp; meaning</summary><p></p></details>
+                    </div>
+                    <img id="nw-text-picture" alt="" hidden>
+                </header>
+                <div class="nw-text-head">
+                    <h2>Handwriting</h2>
+                    <div class="nw-toolbar nw-text-modes" role="group" aria-label="Handwriting practice mode">
+                        <button type="button" id="nw-text-study" aria-pressed="true">Study</button>
+                        <button type="button" id="nw-text-trace" aria-pressed="false">Trace</button>
+                        <button type="button" id="nw-text-write" aria-pressed="false">Write</button>
+                    </div>
                 </div>
-                <div style="font-size:0.82rem;color:var(--ed-muted);max-width:300px;">Tap any syllable below to inspect its exact geometric strokes, then trace the full name on the wide pad.</div>
-            </div>
-            <div class="name-chips-row" id="name-akshara-chips"></div>
-        </div>
-
-        <div class="stroke-studio-card">
-            <div class="stroke-studio-top">
-                <div class="stroke-char-meta">
-                    <span class="stroke-char-title" id="name-single-title" lang="ne" style="font-size:1.75rem;">क (ka)</span>
-                    <span class="stroke-char-tag">Syllable Stroke Order</span>
+                <div class="nw-text-paper-window" id="nw-text-paper-window"><div class="nw-text-paper nw-paper" id="nw-text-paper" aria-busy="true">
+                    <svg id="name-wide-svg" viewBox="0 0 480 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+                    <canvas id="name-wide-canvas" aria-label="Handwriting practice"></canvas>
+                </div></div>
+                <div class="nw-text-line-tools">
+                    <nav id="nw-text-lines" aria-label="Practice line" hidden>
+                        <button id="nw-text-prev" type="button" aria-label="Previous practice line">‹</button>
+                        <span id="nw-text-line-status" role="status"></span>
+                        <button id="nw-text-next" type="button" aria-label="Next practice line">›</button>
+                    </nav>
+                    <small id="nw-text-mode-note"></small><span id="nw-text-write-model" lang="ne" hidden></span>
                 </div>
-                <div class="stroke-controls-row">
-                    <button type="button" class="ed-pill-btn is-primary" id="name-single-play">▶ Play Strokes</button>
-                    <button type="button" class="ed-pill-btn" id="name-single-clear">Clear Pad</button>
+                <div class="nw-toolbar nw-text-ink" id="nw-text-ink" aria-label="Drawing controls" hidden>
+                    <button type="button" id="name-wide-undo">Undo</button><button type="button" id="nw-text-redo">Redo</button>
+                    <button type="button" id="name-wide-clear">Clear</button><button type="button" id="nw-text-save" class="nw-primary">Save practice</button>
                 </div>
-            </div>
-            <div class="stroke-studio-body">
-                <div class="stroke-canvas-stage">
-                    <svg class="stroke-svg-layer" id="name-single-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
-                    <canvas class="stroke-draw-canvas" id="name-single-canvas" aria-label="Trace selected syllable"></canvas>
-                </div>
-                <div class="stroke-guide-panel">
-                    <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ed-muted);">Step-by-step strokes</div>
-                    <div class="stroke-steps-list" id="name-single-steps"></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="stroke-studio-card">
-            <div class="stroke-studio-top">
-                <div class="stroke-char-meta">
-                    <span style="font-weight:600;font-size:1rem;color:var(--ed-ink);">Trace Your Full Name / Sentence</span>
-                </div>
-                <div class="stroke-controls-row">
-                    <button type="button" class="ed-pill-btn" id="name-wide-undo">Undo</button>
-                    <button type="button" class="ed-pill-btn" id="name-wide-clear">Clear</button>
-                </div>
-            </div>
-            <div class="stroke-canvas-stage is-wide">
-                <svg class="stroke-svg-layer" id="name-wide-svg" viewBox="0 0 228 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-                <canvas class="stroke-draw-canvas" id="name-wide-canvas" aria-label="Trace your full name or sentence in Nepali"></canvas>
-            </div>
+                <section class="nw-text-clue" id="nw-text-clue">
+                    <h2>Look closely</h2><div id="nw-text-focus-terms" lang="ne" role="group" aria-label="Details to notice"></div>
+                    <p id="nw-text-note"></p><div id="nw-text-letter-links"></div>
+                </section>
+                <footer class="nw-text-footer">
+                    <button type="button" class="nw-text-print" id="nw-text-worksheet">Worksheet <span aria-hidden="true">↗</span></button>
+                    <span id="nw-text-announcement" role="status"></span><button type="button" id="nw-text-next-model">Next model →</button>
+                </footer>
+            </section>
+            <details class="nw-picker nw-text-picker" id="nw-text-picker" open>
+                <summary>Choose practice</summary>
+                <div id="nw-text-kinds" class="nw-picker-tabs" role="group" aria-label="Practice categories"></div>
+                <input type="search" id="nw-practice-word-search" placeholder="Find practice" aria-label="Search practice by Nepali, reading or meaning" aria-controls="nw-practice-word-list" autocomplete="off" spellcheck="false">
+                <small id="nw-text-count" role="status"></small>
+                <div id="nw-practice-word-list" role="group" aria-label="Practice models"></div>
+                <details id="nw-text-custom"><summary>Use my own text</summary>
+                    <label for="name-studio-input">Nepali or Roman Nepali</label>
+                    <textarea id="name-studio-input" rows="3" maxlength="800" placeholder="मेरो नाम…" spellcheck="false"></textarea>
+                    <button type="button" id="nw-text-use-custom">Practise this text</button>
+                </details>
+                <details id="nw-text-saved"><summary>My practice</summary><div id="nw-text-saved-list"></div></details>
+            </details>
         </div>
     </section>
 
-    <!-- Existing prompt texts stay in writing-prompts-data.js. -->
-    <div id="section-prompts" class="prompts-layout" role="tabpanel" aria-labelledby="tab-btn-more" style="display: none;">
-        <header class="prompts-compact-header">
-            <div>
-                <p class="prompts-eyebrow" lang="ne">विस्तृत लेखन</p>
-                <h1 class="prompts-header-title">More writing</h1>
-                <p class="prompts-header-desc">215 prompts for everyday life, reflection, and imagination. Choose a subject and write in Nepali.</p>
-            </div>
-            <button type="button" class="prompts-btn-random" id="prompts-random-btn">Choose for me <span aria-hidden="true">↗</span></button>
-        </header>
-
-        <div class="prompts-filter-bar" role="search" aria-label="Find writing prompts">
-            <div class="prompts-search-field">
-                <label for="prompts-search-input">Find a prompt</label>
-                <div class="prompts-search-container">
-                    <svg class="search-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="7"></circle><path d="m16 16 5 5"></path></svg>
-                    <input type="search" id="prompts-search-input" class="prompts-search-input" placeholder="Search Nepali, English, or a number" autocomplete="off" aria-controls="prompts-list-container">
-                </div>
-            </div>
-            <div class="prompts-dropdown-container">
-                <label for="prompts-category-dropdown">Theme</label>
-                <select id="prompts-category-dropdown" class="prompts-category-select" aria-controls="prompts-list-container">
-                    <option value="all">All 14 themes</option>
-                </select>
-            </div>
-        </div>
-        <div class="prompts-list-toolbar">
-            <div class="prompts-list-views" role="group" aria-label="Prompt collection">
-                <button type="button" id="prompts-view-all" aria-pressed="true">All prompts</button>
-                <button type="button" id="prompts-view-drafts" aria-pressed="false">My drafts <span id="prompts-draft-count">0</span></button>
-            </div>
-            <label class="prompts-english-toggle"><input type="checkbox" id="prompts-show-english" checked> Show English</label>
-        </div>
-
-        <main class="prompts-main-container">
-            <div class="prompts-results-heading">
-                <p id="prompts-matched-count" role="status" aria-live="polite" aria-atomic="true"></p>
-                <button type="button" id="prompts-reset-filters" class="prompts-text-button" hidden>Clear filters</button>
-            </div>
-            <div id="prompts-list-container" tabindex="-1"></div>
-            <div id="prompts-empty-search" class="prompts-empty-search" hidden>
-                <h2 id="prompts-empty-title">No prompts found</h2>
-                <p id="prompts-empty-description">Try another word, prompt number, or theme.</p>
-            </div>
-            <nav id="prompts-pagination" class="prompts-pagination" aria-label="Prompt pages">
-                <button type="button" id="prompts-page-prev" disabled>← Previous</button>
-                <span id="prompts-page-status"></span>
-                <button type="button" id="prompts-page-next">Next →</button>
-            </nav>
-        </main>
-    </div>
-
-    <dialog id="prompt-drawer-modal" class="prompt-drawer-modal" aria-labelledby="drawer-title">
-        <div class="prompt-drawer-content">
-            <div class="drawer-topline">
-                <h2 id="drawer-title">Your writing <span id="drawer-prompt-num">#1</span></h2>
-                <button type="button" class="drawer-close-btn" id="drawer-close-btn" aria-label="Close writing editor">Close <span aria-hidden="true">×</span></button>
-            </div>
-            <div class="drawer-scroll-area">
-                <header class="drawer-header">
-                    <p class="drawer-badge-cat" id="drawer-prompt-category"></p>
-                    <h3 class="drawer-prompt-nepali" id="drawer-prompt-nepali" lang="ne">विषय</h3>
-                    <button type="button" id="drawer-toggle-english" class="prompts-text-button" aria-expanded="true" aria-controls="drawer-prompt-english">Hide English</button>
-                    <p class="drawer-prompt-english" id="drawer-prompt-english" lang="en"></p>
+    <!-- The original prompt IDs and storage are shared by the notebook and deep links. -->
+    <div id="section-prompts" class="prompts-layout nw-notebook nw-prompt-gallery" role="tabpanel" aria-labelledby="tab-btn-more" data-pane="library" style="display:none">
+        <div class="nw-notebook-shell">
+            <section class="nw-notebook-library nw-gallery-home" aria-labelledby="nw-notebook-title">
+                <header class="nw-notebook-heading nw-gallery-heading">
+                    <p class="prompts-eyebrow" lang="ne">लेखन</p>
+                    <h1 id="nw-notebook-title">Writing prompts</h1>
                 </header>
-                <div class="drawer-body">
-                    <div class="drawer-writing-heading">
-                        <label for="drawer-textarea">Your response</label>
-                        <span class="drawer-stat-item" id="drawer-word-count">0 words</span>
+                <div class="prompts-list-views" role="group" aria-label="Prompt collections">
+                    <button type="button" id="prompts-view-all" aria-pressed="true">All prompts</button>
+                    <button type="button" id="prompts-view-drafts" aria-pressed="false">My notes <span id="prompts-draft-count">0</span></button>
+                </div>
+                <div class="prompts-filter-bar" role="search" aria-label="Find notes or prompts">
+                    <div class="prompts-search-container">
+                        <svg class="search-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="7"></circle><path d="m16 16 5 5"></path></svg>
+                        <input type="search" id="prompts-search-input" class="prompts-search-input" aria-label="Search notes or prompts" placeholder="Search prompts…" autocomplete="off" aria-controls="prompts-list-container">
                     </div>
-                    <textarea id="drawer-textarea" class="drawer-textarea" lang="ne" aria-describedby="drawer-writing-note drawer-save-status" placeholder="यहाँ नेपालीमा लेख्नुहोस्…" spellcheck="false"></textarea>
-                    <div id="drawer-print-response" class="drawer-print-response"></div>
-                    <details class="drawer-symbols">
-                        <summary>Devanagari symbols</summary>
-                        <div class="devanagari-helpers-wrap" id="devanagari-helpers"></div>
-                    </details>
-                    <p id="drawer-writing-note" class="drawer-writing-note">Drafts stay in this browser. Download a copy to keep your writing elsewhere.</p>
+                    <select id="prompts-category-dropdown" class="prompts-category-select" aria-label="Filter by theme" aria-controls="prompts-list-container"><option value="all">All themes</option></select>
                 </div>
-            </div>
-            <footer class="drawer-footer">
-                <div class="drawer-save-row">
-                    <span class="drawer-stat-status" id="drawer-save-status" role="status" aria-live="polite">Your draft will save as you type.</span>
-                    <div class="drawer-nav-group" aria-label="Move between prompts">
-                        <button type="button" class="drawer-btn-secondary" id="drawer-prev-prompt" aria-label="Previous prompt">← Previous</button>
-                        <button type="button" class="drawer-btn-secondary" id="drawer-next-prompt" aria-label="Next prompt">Next →</button>
+                <div class="prompts-main-container">
+                    <div class="prompts-results-heading">
+                        <p id="prompts-matched-count" role="status" aria-live="polite" aria-atomic="true"></p>
+                        <button type="button" id="prompts-reset-filters" class="prompts-text-button" hidden>Clear filters</button>
+                        <button type="button" class="prompts-btn-random" id="prompts-random-btn" aria-label="Choose a random prompt">Choose for me</button>
                     </div>
+                    <div id="prompts-list-container" tabindex="-1"></div>
+                    <div id="prompts-empty-search" class="prompts-empty-search" hidden>
+                        <h2 id="prompts-empty-title">No prompts found</h2><p id="prompts-empty-description"></p>
+                        <button id="prompts-empty-browse" type="button">Browse prompts</button>
+                    </div>
+
                 </div>
-                <div class="drawer-action-group" role="group" aria-label="Manage your writing">
-                    <button type="button" class="drawer-btn-action" id="drawer-download-text">Download .txt</button>
-                    <button type="button" class="drawer-btn-secondary" id="drawer-copy-text">Copy text</button>
-                    <button type="button" class="drawer-btn-secondary" id="drawer-print-text">Print response</button>
-                    <button type="button" class="drawer-btn-danger" id="drawer-clear-text">Clear draft</button>
+                <label class="prompts-english-toggle"><input type="checkbox" id="prompts-show-english" checked> English translations</label>
+            </section>
+
+            <!-- An inline, non-modal editor: browsing, writing and the rest of the site remain accessible. -->
+            <dialog id="prompt-drawer-modal" class="nw-notebook-page" aria-labelledby="nw-focus-title">
+                <div class="prompt-drawer-content">
+                    <div class="drawer-topline">
+                        <button type="button" class="nw-notebook-back" id="drawer-close-btn">← All prompts</button>
+                        <span id="drawer-title">Prompt <span id="drawer-prompt-num">#1</span></span>
+                        <div class="nw-note-actions">
+                            <button type="button" class="drawer-btn-action" id="drawer-save-note" disabled>Save note</button>
+                            <button type="button" class="drawer-btn-action" id="drawer-print-text" aria-label="Print or save as PDF"><span class="nw-print-long">Print / PDF</span><span class="nw-print-short" aria-hidden="true">Print</span></button>
+                            <details class="nw-note-more"><summary aria-label="More note actions">More</summary>
+                                <div class="drawer-action-group" role="group" aria-label="Manage this note">
+                                    <button type="button" id="drawer-download-text">Download text</button>
+                                    <button type="button" id="drawer-copy-text">Copy text</button>
+                                    <button type="button" id="drawer-clear-text">Clear response</button>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                    <div class="drawer-scroll-area">
+                        <header class="drawer-header">
+                            <p class="drawer-badge-cat" id="drawer-prompt-category" lang="ne"></p>
+                            <h1 id="nw-focus-title" class="nw-focus-title" lang="ne" tabindex="-1"></h1>
+                            <p id="nw-focus-title-en" class="nw-focus-title-en prompt-english-help" lang="en"></p>
+                            <details class="nw-question-details" id="nw-question-details">
+                                <summary>Full prompt</summary>
+                                <div class="nw-full-question">
+                                    <p class="drawer-prompt-nepali" id="drawer-prompt-nepali" lang="ne"></p>
+                                    <p class="drawer-prompt-english" id="drawer-prompt-english" lang="en"></p>
+                                    <button type="button" id="drawer-toggle-english" class="prompts-text-button" aria-expanded="true" aria-controls="drawer-prompt-english">Hide English</button>
+                                </div>
+                            </details>
+                        </header>
+                        <div class="drawer-body">
+                            <div class="drawer-writing-heading"><label for="drawer-textarea">My writing</label><span class="drawer-stat-item" id="drawer-word-count">0 words</span></div>
+                            <textarea id="drawer-textarea" class="drawer-textarea" aria-label="My writing" lang="ne" aria-describedby="drawer-writing-note" placeholder="यहाँ लेख्नुहोस्…" spellcheck="false"></textarea>
+                            <div id="nw-roman-host"></div>
+                            <div id="drawer-print-response" class="drawer-print-response"></div>
+                            <details class="drawer-symbols"><summary>Devanagari symbols</summary><div class="devanagari-helpers-wrap" id="devanagari-helpers"></div></details>
+                            <p id="drawer-writing-note" class="drawer-writing-note">Private to this browser.</p>
+                        </div>
+                    </div>
+                    <footer class="drawer-footer">
+                        <div class="drawer-save-row">
+                            <span class="drawer-stat-status" id="drawer-save-status" role="status" aria-live="polite"></span>
+                            <div class="drawer-nav-group" role="group" aria-label="Move between prompts">
+                                <button type="button" id="drawer-prev-prompt" aria-label="Previous prompt">← Previous</button>
+                                <button type="button" id="drawer-next-prompt" aria-label="Next prompt">Next →</button>
+                            </div>
+                        </div>
+                    </footer>
                 </div>
-            </footer>
+            </dialog>
+
         </div>
-    </dialog>
+    </div>
 
     <!-- Scripts -->
     <script src="js/practice.js"></script>
-    <script src="js/stroke-engine.js?v=5"></script>
+    <script type="module" src="js/writing-studio.js?v=5"></script>
     <script src="js/writing-prompts-data.js"></script>
-    <script src="js/writing-prompts.js?v=2"></script>
+    <script src="js/writing-prompt-cues.js?v=2"></script>
+    <script src="js/writing-prompts.js?v=6"></script>
+    <script type="module" src="js/writing-compose.js?v=9"></script>
+    <script type="module" src="js/writing-prompt-print.js?v=3"></script>
+    <script type="module" src="js/writing-roman-input.js?v=5"></script>
+    <script type="module" src="js/writing-focus.js?v=7"></script>
+    <script type="module" src="js/writing-navigation-polish.js?v=1"></script>
+    <script type="module" src="js/writing-gallery-theme-picker.js?v=1"></script>
 </body>
 
 </html>

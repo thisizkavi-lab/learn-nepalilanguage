@@ -1,0 +1,37 @@
+/* One quiet motion language for the writing tabs. Layout never shifts: the
+   underline is painted over the existing border, never part of tab sizing. */
+@media screen {
+ body.ed-writing .writing-subnav .writing-mode-switcher {position:relative;isolation:isolate;}
+ body.ed-writing .writing-subnav .writing-mode-switcher[data-nav-indicator=ready]::before {
+  content:"";position:absolute;bottom:0;left:0;width:var(--writing-nav-w,0px);height:3px;
+  transform:translateX(var(--writing-nav-x,0px));border-radius:3px 3px 0 0;
+  background:var(--ed-accent);pointer-events:none;z-index:2;
+  transition:transform 220ms cubic-bezier(.2,.75,.25,1),width 220ms cubic-bezier(.2,.75,.25,1);
+ }
+ body.ed-writing .writing-subnav .writing-mode-switcher[data-nav-indicator=ready] .writing-mode-tab::after {content:none!important}
+ body.ed-writing .writing-subnav .mode-tab-num {transition:color 160ms ease,border-color 160ms ease,background-color 160ms ease;}
+ body.ed-writing .writing-subnav [aria-selected=true] .mode-tab-num {background:color-mix(in srgb,var(--ed-accent) 9%,transparent);}
+ body.ed-writing .writing-subnav .writing-mode-tab {transition:color 160ms ease;}
+ body.ed-writing .writing-subnav :is(#nw-sheet-toggle,#nw-text-top-worksheet) {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;
+  border-radius:8px;line-height:1.2;white-space:nowrap;
+  transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease;
+ }
+ @media (hover:hover) {
+  body.ed-writing .writing-subnav .writing-mode-tab:not([aria-selected=true]):hover {color:var(--ed-ink)}
+  body.ed-writing .writing-subnav :is(#nw-sheet-toggle,#nw-text-top-worksheet):hover {color:var(--ed-accent);border-color:var(--ed-accent);background:color-mix(in srgb,var(--ed-accent) 5%,var(--ed-surface))}
+ }
+ body.ed-writing .writing-subnav :is(#nw-sheet-toggle,#nw-text-top-worksheet):focus-visible {outline:2px solid var(--ed-accent);outline-offset:3px;}
+}
+@media screen and (min-width:760px) {
+ /* Original mark: a page folded at the corner with contextual writing rules. */
+ body.ed-writing .writing-subnav :is(#nw-sheet-toggle,#nw-text-top-worksheet)::before {
+  content:"";flex:none;width:15px;height:17px;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.5h8l4 4v13H4zM12 2.5v4h4M7 10.5h6M7 13.5h6M7 16.5h4'/%3E%3C/svg%3E") center/contain no-repeat;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.5h8l4 4v13H4zM12 2.5v4h4M7 10.5h6M7 13.5h6M7 16.5h4'/%3E%3C/svg%3E") center/contain no-repeat;
+ }
+}
+@media (prefers-reduced-motion:reduce){body.ed-writing .writing-subnav .writing-mode-switcher::before,body.ed-writing .writing-subnav .writing-mode-tab,body.ed-writing .writing-subnav .mode-tab-num,body.ed-writing .writing-subnav :is(#nw-sheet-toggle,#nw-text-top-worksheet) {transition:none!important;}}
+@media screen {
+ [data-theme=dark] body.ed-writing .writing-subnav {--ed-accent:#abcaff;--ed-muted:#adb6c0;}
+}

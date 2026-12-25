@@ -1,0 +1,92 @@
+/* Prompt-only worksheet, independent of alphabet worksheet and browser interface. */
+#nw-prompt-print-host {position:fixed;inset:0 auto auto -40000px;width:210mm;visibility:hidden;pointer-events:none;color:#28342e;line-height:1.35;font-family:system-ui,-apple-system,sans-serif;letter-spacing:normal}
+#nw-prompt-print-host *, #nw-prompt-print-options * {box-sizing:border-box}
+#nw-prompt-print-host .nwp-sheet {width:210mm;height:296.6mm;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;padding:14mm 15mm 10mm;margin:0;border:0;border-radius:0;background:white;color:#23322b;font:400 10pt/1.4 system-ui,-apple-system,sans-serif;text-align:start;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid;}
+#nw-prompt-print-host .nwp-sheet:last-child {break-after:auto;page-break-after:auto}
+#nw-prompt-print-host .nwp-sheet * {box-shadow:none;text-shadow:none}
+#nw-prompt-print-host .nwp-mast,#nw-prompt-print-host .nwp-meta,#nw-prompt-print-host .nwp-foot {display:flex;flex:none;align-items:baseline;justify-content:space-between;gap:4mm;font-size:8pt;line-height:1.3;color:#4b5951;font-weight:500}
+#nw-prompt-print-host .nwp-mast {padding-bottom:3mm;border-bottom:1pt solid #34453a}
+#nw-prompt-print-host .nwp-mast strong {font:650 13pt/1.1 Georgia,serif;letter-spacing:-.045em;color:#25392e}
+#nw-prompt-print-host .nwp-title {flex:none;padding:6mm 0 2.6mm;max-width:none}
+#nw-prompt-print-host .nwp-title h1,#nw-prompt-print-host .nwp-ne,#nw-prompt-print-host .nwp-cont {font-family:"Nepali Reference","Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;letter-spacing:normal;color:#223329}
+#nw-prompt-print-host .nwp-title h1 {font-size:20pt;line-height:1.45;font-weight:650;padding:0;margin:0 0 1.4mm;}
+#nw-prompt-print-host .nwp-ne {padding:0;margin:0;font-size:11.5pt;line-height:1.6;font-weight:475}
+#nw-prompt-print-host .nwp-en {padding:0;margin:1.4mm 0 0;color:#56615b;font:400 9.3pt/1.52 system-ui,-apple-system,sans-serif}
+#nw-prompt-print-host .nwp-cont {font-size:13pt;line-height:1.45;font-weight:615}
+#nw-prompt-print-host .nwp-meta {padding:3mm 0 2.7mm;color:#536257}
+#nw-prompt-print-host .nwp-room {display:flex;flex:1 1 0%;align-items:stretch;min-height:0;border-top:.5pt solid #a5afa9;}
+#nw-prompt-print-host .nwp-area {flex:1 1 0;position:relative;isolation:isolate;border:0;padding:0;min-height:0;overflow:hidden;}
+#nw-prompt-print-host .nwp-guide {position:absolute;display:block;inset:0;z-index:-1;width:100%;height:100%;overflow:hidden}
+#nw-prompt-print-host .nwp-answer {position:relative;display:block;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;hyphens:none;font:450 12pt/8mm "Nepali Reference","Kohinoor Devanagari","Noto Sans Devanagari",system-ui,sans-serif;letter-spacing:normal;color:#26352c;margin:0;padding:0 1.1mm;}
+#nw-prompt-print-host .nwp-ink {display:block;position:relative;width:100%;max-width:none;}
+#nw-prompt-print-host .nwp-foot {padding-top:2.4mm;border-top:.5pt solid #a5afa9;font-size:7.5pt}
+#nw-prompt-print-options {position:fixed;inset:0;width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:24px;border:1px solid #b7c3bd;border-radius:15px;background:#fffefb;color:#22332b;box-shadow:0 12px 42px #112a1d30;font:400 14px/1.5 system-ui,-apple-system,sans-serif}
+#nw-prompt-print-options::backdrop {background:#18282266}
+#nw-prompt-print-options form {display:grid;gap:7px}
+#nw-prompt-print-options h2 {font:650 22px/1.22 system-ui,-apple-system,sans-serif;letter-spacing:-.035em;margin:0;color:inherit}
+#nw-prompt-print-options .nwp-hint {font:400 13px/1.5 system-ui,-apple-system,sans-serif;margin:1px 0 8px;color:#536258}
+#nw-prompt-print-options label {font-weight:600;color:inherit}
+#nw-prompt-print-options select {min-height:40px;width:100%;padding:6px 10px;background:white;font:inherit;color:inherit;border:1px solid #a9b5ae;border-radius:7px;margin:0 0 7px;}
+#nw-prompt-print-options .nwp-option-actions {display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+#nw-prompt-print-options button {min-height:39px;padding:7px 12px;border:1px solid #b9c7bd;border-radius:7px;background:transparent;color:#22352b;font:560 13px/1.4 system-ui,sans-serif;cursor:pointer}
+#nw-prompt-print-options #nw-prompt-print-go {background:#21599e;color:white;border-color:#21599e}
+#nw-prompt-print-options :focus-visible {outline:2px solid #2863a8;outline-offset:2px}
+@page nwPromptPaper {size:A4 portrait;margin:0}
+@media print {
+ html:has(body[data-nwp-print]),html body.ed-writing[data-nwp-print] {margin:0!important;padding:0!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;background:white!important;display:block!important;}
+ html body.ed-writing[data-writing-mode="prompts"][data-nwp-print] > :not(#nw-prompt-print-host),html body.ed-writing[data-writing-mode="prompts"][data-nwp-print] #section-prompts {display:none!important}
+ html body.ed-writing[data-writing-mode="prompts"][data-nwp-print] > #nw-prompt-print-host {page:nwPromptPaper;display:block!important;position:static!important;inset:auto!important;width:auto!important;margin:0!important;padding:0!important;visibility:visible!important;height:auto!important;overflow:visible!important;}
+ html body.ed-writing[data-nwp-print] #nw-prompt-print-host .nwp-sheet {page:nwPromptPaper}
+}
+/* Only the options dialog is decorated. The printable page tree is unchanged. */
+@media screen {
+  #nw-prompt-print-options {
+    --nwp-page:#fffefb;--nwp-ink:#203239;--nwp-muted:#52646b;--nwp-line:#cbd3d3;
+    --nwp-faint:#e4e9e8;--nwp-soft:#f5f7f6;--nwp-blue:#17559b;--nwp-pick:#edf4fa;
+    width:min(393px,calc(100vw - 24px));padding:21px;border:1px solid var(--nwp-line);
+    border-radius:16px;background:var(--nwp-page);color:var(--nwp-ink);
+    box-shadow:0 5px 15px #17252c14,0 24px 60px #1d302e2f
+  }
+  #nw-prompt-print-options::backdrop {background:#1e313f61}
+  #nw-prompt-print-options .nwp-options-head {
+    display:grid;grid-template-columns:minmax(0,1fr) 66px;align-items:center;gap:18px;
+    margin:0 0 8px;padding:0 0 18px;border-bottom:1px solid var(--nwp-faint)
+  }
+  #nw-prompt-print-options .nwp-options-kicker {
+    display:block;font-size:11px;font-weight:620;line-height:1.4;color:var(--nwp-muted);margin:0 0 4px
+  }
+  #nw-prompt-print-options .nwp-hint {margin:5px 0 0;color:var(--nwp-muted);font-size:12px;line-height:1.48}
+  #nw-prompt-print-options .nwp-paper-sample {
+    display:flex;flex-direction:column;gap:5px;align-self:center;aspect-ratio:210/297;padding:8px 7px 7px;
+    border:1px solid #c3ceca;border-radius:2px;background:#fffefd;box-shadow:0 2px 4px #132d2b0e
+  }
+  #nw-prompt-print-options .nwp-sample-heading {padding-bottom:5px;border-bottom:1px solid #ced6d3}
+  #nw-prompt-print-options .nwp-sample-heading i {display:block;height:2px;border-radius:1px;width:61%;background:#82938b}
+  #nw-prompt-print-options .nwp-sample-heading i+i {width:37%;height:1px;margin-top:3px;background:#aab6b0}
+  #nw-prompt-print-options .nwp-sample-lines {position:relative;flex:1;min-height:0;overflow:hidden}
+  #nw-prompt-print-options .nwp-sample-lines svg {position:absolute;inset:0}
+  #nw-prompt-print-options form {gap:5px}
+  #nw-prompt-print-options label {font-size:12px;font-weight:630;color:var(--nwp-muted)}
+  #nw-prompt-print-options select {
+    min-height:44px;border-radius:8px;margin-bottom:9px;color:inherit;background-color:var(--nwp-page);
+    border-color:var(--nwp-line);font-size:14px;cursor:pointer
+  }
+  #nw-prompt-print-options .nwp-option-actions {gap:7px;margin-top:7px}
+  #nw-prompt-print-options button {min-height:44px;border-radius:8px;color:var(--nwp-ink);border-color:var(--nwp-line)}
+  #nw-prompt-print-options #nw-prompt-print-go {color:#fff;background:var(--nwp-blue);border-color:var(--nwp-blue)}
+  #nw-prompt-print-options :focus-visible {outline:2px solid var(--nwp-blue);outline-offset:2px}
+  [data-theme=dark] #nw-prompt-print-options {
+    --nwp-page:#202a2c;--nwp-ink:#eaf0ed;--nwp-muted:#b0beba;--nwp-line:#50605d;
+    --nwp-faint:#3b4946;--nwp-soft:#2c3836;--nwp-blue:#2463a7;--nwp-pick:#30483f;color-scheme:dark
+  }
+}
+@media screen and (hover:hover) {
+  #nw-prompt-print-options button:not(#nw-prompt-print-go):hover,
+  #nw-prompt-print-options select:hover {background-color:var(--nwp-soft)}
+  #nw-prompt-print-options #nw-prompt-print-go:hover {background:#144983}
+}
+@keyframes nwpOptionsIn {from {opacity:0;transform:translateY(4px)} to {opacity:1;transform:none}}
+@media screen and (prefers-reduced-motion:no-preference) {
+  #nw-prompt-print-options[open] {animation:nwpOptionsIn 150ms cubic-bezier(.2,.78,.24,1)}
+  #nw-prompt-print-options button,#nw-prompt-print-options select {transition:background-color 140ms,border-color 140ms}
+}

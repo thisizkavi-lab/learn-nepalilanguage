@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d"><title id="t">Water well</title><desc id="d">A bucket and rope hang above a circular stone well.</desc>
+<path fill="#f7f2e7" d="M51 64C75 36 112 41 150 31C194 20 231 29 250 59C269 90 256 122 234 146C211 170 178 174 148 176C107 180 69 162 51 132C38 109 34 85 51 64Z"/>
+<path fill="#e3deca" d="M43 171q48-7 96-4c51 4 74-3 117 1-29 10-63 11-109 11-44-1-83-2-104-8Z"/>
+<path fill="#9a7755" d="M96 150V49l8-3 4 111Z"/><path fill="#7c644d" d="m196 51 7-5 5 105-10 4Z"/>
+<path fill="#a87d50" d="M84 47l115-9 16 6-116 12Z"/><path fill="#705740" d="m99 55 116-11-2 7-113 11Z"/>
+<path fill="#bc986e" d="M150 46c9-2 17 5 17 14s-8 15-15 14c-10-1-13-8-12-14s4-12 10-14Z"/>
+<circle cx="154" cy="60" r="8" fill="#786044"/><circle cx="154" cy="60" r="3" fill="#ceac7b"/>
+<path d="M145 97V61q0-12 9-13 11 0 11 12v61" fill="none" stroke="#93764f" stroke-width="2.6"/>
+<path fill="#ac9e83" d="M82 119c-1 8 2 35 6 41 10 16 94 24 125-1l4-39Z"/>
+<path fill="#c6b99a" d="M82 116c9-16 36-21 70-21s61 8 67 19c3 14-30 24-66 24s-69-7-71-22Z"/>
+<ellipse cx="150" cy="115" rx="51" ry="11" fill="#6c7368"/><path fill="#4c6461" d="M101 117q48-15 98-1c-17 13-82 14-98 1Z"/>
+<path fill="none" stroke="#8c846d" stroke-width="2" stroke-linecap="round" d="M86 143q61 21 129-2m-114-5 2 11m27-9 1 15m35-15 1 14m27-17 1 12m-76 6 1 14m30-11 1 15m34-18 1 13"/>
+<g fill="none" stroke="#aa9b81" stroke-width="2.3"><path d="m95 106 14 4m11-11 6 8m38-11-1 8m29-5-8 8m30 7-12 1m-13 18-6-9m-41 12 2-10m-36 6 7-8"/></g>
+<path d="M136 99q7-18 17-1" fill="none" stroke="#746856" stroke-width="2.3"/><path fill="#b06e4b" d="M133 96q12-4 25 0l-3 19q-10 4-19-1Z"/><ellipse cx="145.5" cy="96" rx="12" ry="3" fill="#886148"/><path d="M135 101q10 3 21 0m-19 10q8 3 17 0" fill="none" stroke="#dcaa75" stroke-width="2"/>
+<path d="m62 167-1-9m4 9 4-7m150 6 6-8m-1 10 5-3" fill="none" stroke="#a5aa82" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

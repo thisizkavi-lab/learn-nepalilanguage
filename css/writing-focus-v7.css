@@ -1,0 +1,354 @@
+/* Focus is a view of the current note, never a second editor. */
+@media screen {
+  #section-prompts.nw-prompt-gallery #nw-focus-toggle {
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;
+    border:1px solid var(--g-line);border-radius:8px;padding:5px 10px;margin:0;
+    color:var(--g-ink);background:var(--g-paper);font:600 .78rem/1.35 var(--nb-font);white-space:nowrap
+  }
+  #section-prompts.nw-prompt-gallery #nw-focus-toggle:hover {background:var(--nb-active);border-color:var(--nb-blue);color:var(--nb-blue)}
+  #section-prompts.nw-prompt-gallery .nw-focus-bar[hidden] {display:none!important}
+  html:has(body[data-writing-focus=true]),body[data-writing-focus=true] {
+    overflow:hidden!important;overscroll-behavior:none;scrollbar-gutter:auto
+  }
+  /* The application owns the visible viewport. Keep reading measure inside it,
+     rather than sizing a modal card and blurring the normal notebook behind it. */
+  body.ed-writing[data-writing-focus=true] #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus[open] {
+    --focus-edge:clamp(12px,3vw,38px);
+    position:fixed!important;z-index:11000!important;inset:auto!important;
+    top:var(--nw-focus-viewport-top,0px)!important;left:var(--nw-focus-viewport-left,0px)!important;
+    width:var(--nw-focus-viewport-width,100vw)!important;height:var(--nw-focus-viewport-height,100dvh)!important;
+    box-sizing:border-box;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+    margin:0!important;padding:0!important;transform:none!important;overflow:hidden auto!important;
+    overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:auto;
+    background:var(--g-paper);border:0!important;border-radius:0!important;box-shadow:none!important;isolation:isolate;
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .prompt-drawer-content {
+    display:flex!important;flex-direction:column;min-height:100%!important;max-height:none!important;height:auto!important;overflow:visible!important
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-scroll-area {
+    display:flex;flex-direction:column;flex:1 0 auto;width:100%;max-width:1210px;box-sizing:border-box;margin-inline:auto;
+    overflow:visible!important;max-height:none!important;min-height:0;
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-focus-bar {
+    position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;
+    box-sizing:border-box;flex:none;min-height:52px;padding:6px max(var(--focus-edge),env(safe-area-inset-right)) 6px max(var(--focus-edge),env(safe-area-inset-left));border-bottom:1px solid var(--g-faint);
+    background:var(--g-paper);color:var(--g-muted);gap:8px
+  }
+  #section-prompts.nw-prompt-gallery .nw-focus-mode-label {
+    color:var(--g-muted);font:600 .77rem/1.35 var(--nb-font);letter-spacing:.015em
+  }
+  #section-prompts.nw-prompt-gallery #nw-focus-exit {
+    min-height:38px;min-width:95px;border:1px solid var(--g-line);border-radius:7px;
+    padding:5px 10px;background:var(--g-paper);color:var(--nb-blue);
+    font:620 .8rem/1.4 var(--nb-font);white-space:nowrap
+  }
+  #section-prompts.nw-prompt-gallery #nw-focus-exit:hover {background:var(--nb-active)}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus :is(.drawer-topline,.drawer-footer,.nw-compose-toolbar,.nw-compose-drawer,.drawer-writing-note,.drawer-stat-item,.nw-legacy-ink,.drawer-badge-cat,.drawer-header .nw-focus-title-en) {
+    display:none!important
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-header {
+    display:block!important;padding:clamp(12px,2.1vh,22px) var(--focus-edge) 9px;
+    max-width:100%;margin:0;
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-focus-title {
+    font:640 clamp(1.52rem,2.4vw,1.93rem)/1.45 "Nepali Reference","Kohinoor Devanagari",sans-serif;
+    max-width:100%;margin:0 0 7px
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-question-details {max-width:100%;margin:0}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-question-details>summary {min-height:29px}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-full-question {
+    margin:3px 0 5px;max-width:100%;padding:2px 0 2px 12px
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-full-question #drawer-prompt-nepali {
+    font-size:clamp(1rem,1.4vw,1.13rem);line-height:1.7
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-full-question #drawer-prompt-english {
+    font-size:.88rem;line-height:1.5;margin-top:4px
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-body.nw-compose {
+    box-sizing:border-box;flex:1 0 auto;display:flex;flex-direction:column;padding:0 var(--focus-edge) max(14px,env(safe-area-inset-bottom))!important
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-compose-workspace {
+    display:flex!important;flex-direction:column;align-items:stretch!important;flex:1 0 auto;min-width:0;gap:0!important
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-compose-editor {
+    display:flex!important;flex-direction:column;min-width:0
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-symbols:not([hidden]) {
+    display:block!important;order:0;margin:0 0 9px;border-top:1px solid var(--g-faint);
+    border-bottom:1px solid var(--g-faint);padding:3px 0;max-width:100%;
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-symbols summary {
+    min-height:37px;display:flex;align-items:center;gap:7px;list-style:none;font:590 .78rem/1.4 var(--nb-font);color:var(--nb-blue)
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-symbols summary::-webkit-details-marker {display:none}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-symbols summary::before {
+    content:"";width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(-45deg);margin:0 4px 0 2px
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-symbols[open] summary::before {transform:rotate(45deg)}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-symbols[data-symbol-mode=reference] button:disabled {
+    opacity:1;cursor:default;color:var(--g-ink)
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-symbol-reference-label {
+    color:var(--g-muted);font:450 .7rem/1.4 var(--nb-font);margin-inline-start:auto
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-writing-heading {
+    order:1;display:none!important
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus :is(#drawer-textarea,#nw-entry-ink) {order:2;min-width:0}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #drawer-textarea {
+    height:auto!important;min-height:clamp(145px,31dvh,265px);align-self:stretch;resize:none;font-size:clamp(1.08rem,1.5vw,1.2rem);
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-entry-ink .nw-compose-paper {width:100%;max-width:100%}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-compose-notice {order:3;max-width:100%;margin-bottom:0}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-entry-ink-actions button:last-child {display:none}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus :focus-visible {outline:2px solid var(--nb-blue);outline-offset:3px}
+}
+@media screen and (max-width:600px) {
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-focus-bar {padding:6px max(13px,env(safe-area-inset-left));min-height:46px}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-header {padding:10px max(12px,env(safe-area-inset-left)) 5px}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-body.nw-compose {padding:0 15px max(14px,env(safe-area-inset-bottom))!important}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #drawer-textarea {min-height:clamp(130px,29dvh,240px);font-size:1.08rem}
+  #section-prompts.nw-prompt-gallery #nw-focus-toggle {min-height:41px;padding-inline:8px}
+}
+@media print {
+  #nw-focus-exit,.nw-focus-bar,#nw-focus-toggle {display:none!important}
+}
+@media screen {
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-compose-notice[data-focus-quiet=true] {display:none!important}
+  #section-prompts.nw-prompt-gallery #nw-focus-save-warning {
+    color:#9c422f;font:600 .73rem/1.4 var(--nb-font);max-width:55%;overflow-wrap:anywhere
+  }
+  [data-theme=dark] #section-prompts.nw-prompt-gallery #nw-focus-save-warning {color:#f0b09a}
+  #section-prompts.nw-prompt-gallery #nw-focus-save-warning[hidden] {display:none!important}
+}
+
+/* A slim tool at the edge of the sheet, not a second row above it. */
+@media screen {
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-title {
+    position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;
+    padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-compose-editor {
+    --tool-col:36px;position:relative;display:grid!important;flex:1 0 auto;grid-template-rows:1fr;
+    grid-template-columns:minmax(0,1fr) var(--tool-col);align-items:start;column-gap:8px;
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-compose-editor>* {grid-column:1;min-width:0}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-compose-editor>:is(#drawer-textarea,#nw-entry-ink) {grid-row:1;width:100%}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail {
+    grid-area:1/2;position:relative;z-index:3;min-height:0;overflow:visible;margin:0;padding:0;border:0;
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail>.drawer-symbols:not([hidden]) {
+    position:absolute;inset:0 0 auto auto;display:block!important;width:100%;margin:0;padding:0;border:0;background:none;
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail summary {
+    box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;
+    width:44px;min-height:57px;margin:0 0 0 auto;padding:4px 1px;
+    font-size:0;line-height:0;color:var(--nb-blue);border:1px solid var(--g-line);
+    border-radius:9px;background:var(--g-paper);list-style:none;cursor:pointer;
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail summary::before {content:none}
+  #nw-focus-symbols-rail .nw-focus-symbol-badge {font:550 1.15rem/1.2 "Nepali Reference",sans-serif}
+  #nw-focus-symbols-rail .nw-focus-symbol-label {font:620 .56rem/1.25 system-ui,sans-serif;letter-spacing:.005em}
+  #nw-focus-symbols-rail .nw-symbol-reference-label {display:none!important}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail details[open]>summary {background:var(--nb-active);border-color:var(--nb-blue)}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail #devanagari-helpers {
+    position:absolute;inset:calc(100% + 5px) 0 auto auto;box-sizing:border-box;display:grid;
+    grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;
+    width:min(229px,calc(100vw - 50px));max-height:min(38dvh,350px,var(--nw-symbols-room,100dvh));overflow:auto;overscroll-behavior:contain;
+    padding:11px;border:1px solid var(--g-line);border-radius:10px;background:var(--g-paper);color:var(--g-ink);
+    box-shadow:0 3px 16px #12253020;scrollbar-width:thin;
+  }
+  #nw-focus-symbols-rail details[open] #devanagari-helpers::before {
+    content:"Devanagari symbols";font:650 .77rem/1.35 system-ui,sans-serif;
+  }
+  #nw-focus-symbols-rail details[data-symbol-mode=reference][open] #devanagari-helpers::before {content:"Symbol reference"}
+  #section-prompts.nw-prompt-gallery #nw-focus-symbols-rail .nw-symbol-buttons {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+  #section-prompts.nw-prompt-gallery #nw-focus-symbols-rail .helper-char-btn {box-sizing:border-box;width:100%;min-width:0;min-height:35px;padding:2px}
+}
+@media screen and (max-width:959px) {
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-body.nw-compose {padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))!important}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-compose-editor {--tool-col:37px;column-gap:5px}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail summary {width:41px}
+  #section-prompts.nw-prompt-gallery #nw-focus-symbols-rail .helper-char-btn {min-height:39px}
+}
+@media screen and (min-width:960px) {
+  /* The reference lane is reserved inside the page, not by resizing the
+     dialog. A closed tool and its expanded panel share the same leading edge. */
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-scroll-area {
+    --focus-side:218px;--focus-gutter:16px;max-width:1230px;
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-header {
+    box-sizing:border-box;width:calc(100% - var(--focus-side) - var(--focus-gutter));
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-compose-editor {
+    --tool-col:var(--focus-side);column-gap:var(--focus-gutter)
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail #devanagari-helpers {
+    width:100%;max-height:min(42dvh,410px,var(--nw-symbols-room,100dvh));box-shadow:none;background:var(--g-paper);
+  }
+}
+@media print {#nw-focus-symbols-rail{display:none!important}}
+
+@media screen {
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail[data-placement=above] #devanagari-helpers {inset:auto 0 calc(100% + 5px) auto}
+}
+@media screen and (min-width:960px) {
+  /* Keep the handle at the same coordinate when the rail unfolds to its right. */
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail summary {margin-inline:0 auto}
+}
+
+/* The writing desk has a quiet reader's bar and a type-case at the edge
+   of the page. It is the same physical sheet with or without the type-case. */
+@media screen {
+  #section-prompts.nw-prompt-gallery {
+    --fc-ink:var(--g-ink,#233038);--fc-muted:var(--g-muted,#58646b);
+    --fc-line:var(--g-line,#d7dfdc);--fc-tint:color-mix(in srgb,var(--nb-blue) 7%,var(--g-paper));
+    --fc-accent:var(--nb-blue,#225ba5);--fc-motion:150ms cubic-bezier(.2,.7,.2,1);
+  }
+  #section-prompts.nw-prompt-gallery .nw-focus-mark {
+    display:block;flex:none;width:19px;height:19px;pointer-events:none;overflow:visible
+  }
+  #section-prompts.nw-prompt-gallery #nw-focus-toggle::before {content:none}
+  #section-prompts.nw-prompt-gallery #nw-focus-toggle {
+    min-height:41px;gap:6px;padding:5px 12px 5px 9px;
+    border-radius:9px;line-height:1.25;transition:color var(--fc-motion),border-color var(--fc-motion),background-color var(--fc-motion)
+  }
+  #section-prompts.nw-prompt-gallery #nw-focus-toggle .nw-focus-mark {color:var(--fc-accent)}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-focus-bar {
+    z-index:8;min-height:56px;
+    padding-left:max(var(--focus-edge),calc((100% - 1230px) / 2 + var(--focus-edge)),env(safe-area-inset-left));
+    padding-right:max(var(--focus-edge),calc((100% - 1230px) / 2 + var(--focus-edge)),env(safe-area-inset-right));
+    padding-top:max(6px,env(safe-area-inset-top));border-bottom:1px solid var(--g-faint);
+    transition:border-color var(--fc-motion),box-shadow var(--fc-motion)
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-focus-bar[data-scrolled] {
+    border-bottom-color:var(--fc-line);box-shadow:0 1px 5px #1828210a
+  }
+  #section-prompts.nw-prompt-gallery .nw-focus-mode-label {
+    display:inline-flex;align-items:center;gap:9px;color:var(--fc-ink);font:630 .84rem/1.25 var(--nb-font);letter-spacing:-.012em
+  }
+  #section-prompts.nw-prompt-gallery .nw-focus-mode-label .nw-focus-mark {
+    width:23px;height:23px;color:var(--fc-accent)
+  }
+  #section-prompts.nw-prompt-gallery #nw-focus-exit {
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    min-height:40px;min-width:0;padding:3px 8px;border:1px solid var(--fc-line);border-radius:9px;
+    color:var(--fc-ink);background:var(--g-paper);box-shadow:none;font:600 .8rem/1.25 var(--nb-font);
+    transition:background-color var(--fc-motion),border-color var(--fc-motion),color var(--fc-motion)
+  }
+  #section-prompts.nw-prompt-gallery #nw-focus-exit .nw-focus-mark {width:17px;height:17px;color:var(--fc-muted)}
+  #section-prompts.nw-prompt-gallery .nw-focus-keycap {
+    margin-inline-start:3px;padding:2px 4px;border:1px solid var(--fc-line);border-radius:4px;
+    color:var(--fc-muted);line-height:1.1;font:500 .65rem/1.2 var(--nb-font);background:var(--g-wash)
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-header {
+    padding-top:clamp(12px,1.8vh,19px);padding-bottom:clamp(10px,1.4vh,15px)
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-question-details>summary {
+    display:inline-flex;align-items:center;gap:7px;min-height:31px;padding:2px 5px 2px 2px;
+    font:610 .78rem/1.35 var(--nb-font);color:var(--fc-muted);border-radius:5px;
+    transition:color var(--fc-motion),background-color var(--fc-motion)
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-question-details>summary::before {transition:transform var(--fc-motion)}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-full-question {
+    padding:1px 0 2px 12px;margin:3px 0 0;border-left:2px solid color-mix(in srgb,var(--fc-accent) 24%,var(--fc-line))
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #drawer-toggle-english {
+    padding:4px 1px;min-height:26px;color:var(--fc-muted);font-size:.76rem
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail summary {
+    background:var(--g-wash);color:var(--fc-muted);border:1px solid var(--fc-line);border-radius:10px;
+    transition:background-color var(--fc-motion),border-color var(--fc-motion),color var(--fc-motion);
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail details[open]>summary {
+    color:var(--fc-accent);background:var(--fc-tint);border-color:color-mix(in srgb,var(--fc-accent) 42%,var(--fc-line))
+  }
+  #nw-focus-symbols-rail .nw-focus-symbol-badge {display:flex;align-items:center;justify-content:center;line-height:1}
+  #nw-focus-symbols-rail .nw-focus-symbol-badge .nw-focus-mark {width:23px;height:23px}
+  #nw-focus-symbols-rail .nw-focus-symbol-label {font:620 .64rem/1.2 var(--nb-font);letter-spacing:0}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail #devanagari-helpers {
+    gap:11px;padding:10px;border:1px solid var(--fc-line);border-radius:11px;
+    color:var(--fc-ink);background:var(--g-paper);box-shadow:0 5px 18px #172b2513;
+    scrollbar-color:var(--fc-line) transparent;scroll-padding:7px;
+  }
+  #nw-focus-symbols-rail details[open] #devanagari-helpers::before {
+    content:"Insert a symbol";display:block;border-bottom:1px solid var(--g-faint);padding:0 0 8px;
+    font:650 .75rem/1.3 var(--nb-font);color:var(--fc-ink)
+  }
+  #nw-focus-symbols-rail details[data-symbol-mode=reference][open] #devanagari-helpers::before {content:"Symbol reference"}
+  #section-prompts.nw-prompt-gallery #nw-focus-symbols-rail .nw-symbol-group {margin:0}
+  #section-prompts.nw-prompt-gallery #nw-focus-symbols-rail .nw-symbol-label {
+    display:block;margin:0 0 5px;color:var(--fc-muted);font:600 .68rem/1.25 var(--nb-font);letter-spacing:.01em
+  }
+  #section-prompts.nw-prompt-gallery #nw-focus-symbols-rail .nw-symbol-buttons {gap:3px}
+  #section-prompts.nw-prompt-gallery #nw-focus-symbols-rail .helper-char-btn {
+    display:grid;place-items:center;height:35px;min-height:35px;padding:2px 0 0;border-radius:6px;
+    border:1px solid var(--g-faint);background:var(--g-wash);color:var(--fc-ink);
+    font:500 1.04rem/1.3 "Nepali Reference","Kohinoor Devanagari",sans-serif;
+    transition:background-color var(--fc-motion),border-color var(--fc-motion),color var(--fc-motion)
+  }
+  #section-prompts.nw-prompt-gallery #nw-focus-symbols-rail details[data-symbol-mode=reference] .helper-char-btn:disabled {
+    background:transparent;color:var(--fc-ink);border-color:var(--g-faint);box-shadow:none
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus :is(#nw-focus-exit,summary,.helper-char-btn,#devanagari-helpers):focus-visible {
+    outline:2px solid var(--fc-accent);outline-offset:2px
+  }
+}
+@media screen and (min-width:960px) {
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-scroll-area {
+    --focus-side:clamp(177px,15.6vw,208px);--focus-gutter:14px
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail summary {
+    flex-direction:row;justify-content:flex-start;gap:8px;min-height:43px;width:100%;padding:6px 10px;
+  }
+  #nw-focus-symbols-rail .nw-focus-symbol-label {font-size:.79rem}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail summary::after {
+    content:"";width:6px;height:6px;flex:none;margin-left:auto;margin-right:3px;
+    border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-1px,-1px);transition:transform var(--fc-motion)
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail details[open]>summary::after {transform:rotate(-135deg) translate(-1px,-1px)}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail #devanagari-helpers {box-shadow:none;min-width:0}
+}
+@media screen and (max-width:959px) {
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-compose-editor {--tool-col:46px;column-gap:6px}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail summary {
+    width:46px;min-height:53px;padding:4px 0;gap:3px;
+  }
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail #devanagari-helpers {
+    width:min(240px,calc(100vw - 36px));z-index:4
+  }
+  #section-prompts.nw-prompt-gallery #nw-focus-symbols-rail .helper-char-btn {min-height:38px}
+}
+@media screen and (max-width:600px) {
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-focus-bar {min-height:48px}
+  #section-prompts.nw-prompt-gallery #nw-focus-exit {min-height:39px;padding:3px 10px}
+  #section-prompts.nw-prompt-gallery .nw-focus-keycap {display:none}
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .drawer-header {padding-top:8px;padding-bottom:8px}
+}
+@media (hover:hover) and (pointer:fine) {
+  #section-prompts.nw-prompt-gallery #nw-focus-exit:hover,
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus .nw-question-details>summary:hover,
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #drawer-toggle-english:hover,
+  #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-writing-focus #nw-focus-symbols-rail summary:hover,
+  #section-prompts.nw-prompt-gallery #nw-focus-symbols-rail .helper-char-btn:not(:disabled):hover {
+    color:var(--fc-accent);background:var(--fc-tint);border-color:color-mix(in srgb,var(--fc-accent) 40%,var(--fc-line))
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* Let the native disclosure take effect synchronously. Only the already-
+     available panel softens in; never animate UA content-visibility. */
+  #section-prompts.nw-prompt-gallery #nw-focus-symbols-rail details[open] #devanagari-helpers {animation:nwFocusPanelIn 120ms ease-out both}
+  @keyframes nwFocusPanelIn {from{opacity:.78}to{opacity:1}}
+  #section-prompts.nw-prompt-gallery .nw-writing-focus .nw-question-details[open]>.nw-full-question {animation:nwFocusReadIn 140ms ease-out both}
+  @keyframes nwFocusReadIn {from{opacity:.75}to{opacity:1}}
+  #nw-focus-symbols-rail details:not([open]) #devanagari-helpers {pointer-events:none}
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  #section-prompts.nw-prompt-gallery :is(#nw-focus-toggle,#nw-focus-exit,.nw-focus-bar,.nw-writing-focus summary,.nw-writing-focus summary::before,.nw-writing-focus summary::after,.helper-char-btn) {transition:none!important;animation:none!important}
+  #nw-focus-symbols-rail details::details-content {transition:none!important}
+}
+@media screen and (forced-colors:active) {
+  #section-prompts.nw-prompt-gallery .nw-writing-focus .nw-focus-mark {color:ButtonText}
+  #section-prompts.nw-prompt-gallery #nw-focus-symbols-rail details[open]>summary {outline:1px solid Highlight}
+}

@@ -1,0 +1,357 @@
+/* Nepali Writing / prompt gallery. The collection and a single writing desk
+   are distinct pages, never simultaneously competing for space. */
+@media screen {
+  body.ed-writing[data-writing-mode="prompts"] .writing-subnav #print-btn {display:none!important}
+  body.ed-writing #section-prompts.nw-prompt-gallery {
+    --gallery-gap:clamp(12px,1.6vw,20px);--g-paper:#fffefb;--g-wash:#f9f8f5;
+    --g-ink:#202c35;--g-muted:#55636d;--g-line:#d9dedc;--g-faint:#e9ece9;
+    width:min(100%,82rem);padding:clamp(19px,3.2vw,45px) clamp(14px,4vw,52px) 72px;
+  }
+  [data-theme="dark"] body.ed-writing #section-prompts.nw-prompt-gallery,
+  body.ed-writing[data-theme="dark"] #section-prompts.nw-prompt-gallery {
+    --g-paper:#252b2d;--g-wash:#202628;--g-ink:#e9ecea;--g-muted:#b6c0c3;--g-line:#475154;--g-faint:#374245;
+  }
+  #section-prompts.nw-prompt-gallery .nw-notebook-shell {
+    display:block;width:100%;border:0;border-radius:0;box-shadow:none;background:transparent;
+  }
+  #section-prompts.nw-prompt-gallery[data-pane="editor"] .nw-gallery-home,
+  #section-prompts.nw-prompt-gallery[data-pane="library"] #prompt-drawer-modal,
+  #section-prompts.nw-prompt-gallery .nw-notebook-welcome {display:none!important}
+  #section-prompts.nw-prompt-gallery .nw-gallery-home {
+    display:block;width:100%;border:0;border-radius:0;background:transparent;padding:0;color:var(--g-ink);
+  }
+  #section-prompts.nw-prompt-gallery .nw-gallery-heading {
+    padding:0 0 clamp(17px,2vw,26px);gap:0;
+  }
+  #section-prompts.nw-prompt-gallery .nw-gallery-heading .prompts-eyebrow {
+    margin:0 0 7px;font:540 .82rem/1.4 "Nepali Reference",sans-serif;color:var(--g-muted);
+  }
+  #section-prompts.nw-prompt-gallery .nw-gallery-heading h1 {
+    margin:0;letter-spacing:-.055em;font:690 clamp(1.85rem,4vw,2.85rem)/1.08 var(--nb-font);
+    color:var(--g-ink);
+  }
+  #section-prompts.nw-prompt-gallery .nw-gallery-heading p:not(.prompts-eyebrow) {
+    margin:8px 0 0;max-width:62ch;font:.9rem/1.55 var(--nb-font);color:var(--g-muted)
+  }
+  #section-prompts.nw-prompt-gallery .prompts-list-views {
+    display:flex;align-items:stretch;justify-content:start;gap:clamp(16px,2vw,28px);width:auto;
+    background:none;border:0;border-radius:0;padding:0;border-bottom:1px solid var(--g-line);
+  }
+  #section-prompts.nw-prompt-gallery .prompts-list-views button {
+    position:relative;flex:none;border:0;border-radius:0;min-height:42px;box-shadow:none;color:var(--g-muted);
+    background:none;padding:7px 1px 10px;font:590 .88rem/1.4 var(--nb-font);
+  }
+  #section-prompts.nw-prompt-gallery .prompts-list-views button[aria-pressed="true"] {
+    color:var(--g-ink);background:none;box-shadow:none;
+  }
+  #section-prompts.nw-prompt-gallery .prompts-list-views button[aria-pressed="true"]::after {
+    content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--nb-blue);border-radius:3px;
+  }
+  #section-prompts.nw-prompt-gallery .prompts-filter-bar {
+    margin:0;padding:clamp(12px,1.5vw,18px) 0 1px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  #section-prompts.nw-prompt-gallery .prompts-search-container {flex:0 1 24rem;min-width:11rem}
+  #section-prompts.nw-prompt-gallery :is(.prompts-search-input,.prompts-category-select) {
+    height:39px;min-height:39px;border:1px solid var(--g-line);border-radius:8px;
+    background:var(--g-paper);font-size:.82rem;color:var(--g-ink);
+  }
+  #section-prompts.nw-prompt-gallery .prompts-category-select {width:auto;max-width:min(100%,22rem);min-width:10rem;padding-inline-end:12px}
+  #section-prompts.nw-prompt-gallery .prompts-results-heading {
+    margin:0;padding:5px 0;min-height:34px;justify-content:flex-start;flex-wrap:wrap;gap:8px;
+    font:500 .77rem/1.5 var(--nb-font);
+  }
+  #section-prompts.nw-prompt-gallery .prompts-results-heading :is(p,button) {font-size:.76rem}
+  #section-prompts.nw-prompt-gallery .prompts-btn-random {margin-inline-start:auto}
+  #section-prompts.nw-prompt-gallery .prompts-english-toggle {color:var(--g-muted);margin:0;min-height:32px;font-size:.77rem}
+  #section-prompts.nw-prompt-gallery #prompts-list-container {
+    margin:0;max-height:none;overflow:visible;
+    scroll-margin-top:calc(var(--total-header-height,112px) + 16px);
+  }
+  #section-prompts.nw-prompt-gallery .nw-gallery-theme {
+    --g-accent:#406a68;--g-warm:#edf3ef;min-width:0;
+    padding:clamp(13px,1.9vw,24px) 0 clamp(10px,2.1vw,25px);scroll-margin-top:calc(var(--total-header-height,112px) + 10px);
+  }
+  .nw-gallery-theme:is([data-theme-id="2"],[data-theme-id="7"],[data-theme-id="12"]) {--g-accent:#786139!important;--g-warm:#f6f1e7!important}
+  .nw-gallery-theme:is([data-theme-id="3"],[data-theme-id="8"],[data-theme-id="13"]) {--g-accent:#4e6282!important;--g-warm:#edf1f7!important}
+  .nw-gallery-theme:is([data-theme-id="4"],[data-theme-id="9"],[data-theme-id="14"]) {--g-accent:#82574a!important;--g-warm:#f8f0ec!important}
+  .nw-gallery-theme:is([data-theme-id="5"],[data-theme-id="10"]) {--g-accent:#696081!important;--g-warm:#f3eff7!important}
+  #section-prompts.nw-prompt-gallery .nw-note-group-title {
+    display:flex;align-items:baseline;gap:5px 13px;flex-wrap:wrap;
+    font:660 clamp(1.12rem,1.9vw,1.43rem)/1.3 var(--nb-font);letter-spacing:-.03em;
+    color:var(--g-ink);margin:0 0 13px;overflow-wrap:anywhere
+  }
+  #section-prompts.nw-prompt-gallery .nw-theme-nepali {
+    color:var(--g-muted);font:460 .82rem/1.48 "Nepali Reference",sans-serif;letter-spacing:0;
+  }
+  #section-prompts.nw-prompt-gallery .nw-gallery-grid {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:var(--gallery-gap);min-width:0;
+  }
+  #section-prompts.nw-prompt-gallery #prompts-list-container .prompt-card {
+    min-width:0;display:flex;align-items:stretch;margin:0;padding:0;border:0;
+  }
+  #section-prompts.nw-prompt-gallery #prompts-list-container .prompt-card>.nw-note-row {
+    --cg:var(--g-accent,#46666a);--sw:var(--g-warm,#eff3ef);
+    position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;
+    justify-content:flex-start;gap:0;margin:0;width:100%;min-width:0;height:100%;min-height:155px;
+    padding:15px clamp(13px,1.55vw,21px) 17px;
+    border:1px solid var(--g-line);border-radius:12px;background:var(--g-paper);color:var(--g-ink);
+    text-align:start;box-shadow:0 1px 2px #26343304;overflow:visible;
+    transition:border-color .14s ease,background-color .14s ease,box-shadow .14s ease;
+  }
+  #section-prompts.nw-prompt-gallery .nw-note-row::after {
+    content:"";position:absolute;width:12px;height:12px;inset:15px 15px auto auto;border:0;border-radius:0;
+    background:var(--g-muted);opacity:.75;pointer-events:none;
+    -webkit-mask:var(--g-arrow) center/contain no-repeat;mask:var(--g-arrow) center/contain no-repeat;
+    --g-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 12.5 12 4m-6.5 0H12v6.5'/%3E%3C/svg%3E");
+  }
+  #section-prompts.nw-prompt-gallery .nw-note-kicker {
+    display:flex;align-items:center;gap:5px;min-height:17px;max-width:calc(100% - 20px);
+    padding:0;color:var(--g-muted);font:590 .72rem/1.35 var(--nb-font);font-variant-numeric:tabular-nums;
+    margin:0 0 13px;
+  }
+  #section-prompts.nw-prompt-gallery .nw-note-kicker::before {
+    content:"";display:block;width:14px;height:2px;border-radius:2px;background:var(--cg);
+  }
+  #section-prompts.nw-prompt-gallery .nw-note-state {
+    margin:0 0 0 2px;padding:2px 5px;border-radius:4px;
+    color:var(--nb-blue);background:var(--nb-active);font:600 .66rem/1.25 var(--nb-font);
+  }
+  #section-prompts.nw-prompt-gallery .nw-note-title {
+    flex:0 1 auto;max-width:100%;margin:0;overflow-wrap:break-word;word-break:normal;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+    font:590 clamp(1.02rem,1.3vw,1.15rem)/1.52 "Nepali Reference","Kohinoor Devanagari",sans-serif;letter-spacing:0;
+  }
+  #section-prompts.nw-prompt-gallery .nw-note-preview {
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;
+    text-overflow:ellipsis;margin:5px 0 0;color:var(--g-muted);font:430 .81rem/1.52 var(--nb-font);max-width:100%;
+  }
+  #section-prompts.nw-prompt-gallery.writing-hide-english .prompt-english-help,
+  .writing-hide-english #section-prompts.nw-prompt-gallery .prompt-english-help {display:none}
+  #section-prompts.nw-prompt-gallery .prompts-empty-search {padding:28px 0 50px}
+  #section-prompts.nw-prompt-gallery .nw-note-row:focus-visible {
+    outline:2px solid var(--nb-blue);outline-offset:3px;
+  }
+  #section-prompts.nw-prompt-gallery .nw-note-row mark {color:inherit;background:transparent}
+  /* Focus: a full-sized sheet for ONE prompt; optional supports occupy its side margin. */
+  body.ed-writing #section-prompts.nw-prompt-gallery[data-pane="editor"] {
+    --nb-pad:clamp(20px,4.4vw,58px);max-width:69rem;min-height:0;padding-top:clamp(15px,2.6vw,31px);
+  }
+  body.ed-writing #section-prompts.nw-prompt-gallery #prompt-drawer-modal.nw-notebook-page[open] {
+    position:relative;display:block;width:100%;max-width:none;
+    border:1px solid var(--g-line);border-radius:15px;background:var(--g-paper);box-shadow:0 2px 6px #202e3606;
+  }
+  #section-prompts.nw-prompt-gallery #drawer-close-btn.nw-notebook-back {
+    display:inline-flex;align-items:center;min-height:39px;color:var(--nb-blue);font:610 .83rem/1.35 var(--nb-font);
+    background:transparent;border:0;padding:3px 5px;
+  }
+  #section-prompts.nw-prompt-gallery .drawer-topline {
+    min-height:54px;gap:12px;justify-content:flex-start;padding:6px clamp(15px,2.3vw,28px);border-bottom:1px solid var(--g-faint);
+  }
+  #section-prompts.nw-prompt-gallery .drawer-topline #drawer-title {color:var(--g-muted);font-size:.74rem}
+  #section-prompts.nw-prompt-gallery .drawer-header {padding:clamp(21px,3vw,36px) var(--nb-pad) 12px}
+  #section-prompts.nw-prompt-gallery .drawer-badge-cat {
+    margin:0 0 7px;color:var(--g-muted);font:560 .82rem/1.4 "Nepali Reference",var(--nb-font);
+  }
+  #section-prompts.nw-prompt-gallery .nw-focus-title {
+    max-width:44ch;margin:0;color:var(--g-ink);font:650 clamp(1.55rem,2.7vw,2.1rem)/1.43 "Nepali Reference","Kohinoor Devanagari",sans-serif;
+    overflow-wrap:anywhere;text-wrap:pretty;letter-spacing:0;
+  }
+  #section-prompts.nw-prompt-gallery .nw-question-details {
+    margin:12px 0 0;color:var(--g-muted);font:490 .82rem/1.48 var(--nb-font);max-width:76ch;
+  }
+  #section-prompts.nw-prompt-gallery .nw-question-details>summary {
+    width:fit-content;min-height:32px;display:flex;align-items:center;gap:7px;
+    border:0;border-radius:4px;padding:4px 1px;list-style:none;color:var(--nb-blue);font-weight:590;
+  }
+  #section-prompts.nw-prompt-gallery .nw-question-details>summary::-webkit-details-marker {display:none}
+  #section-prompts.nw-prompt-gallery .nw-question-details>summary::before {
+    content:"";width:6px;height:6px;display:block;flex:none;border:solid currentColor;border-width:0 1.4px 1.4px 0;
+    margin-inline:1px 3px;transform:rotate(-45deg)
+  }
+  #section-prompts.nw-prompt-gallery .nw-question-details[open]>summary::before {transform:rotate(45deg) translate(-1px,-1px)}
+  #section-prompts.nw-prompt-gallery .nw-full-question {max-width:74ch;margin:5px 0 2px;padding:5px 0 6px 15px;border-inline-start:2px solid var(--g-line)}
+  #section-prompts.nw-prompt-gallery .nw-full-question #drawer-prompt-nepali {
+    margin:0;font:460 1.01rem/1.8 "Nepali Reference",sans-serif;color:var(--g-ink);
+  }
+  #section-prompts.nw-prompt-gallery .nw-full-question #drawer-prompt-english {
+    margin:7px 0 0;font:440 .86rem/1.59 var(--nb-font);color:var(--g-muted);
+  }
+  #section-prompts.nw-prompt-gallery .nw-notebook-page mark {
+    padding:.01em .08em;border-radius:.13em;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+    background:#f5e7b6;color:#343226;
+  }
+  [data-theme="dark"] #section-prompts.nw-prompt-gallery .nw-notebook-page mark {background:#5d5033;color:#fff0c4}
+  #section-prompts.nw-prompt-gallery .nw-compose-editor #drawer-textarea {min-height:clamp(230px,33vh,370px)}
+  #section-prompts.nw-prompt-gallery .drawer-body.nw-compose {padding:0 var(--nb-pad) 25px}
+  #section-prompts.nw-prompt-gallery .nw-compose-toolbar {padding:7px 0 12px}
+  #section-prompts.nw-prompt-gallery .drawer-footer {min-height:44px;align-content:center}
+}
+@media screen and (hover:hover) {
+  #section-prompts.nw-prompt-gallery #prompts-list-container .prompt-card>.nw-note-row:hover {
+    background:color-mix(in srgb,var(--sw) 27%,var(--g-paper));border-color:color-mix(in srgb,var(--cg) 43%,var(--g-line));box-shadow:0 2px 8px #1f313409;
+  }
+  [data-theme="dark"] #section-prompts.nw-prompt-gallery #prompts-list-container .prompt-card>.nw-note-row:hover {background:var(--nb-hover);border-color:var(--nb-muted)}
+}
+@media screen and (min-width:1250px) {
+  #section-prompts.nw-prompt-gallery .nw-gallery-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media screen and (max-width:879px) {
+  #section-prompts.nw-prompt-gallery .nw-gallery-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:600px) {
+  body.ed-writing #section-prompts.nw-prompt-gallery {padding:18px clamp(12px,4vw,21px) 42px}
+  #section-prompts.nw-prompt-gallery .nw-gallery-heading {padding:0 0 13px}
+  #section-prompts.nw-prompt-gallery .prompts-filter-bar {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:6px;padding-top:11px}
+  #section-prompts.nw-prompt-gallery .prompts-search-container {min-width:0}
+  #section-prompts.nw-prompt-gallery :is(.prompts-search-input,.prompts-category-select) {width:100%;min-width:0;max-width:100%;height:41px;min-height:41px;font-size:1rem}
+  #section-prompts.nw-prompt-gallery .nw-note-group-title {display:grid;gap:3px;margin-bottom:11px}
+  #section-prompts.nw-prompt-gallery .nw-gallery-theme {padding-top:14px}
+  #section-prompts.nw-prompt-gallery .nw-gallery-grid {grid-template-columns:minmax(0,1fr);gap:9px}
+  #section-prompts.nw-prompt-gallery #prompts-list-container .prompt-card>.nw-note-row {min-height:114px;padding:12px 14px}
+  #section-prompts.nw-prompt-gallery .nw-note-kicker {margin-bottom:7px}
+  #section-prompts.nw-prompt-gallery .nw-note-title {-webkit-line-clamp:2;font-size:1.08rem;line-height:1.48}
+  #section-prompts.nw-prompt-gallery .nw-note-preview {margin-top:3px;line-height:1.45}
+  body.ed-writing #section-prompts.nw-prompt-gallery[data-pane="editor"] {--nb-pad:clamp(14px,4.7vw,24px);padding:10px clamp(6px,2vw,12px) 28px}
+  #section-prompts.nw-prompt-gallery .drawer-topline {padding:5px 10px;gap:5px}
+  #section-prompts.nw-prompt-gallery .drawer-header {padding:19px var(--nb-pad) 4px}
+  #section-prompts.nw-prompt-gallery .nw-focus-title {font-size:1.47rem;line-height:1.48}
+  #section-prompts.nw-prompt-gallery .nw-question-details {margin-top:5px}
+  #section-prompts.nw-prompt-gallery .nw-compose-editor #drawer-textarea {min-height:clamp(205px,30vh,275px)}
+  #section-prompts.nw-prompt-gallery .drawer-body.nw-compose {padding-bottom:16px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #section-prompts.nw-prompt-gallery *,#section-prompts.nw-prompt-gallery *::before,#section-prompts.nw-prompt-gallery *::after {transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+@media screen {
+  #section-prompts.nw-prompt-gallery .nw-gallery-home {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"heading heading" "tabs tabs" "filters english" "collection collection";align-items:center;
+  }
+  .nw-gallery-home>.nw-gallery-heading {grid-area:heading}
+  .nw-gallery-home>.prompts-list-views {grid-area:tabs}
+  .nw-gallery-home>.prompts-filter-bar {grid-area:filters}
+  .nw-gallery-home>.prompts-main-container {grid-area:collection}
+  #section-prompts.nw-prompt-gallery .nw-gallery-home>.prompts-english-toggle {grid-area:english;justify-self:end;align-self:end;min-height:39px}
+  #section-prompts.nw-prompt-gallery .nw-note-kicker::before {display:none}
+  #section-prompts.nw-prompt-gallery .nw-note-row::after {opacity:0;transition:opacity .15s ease}
+  #section-prompts.nw-prompt-gallery .nw-note-row:is(:hover,:focus-visible)::after {opacity:.85}
+  #section-prompts.nw-prompt-gallery .nw-note-group-title {align-items:center}
+  #section-prompts.nw-prompt-gallery .nw-theme-emblem {
+    --g-ic:var(--g-accent,#45666a);width:37px;height:37px;flex:0 0 37px;
+    display:inline-flex;align-items:center;justify-content:center;
+    border-radius:10px;background:var(--g-warm,#edf3ef);color:var(--g-ic);
+  }
+  #section-prompts.nw-prompt-gallery .nw-theme-emblem svg {display:block;width:25px;height:25px}
+  #section-prompts.nw-prompt-gallery .nw-theme-count {
+    margin-inline-start:auto;color:var(--g-muted);font:500 .74rem/1.4 var(--nb-font);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  #section-prompts.nw-prompt-gallery .nw-focus-title-en {
+    color:var(--g-muted);font:470 clamp(.91rem,1.4vw,1.08rem)/1.48 var(--nb-font);
+    margin:5px 0 0;max-width:74ch;
+  }
+  #section-prompts.nw-prompt-gallery .nw-roman-input {
+    margin:8px 0 0;font:.82rem/1.5 var(--nb-font);color:var(--g-muted);
+  }
+  #section-prompts.nw-prompt-gallery .nw-roman-input>summary {
+    cursor:pointer;width:fit-content;min-height:34px;align-content:center;color:var(--nb-blue);
+  }
+  #section-prompts.nw-prompt-gallery .nw-roman-body {
+    display:grid;grid-template-columns:minmax(0,1fr);max-width:40rem;gap:5px;margin:3px 0 9px;
+    padding:12px 14px;border-radius:8px;border:1px solid var(--g-line);background:var(--g-wash);
+  }
+  .nw-roman-body label {font-weight:600;font-size:.77rem}
+  .nw-roman-body p {margin:0}
+  .nw-roman-body input {width:100%;max-width:100%;min-height:40px;padding:6px 9px;font-size:1rem;border:1px solid var(--g-line);border-radius:6px;background:var(--g-paper);color:var(--g-ink)}
+  .nw-roman-body output {display:block;min-height:38px;padding:3px 0;font:500 1.06rem/1.7 "Nepali Reference",sans-serif;color:var(--g-ink);overflow-wrap:anywhere}
+  .nw-roman-actions {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .nw-roman-actions button {min-height:36px;padding:4px 9px;border-radius:6px;cursor:pointer;border:1px solid var(--g-line);background:var(--g-paper);color:var(--nb-blue);font:600 .78rem/1.3 var(--nb-font)}
+  .nw-roman-body .nw-roman-status:empty {display:none}
+}
+@media screen and (max-width:700px) {
+  #section-prompts.nw-prompt-gallery .nw-gallery-home {grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "tabs" "filters" "english" "collection"}
+  #section-prompts.nw-prompt-gallery .nw-gallery-home>.prompts-english-toggle {justify-self:start;min-height:30px}
+}
+@media screen and (max-width:600px) {
+  #section-prompts.nw-prompt-gallery .nw-note-group-title:has(.nw-theme-emblem) {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 9px;align-items:center}
+  .nw-note-group-title .nw-theme-emblem {grid-row:1/3;grid-column:1}
+  .nw-note-group-title:has(.nw-theme-emblem)>[lang="en"] {grid-column:2;grid-row:1}
+  .nw-note-group-title:has(.nw-theme-emblem)>.nw-theme-nepali {grid-column:2;grid-row:2}
+  .nw-note-group-title:has(.nw-theme-emblem)>.nw-theme-count {grid-row:1/3;grid-column:3}
+}
+@media print {
+  .nw-prompt-gallery .nw-theme-emblem,.nw-prompt-gallery .nw-theme-count,.nw-prompt-gallery .nw-roman-input {display:none!important}
+}
+@media screen {
+  #section-prompts.nw-prompt-gallery .nw-roman-body #nw-roman-source {
+    display:block;width:100%;max-width:100%;min-height:66px;padding:7px 10px;
+    border:1px solid var(--g-line);border-radius:6px;background:var(--g-paper);color:var(--g-ink);
+    font:450 1rem/1.5 var(--nb-font);resize:vertical
+  }
+  #section-prompts.nw-prompt-gallery .nw-roman-body #nw-roman-preview {white-space:pre-wrap;overflow-wrap:anywhere}
+}
+@media screen and (min-width:880px) {
+  /* Heading and collection choice share a single row. Do not add a second
+     large masthead between the active site navigation and the actual cards. */
+  #section-prompts.nw-prompt-gallery .nw-gallery-home {
+    grid-template-areas:"heading tabs" "filters english" "collection collection";
+  }
+  #section-prompts.nw-prompt-gallery .nw-gallery-heading {
+    align-self:stretch;padding-bottom:15px;border-bottom:1px solid var(--g-line);
+  }
+  #section-prompts.nw-prompt-gallery .prompts-list-views {
+    height:100%;min-height:0;align-items:flex-end;justify-content:flex-end;gap:16px;
+  }
+  #section-prompts.nw-prompt-gallery .prompts-list-views button {
+    min-height:43px;padding-bottom:13px;
+  }
+}
+@media screen {
+  #section-prompts.nw-prompt-gallery .nw-theme-emblem {
+    width:26px;height:26px;flex-basis:26px;color:var(--g-accent,#45666a);background:currentColor;border-radius:0;opacity:.9
+  }
+  [data-theme="dark"] #section-prompts.nw-prompt-gallery .nw-theme-emblem {color:var(--g-muted)}
+  #section-prompts.nw-prompt-gallery .nw-focus-title[tabindex="-1"]:focus {outline:0}
+  #section-prompts.nw-prompt-gallery .nw-note-title {font-size:clamp(1.08rem,1.6vw,1.26rem)}
+  #section-prompts.nw-prompt-gallery .nw-note-preview {font-size:.85rem}
+  #section-prompts.nw-prompt-gallery .nw-roman-body #nw-roman-preview {
+    min-height:42px;padding:6px 10px;border:1px solid var(--g-line);border-radius:6px;
+    background:var(--g-paper);color:var(--g-ink);
+  }
+  #section-prompts.nw-prompt-gallery .nw-roman-body .nw-roman-actions {margin-top:4px}
+}
+@media screen and (min-width:880px) {
+  /* The question is a brief on the same page, not a tower above a distant editor. */
+  #section-prompts.nw-prompt-gallery .drawer-header {
+    display:grid;grid-template-columns:minmax(210px,.78fr) minmax(0,1.22fr);grid-template-rows:auto auto 1fr;
+    column-gap:clamp(26px,4vw,52px);padding-top:24px;padding-bottom:11px;align-items:start;
+  }
+  #section-prompts.nw-prompt-gallery .drawer-header .drawer-badge-cat {grid-column:1;grid-row:1;align-self:end}
+  #section-prompts.nw-prompt-gallery .drawer-header .nw-focus-title {grid-column:1;grid-row:2;max-width:100%}
+  #section-prompts.nw-prompt-gallery .drawer-header .nw-focus-title-en {grid-column:1;grid-row:3}
+  #section-prompts.nw-prompt-gallery .drawer-header .nw-question-details {grid-column:2;grid-row:1/4;width:100%;margin:0}
+  #section-prompts.nw-prompt-gallery .nw-full-question {padding:3px 0 2px 12px;margin-top:3px}
+}
+@media screen and (max-width:600px) {
+  #section-prompts.nw-prompt-gallery .nw-note-title {font-size:1.08rem}
+  #section-prompts.nw-prompt-gallery .drawer-header .nw-full-question {padding:1px 0 1px 11px}
+  #section-prompts.nw-prompt-gallery .drawer-header .nw-full-question #drawer-prompt-nepali {line-height:1.62}
+  #section-prompts.nw-prompt-gallery .drawer-header .nw-full-question #drawer-prompt-english {font-size:.85rem;line-height:1.47}
+  #section-prompts.nw-prompt-gallery .drawer-writing-heading {padding-top:9px}
+  #section-prompts.nw-prompt-gallery .drawer-header #drawer-toggle-english {min-height:26px}
+  #section-prompts.nw-prompt-gallery .nw-compose-toolbar {padding:3px 0 6px}
+  #section-prompts.nw-prompt-gallery .drawer-topline #drawer-title {font-size:.68rem}
+}
+
+/* The filter row should not wrap to two tall desktop lines simply because the
+   full theme label has a wide intrinsic select size. Stack only on phones. */
+@media screen and (min-width:761px) {
+  #section-prompts.nw-prompt-gallery .nw-gallery-home>.prompts-filter-bar {
+    display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:9px;
+    width:100%;max-width:690px;min-width:0;padding-block-start:12px;
+  }
+  #section-prompts.nw-prompt-gallery .prompts-filter-bar .prompts-search-container {min-width:0;width:100%;max-width:none}
+  #section-prompts.nw-prompt-gallery .prompts-filter-bar .prompts-category-select {min-width:0;width:100%;max-width:100%}
+  #section-prompts.nw-prompt-gallery .nw-gallery-home>.prompts-english-toggle {align-self:end;margin-inline-start:12px}
+  #section-prompts.nw-prompt-gallery #prompts-list-container .prompt-card>.nw-note-row {min-height:132px;padding-block:14px 16px}
+}

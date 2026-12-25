@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Damaru</title><desc id="d">A small double-headed hourglass drum has laced hide heads and two bead-tipped swinging cords.</desc>
+<path fill="#f6f1e5" d="M31 116C24 81 51 43 80 37c29-7 66 5 92-3 27-8 60-9 78 15 17 22 17 59-1 85-18 28-61 42-99 43-40 1-72 0-96-19-11-9-20-25-23-42Z"/>
+<ellipse cx="152" cy="169" rx="82" ry="8" fill="#ddd8c3"/>
+<g transform="rotate(-24 151 105)">
+<path fill="#80593c" d="M75 66c28 2 49 17 73 22 24-4 52-20 74-23v78c-27-2-53-19-74-23-23 5-50 21-73 23Z"/>
+<path fill="#ae5e43" d="M80 70c24 3 47 17 68 21 22-4 46-17 69-21v65c-23-3-48-17-68-19-19 3-48 16-69 20Z"/>
+<path fill="#c77b51" d="M83 76c22 5 44 16 65 19 22-2 43-13 66-19v12c-22 4-46 13-67 14-18-1-40-7-64-12Z"/>
+<g fill="none" stroke="#e5c886" stroke-width="3.3" stroke-linejoin="round"><path d="m83 72 56 34-57 22m6-52 54 25-61 9m8 31 53-30m73-39-61 36 60 22m-1-53-54 24 57 12m-7 27-54-28"/></g>
+<path fill="#c19958" d="M140 88c4 1 9 2 16-1v35c-6-2-11-2-16-1Z"/>
+<g fill="none" stroke="#64563e" stroke-width="2"><path d="m142 92 12 4m-12 2 12 4m-12 2 12 4m-12 2 12 4m-12 2 12 4"/></g>
+<ellipse cx="219" cy="104" rx="12" ry="40" fill="#795d40"/>
+<ellipse cx="219" cy="104" rx="8" ry="36" fill="#d4b58a"/>
+<ellipse cx="78" cy="104" rx="19" ry="41" fill="#865f40"/>
+<ellipse cx="77" cy="104" rx="16" ry="37" fill="#e7d1a6"/>
+<path d="M71 73c-8 12-10 38-4 54" fill="none" stroke="#b59368" stroke-width="2"/>
+</g>
+<g fill="none" stroke="#826142" stroke-width="2.8" stroke-linecap="round"><path d="M151 108c12 15 32 32 52 30 12-1 18-6 25-13m-83-21c-16-9-37-25-55-24-10 0-14 5-19 9"/></g>
+<circle cx="230" cy="123" r="6.5" fill="#ad6847"/><circle cx="69" cy="91" r="6" fill="#a96249"/>
+</svg>

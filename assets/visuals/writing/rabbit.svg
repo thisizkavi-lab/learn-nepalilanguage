@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Rabbit</title><desc id="d">A warm-grey rabbit sits in grass, one ear upright and the other tilted back.</desc>
+<path fill="#f7f2e7" d="M34 115c-4-30 17-66 55-78 28-9 56 0 85-8 31-9 62-4 79 20 20 28 12 68-12 96-24 28-65 33-103 34-45 1-96-12-104-64Z"/>
+<ellipse cx="145" cy="175" rx="91" ry="5" fill="#e3deca"/>
+<path d="M51 170c-3-10-4-16-2-22 5 8 7 13 7 20 1-6 5-10 10-13-1 9-4 14-9 18Zm174 1c1-9 5-16 11-20-1 8-4 14-8 19l11-7c-2 6-5 9-10 11Z" fill="#99a17b"/>
+<path d="M170 93c-20-11-43-34-50-58-2-6-1-10 4-9 15 3 40 28 51 56Z" fill="#9b8a78"/>
+<path d="M169 83c-15-12-29-31-39-48 15 11 29 26 39 48Z" fill="#d6af91"/>
+<path d="M173 89c-14-25-17-54-8-70 2-5 6-4 9 0 10 15 11 43 7 67Z" fill="#b9aa96"/>
+<path d="M173 74c-7-20-8-38-5-50 6 11 8 35 5 50Z" fill="#dcae91"/>
+<path d="M80 127c-9-9-21-4-22 5-7 6-6 15 0 19 4 4 12 4 19 0Z" fill="#c6bdab"/>
+<path d="M79 128c-5-5-12-5-15-1-5 3-6 8-4 12 3-4 9-5 15-4Z" fill="#e6ddc8"/>
+<path d="M76 144c-2-21 12-43 31-52 17-9 34-10 49-5l12-5c10-8 23-9 34-4 8 4 12 10 15 18 4 5 12 6 13 11 1 6-5 11-13 13-7 3-16 1-22 0l-9 16c-3 9-4 19-3 28 9-1 16 0 19 4 2 4-1 6-6 6h-25l-4-5c-6 3-12 5-23 5h-39c-16 1-27-12-29-30Z" fill="#b8a58e"/>
+<path d="M93 120c6-15 20-24 38-26 11-2 21-1 29 2-6 2-11 4-17 8-18-4-37 1-50 16Z" fill="#c7b69f"/>
+<path d="M186 115c12-3 22 1 31 0l9-4c-1 6-6 8-11 10-7 2-14 0-20 0l-10 21c0-8 0-17 1-27Z" fill="#e0cfb8"/>
+<path d="M109 133c4-15 27-21 40-11 11 9 10 27-4 37l-8 5 16-1c7 0 14 1 16 5 2 4-2 6-8 6h-49c-11-3-13-9-12-16" fill="#c2af97"/>
+<path d="M116 128c8-10 23-12 33-5 12 9 9 26-5 35m10 7 8 2" fill="none" stroke="#96816c" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="203" cy="95" rx="3.6" ry="4.1" fill="#413a32"/><circle cx="204" cy="94" r="1" fill="#f6efdf"/>
+<path d="M223 106q5-4 8 0-1 4-5 5Z" fill="#8b6654"/><path d="m218 112 14 2m-12 1 12 4" fill="none" stroke="#96816e" stroke-width="1.35" stroke-linecap="round"/>
+</svg>

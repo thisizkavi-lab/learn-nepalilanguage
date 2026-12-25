@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Sorrow</title><desc id="d">A person looking down, with a tear on the cheek and one hand resting beside the face.</desc>
+<path fill="#f7f2e7" d="M39 107C37 73 63 44 100 36c35-8 67-16 104-5 32 10 55 37 54 72-2 39-33 63-77 71-44 8-96 8-123-17-12-12-18-31-19-50Z"/>
+
+<path d="M62 181c4-29 13-45 37-55l29-10 33-1 34 12c21 8 34 28 37 54-52 9-116 9-170 0Z" fill="#68847d"/>
+<path d="M126 112h33l1 11 12 5c-2 11-12 17-23 15-12-2-22-9-24-15Z" fill="#ae795c"/>
+<path d="M117 84c-9-5-14 1-12 11 1 7 6 12 13 11 4 15 15 26 31 29 15 3 28-4 34-19l6-20c6-18 2-40-15-50-16-10-38-6-52 4-11 8-13 22-5 34Z" fill="#cc9470"/>
+<path d="M115 87c-9-3-11 7-5 12m9 6c0 11 5 19 13 24" fill="none" stroke="#a87558" stroke-width="3" stroke-linecap="round"/>
+<path d="M110 90c-8-6-12-20-10-31 2-13 10-27 22-32 8-4 16-5 25-4 15-5 35 0 45 13 9 13 8 26 2 38-3 6-7 10-10 13l-3-12c3-8 2-17-2-24-9 7-23 11-33 10 5-2 8-6 10-10-14 10-28 14-36 14-3 8-3 15-3 21Z" fill="#483d34"/>
+<path d="M110 54c5-11 13-17 24-18m15-4q12-4 24 1" fill="none" stroke="#6c5746" stroke-width="3.3" stroke-linecap="round"/>
+<g fill="none" stroke-linecap="round"><path d="M127 84q7 3 14-3m16 1q5 5 13 5" stroke="#685043" stroke-width="3.4"/><path d="M128 93q5 6 13 4m16 2q5 4 10 1" stroke="#54433a" stroke-width="2.8"/><path d="m149 94-4 13 5 2m-14 10q8-5 15-1" stroke="#97664e" stroke-width="2.4"/></g>
+<path d="M131 99q-6 9-5 12c2 5 8 4 9-1 1-4-3-8-4-11Z" fill="#9abfc4"/><path d="M129 107q-1 3 0 4" fill="none" stroke="#e0eee7" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M179 165c-2-13-3-23-6-32-4-4-8-10-7-16l5-16c2-4 5-2 4 1l-2 10 9-19c2-3 5-2 4 2l-5 15 8-15c2-3 5-1 3 3l-6 15 7-11c2-3 5-1 3 3l-8 16c-1 5-2 9-5 13l8 26Z" fill="#d6a080"/>
+<path d="m174 149 15-4 17 37-30 3Z" fill="#7c9690"/><path d="m123 130 12 14m24 1 10-11" fill="none" stroke="#526e68" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

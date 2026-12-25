@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Hexagon</title><desc id="d">One flat, regular six-sided shape with a small mark at each of its six corners.</desc>
+<path fill="#f7f2e7" d="M37 118c-7-29 7-59 36-72 27-13 46-8 69-16 34-13 73-14 97 7 23 21 26 60 11 89-19 37-58 50-105 51-40 0-95-7-108-59Z"/>
+<path d="M70 171c36-4 109-5 157-1-18 6-118 10-157 1Z" fill="#e5deca"/>
+<!-- One face: count six edges, not the faces of a cube. -->
+<path d="M113 41h74l37 64-37 64h-74l-37-64Z" fill="#d7b26b" stroke="#95744a" stroke-linejoin="round" stroke-width="3"/>
+<path d="M116 47h68l34 58-34 58h-68l-34-58Z" fill="#e8c986"/>
+<g fill="#715b44"><circle cx="113" cy="41" r="4"/><circle cx="187" cy="41" r="4"/><circle cx="224" cy="105" r="4"/><circle cx="187" cy="169" r="4"/><circle cx="113" cy="169" r="4"/><circle cx="76" cy="105" r="4"/></g>
+</svg>

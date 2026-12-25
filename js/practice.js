@@ -1,5 +1,15 @@
-// Nepali Writing Practice - Character Data & Logic
-
+"use strict";
+function worksheetElement(id) {
+    const node = document.getElementById(id);
+    if (!node)
+        throw new Error('Missing writing worksheet element: ' + id);
+    return node;
+}
+function splitWorksheetKey(key) {
+    const separator = key.lastIndexOf('-');
+    // All keys are created locally from a WorksheetType and a numeric inventory index.
+    return [key.slice(0, separator), Number(key.slice(separator + 1))];
+}
 const VOWELS = [
     { char: 'अ', roman: 'a', name: 'A' },
     { char: 'आ', roman: 'aa', name: 'Aa' },
@@ -15,7 +25,6 @@ const VOWELS = [
     { char: 'अं', roman: 'am', name: 'Am' },
     { char: 'अः', roman: 'ah', name: 'Ah' },
 ];
-
 const CONSONANTS = [
     // Ka-varga
     { char: 'क', roman: 'ka', name: 'Ka', group: 'क-वर्ग' },
@@ -61,7 +70,6 @@ const CONSONANTS = [
     { char: 'त्र', roman: 'tra', name: 'Tra', group: 'संयुक्त' },
     { char: 'ज्ञ', roman: 'gya', name: 'Gya', group: 'संयुक्त' },
 ];
-
 // Vowel markers (matras) used in Barakhari
 const MATRAS = [
     { matra: '', vowel: 'अ', roman: 'a', name: '(inherent)' },
@@ -77,7 +85,6 @@ const MATRAS = [
     { matra: 'ं', vowel: 'अं', roman: 'am', name: 'anusvara' },
     { matra: 'ः', vowel: 'अः', roman: 'ah', name: 'visarga' },
 ];
-
 // Generate all 432 Barakhari combinations
 const BARAKHARI = [];
 CONSONANTS.forEach((cons, ci) => {
@@ -95,7 +102,6 @@ CONSONANTS.forEach((cons, ci) => {
         });
     });
 });
-
 // ─── Nepali Numerals ───
 const NUMERALS = [
     { char: '०', roman: '0', name: 'Zero' },
@@ -109,7 +115,6 @@ const NUMERALS = [
     { char: '८', roman: '8', name: 'Eight' },
     { char: '९', roman: '9', name: 'Nine' },
 ];
-
 // ─── Special Marks / Symbols ───
 const SPECIAL_MARKS = [
     { char: 'ँ', roman: 'chandrabindu', name: 'Chandrabindu (nasalisation)' },
@@ -120,7 +125,6 @@ const SPECIAL_MARKS = [
     { char: '॥', roman: 'deergh viram', name: 'Deergh Viram (double stop)' },
     { char: 'ॐ', roman: 'om', name: 'Om' },
 ];
-
 // ─── Conjunct / Half Consonants (संयुक्त व्यञ्जन) ───
 const CONJUNCTS = [
     // Common half-consonant + consonant combinations
@@ -173,7 +177,6 @@ const CONJUNCTS = [
     { char: 'ह्र', roman: 'hra', name: 'Ha+Ra', group: 'Common' },
     { char: 'ल्प', roman: 'lpa', name: 'La+Pa', group: 'Common' },
 ];
-
 // ─── Common Words (demonstrating conjuncts, half-consonants, special marks) ───
 const COMMON_WORDS = [
     // Words with conjuncts
@@ -221,59 +224,48 @@ const COMMON_WORDS = [
     { char: 'प्रज्ञा', roman: 'pragyā', name: 'wisdom/intellect' },
     { char: 'श्रद्धा', roman: 'shraddhā', name: 'faith/devotion' },
 ];
-
 const GRID_COLS = 10;
 const GRID_ROWS = 2;
-
 // State
 const selectedChars = new Set();
-
 document.addEventListener('DOMContentLoaded', () => {
     renderSidebar();
     setupControls();
 });
-
 function renderSidebar() {
-    const vowelGrid = document.getElementById('vowel-grid');
-    const consonantGrid = document.getElementById('consonant-grid');
-    const barakhariContainer = document.getElementById('barakhari-container');
-    const numeralGrid = document.getElementById('numeral-grid');
-    const specialGrid = document.getElementById('special-grid');
-    const conjunctGrid = document.getElementById('conjunct-grid');
-    const wordGrid = document.getElementById('word-grid');
-
+    const vowelGrid = worksheetElement('vowel-grid');
+    const consonantGrid = worksheetElement('consonant-grid');
+    const barakhariContainer = worksheetElement('barakhari-container');
+    const numeralGrid = worksheetElement('numeral-grid');
+    const specialGrid = worksheetElement('special-grid');
+    const conjunctGrid = worksheetElement('conjunct-grid');
+    const wordGrid = worksheetElement('word-grid');
     VOWELS.forEach((v, i) => {
         const btn = createCharButton(v, 'vowel', i);
         vowelGrid.appendChild(btn);
     });
-
     CONSONANTS.forEach((c, i) => {
         const btn = createCharButton(c, 'consonant', i);
         consonantGrid.appendChild(btn);
     });
-
     // Render Barakhari grouped by consonant
     renderBarakhariSidebar(barakhariContainer);
-
     // Numerals
     NUMERALS.forEach((n, i) => {
         const btn = createCharButton(n, 'numeral', i);
         numeralGrid.appendChild(btn);
     });
-
     // Special Marks
     SPECIAL_MARKS.forEach((s, i) => {
         const btn = createCharButton(s, 'special', i);
         specialGrid.appendChild(btn);
     });
-
     // Conjuncts
     CONJUNCTS.forEach((c, i) => {
         const btn = createCharButton(c, 'conjunct', i);
         btn.classList.add('char-btn-small');
         conjunctGrid.appendChild(btn);
     });
-
     // Common Words
     COMMON_WORDS.forEach((w, i) => {
         const btn = createCharButton(w, 'word', i);
@@ -281,22 +273,19 @@ function renderSidebar() {
         wordGrid.appendChild(btn);
     });
 }
-
 function renderBarakhariSidebar(container) {
     // Group by consonant index
     const groups = {};
     BARAKHARI.forEach((b, i) => {
-        if (!groups[b.consIndex]) groups[b.consIndex] = [];
+        if (!groups[b.consIndex])
+            groups[b.consIndex] = [];
         groups[b.consIndex].push({ data: b, globalIndex: i });
     });
-
-    Object.keys(groups).forEach(ci => {
+    Object.keys(groups).map(Number).forEach(ci => {
         const items = groups[ci];
         const cons = CONSONANTS[ci];
-
         const row = document.createElement('div');
         row.className = 'barakhari-row';
-
         // Row header
         const rowHeader = document.createElement('div');
         rowHeader.className = 'barakhari-row-header';
@@ -306,34 +295,33 @@ function renderBarakhariSidebar(container) {
             <button class="barakhari-row-btn" data-action="clear" data-cons="${ci}" title="Clear ${cons.char}">−</button>
         `;
         row.appendChild(rowHeader);
-
         // Character grid for this consonant
         const grid = document.createElement('div');
         grid.className = 'barakhari-char-grid';
-
         items.forEach(({ data, globalIndex }) => {
             const btn = createCharButton(data, 'barakhari', globalIndex);
             btn.classList.add('char-btn-small');
             grid.appendChild(btn);
         });
-
         row.appendChild(grid);
         container.appendChild(row);
     });
-
     // Wire up row select/clear buttons
     container.addEventListener('click', (e) => {
-        const btn = e.target.closest('.barakhari-row-btn');
-        if (!btn) return;
+        const btn = e.target instanceof Element ? e.target.closest('.barakhari-row-btn') : null;
+        if (!btn)
+            return;
         const action = btn.dataset.action;
-        const ci = parseInt(btn.dataset.cons);
+        const ci = Number(btn.dataset.cons);
+        if (!Number.isInteger(ci) || ci < 0 || ci >= CONSONANTS.length)
+            return;
         const startIdx = ci * MATRAS.length;
         const endIdx = startIdx + MATRAS.length;
-
         for (let i = startIdx; i < endIdx; i++) {
             if (action === 'select') {
                 selectedChars.add(`barakhari-${i}`);
-            } else {
+            }
+            else {
                 selectedChars.delete(`barakhari-${i}`);
             }
         }
@@ -341,121 +329,107 @@ function renderBarakhariSidebar(container) {
         renderWorksheet();
     });
 }
-
 function createCharButton(data, type, index) {
     const btn = document.createElement('button');
     btn.className = 'char-btn';
     btn.textContent = data.char;
     btn.dataset.type = type;
-    btn.dataset.index = index;
+    btn.dataset.index = String(index);
     btn.title = `${data.roman} (${data.name})`;
-
     btn.addEventListener('click', () => {
         const key = `${type}-${index}`;
         if (selectedChars.has(key)) {
             selectedChars.delete(key);
             btn.classList.remove('selected');
-        } else {
+        }
+        else {
             selectedChars.add(key);
             btn.classList.add('selected');
         }
         renderWorksheet();
     });
-
     return btn;
 }
-
 function setupControls() {
     // Select All / Clear buttons
-    document.getElementById('select-all-vowels').addEventListener('click', () => {
+    worksheetElement('select-all-vowels').addEventListener('click', () => {
         VOWELS.forEach((_, i) => selectedChars.add(`vowel-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-
-    document.getElementById('clear-vowels').addEventListener('click', () => {
+    worksheetElement('clear-vowels').addEventListener('click', () => {
         VOWELS.forEach((_, i) => selectedChars.delete(`vowel-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-
-    document.getElementById('select-all-consonants').addEventListener('click', () => {
+    worksheetElement('select-all-consonants').addEventListener('click', () => {
         CONSONANTS.forEach((_, i) => selectedChars.add(`consonant-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-
-    document.getElementById('clear-consonants').addEventListener('click', () => {
+    worksheetElement('clear-consonants').addEventListener('click', () => {
         CONSONANTS.forEach((_, i) => selectedChars.delete(`consonant-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-
-    document.getElementById('select-all-barakhari').addEventListener('click', () => {
+    worksheetElement('select-all-barakhari').addEventListener('click', () => {
         BARAKHARI.forEach((_, i) => selectedChars.add(`barakhari-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-
-    document.getElementById('clear-barakhari').addEventListener('click', () => {
+    worksheetElement('clear-barakhari').addEventListener('click', () => {
         BARAKHARI.forEach((_, i) => selectedChars.delete(`barakhari-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-
     // Numerals
-    document.getElementById('select-all-numerals').addEventListener('click', () => {
+    worksheetElement('select-all-numerals').addEventListener('click', () => {
         NUMERALS.forEach((_, i) => selectedChars.add(`numeral-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-    document.getElementById('clear-numerals').addEventListener('click', () => {
+    worksheetElement('clear-numerals').addEventListener('click', () => {
         NUMERALS.forEach((_, i) => selectedChars.delete(`numeral-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-
     // Special Marks
-    document.getElementById('select-all-special').addEventListener('click', () => {
+    worksheetElement('select-all-special').addEventListener('click', () => {
         SPECIAL_MARKS.forEach((_, i) => selectedChars.add(`special-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-    document.getElementById('clear-special').addEventListener('click', () => {
+    worksheetElement('clear-special').addEventListener('click', () => {
         SPECIAL_MARKS.forEach((_, i) => selectedChars.delete(`special-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-
     // Conjuncts
-    document.getElementById('select-all-conjuncts').addEventListener('click', () => {
+    worksheetElement('select-all-conjuncts').addEventListener('click', () => {
         CONJUNCTS.forEach((_, i) => selectedChars.add(`conjunct-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-    document.getElementById('clear-conjuncts').addEventListener('click', () => {
+    worksheetElement('clear-conjuncts').addEventListener('click', () => {
         CONJUNCTS.forEach((_, i) => selectedChars.delete(`conjunct-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-
     // Common Words
-    document.getElementById('select-all-words').addEventListener('click', () => {
+    worksheetElement('select-all-words').addEventListener('click', () => {
         COMMON_WORDS.forEach((_, i) => selectedChars.add(`word-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-    document.getElementById('clear-words').addEventListener('click', () => {
+    worksheetElement('clear-words').addEventListener('click', () => {
         COMMON_WORDS.forEach((_, i) => selectedChars.delete(`word-${i}`));
         updateSidebarSelection();
         renderWorksheet();
     });
-
     // Print button
-    document.getElementById('print-btn').addEventListener('click', () => {
+    worksheetElement('print-btn').addEventListener('click', () => {
         window.print();
     });
-
     // Theme toggle
     const themeToggle = document.getElementById('theme-toggle');
     if (themeToggle) {
@@ -467,18 +441,15 @@ function setupControls() {
         });
     }
 }
-
 function updateSidebarSelection() {
-    document.querySelectorAll('.char-btn').forEach(btn => {
+    document.querySelectorAll('.char-btn[data-type][data-index]').forEach(btn => {
         const key = `${btn.dataset.type}-${btn.dataset.index}`;
         btn.classList.toggle('selected', selectedChars.has(key));
     });
 }
-
 function renderWorksheet() {
-    const worksheet = document.getElementById('worksheet');
+    const worksheet = worksheetElement('worksheet');
     worksheet.innerHTML = '';
-
     if (selectedChars.size === 0) {
         worksheet.innerHTML = `
             <div class="empty-state">
@@ -489,16 +460,15 @@ function renderWorksheet() {
         `;
         return;
     }
-
     // Sort selected chars in logical order
     const typeOrder = { vowel: 0, consonant: 1, barakhari: 2, numeral: 3, special: 4, conjunct: 5, word: 6 };
     const sorted = Array.from(selectedChars).sort((a, b) => {
-        const [typeA, idxA] = a.split('-');
-        const [typeB, idxB] = b.split('-');
-        if (typeA !== typeB) return typeOrder[typeA] - typeOrder[typeB];
-        return parseInt(idxA) - parseInt(idxB);
+        const [typeA, idxA] = splitWorksheetKey(a);
+        const [typeB, idxB] = splitWorksheetKey(b);
+        if (typeA !== typeB)
+            return typeOrder[typeA] - typeOrder[typeB];
+        return idxA - idxB;
     });
-
     const dataLookup = {
         vowel: VOWELS,
         consonant: CONSONANTS,
@@ -508,19 +478,16 @@ function renderWorksheet() {
         conjunct: CONJUNCTS,
         word: COMMON_WORDS,
     };
-
     sorted.forEach(key => {
-        const [type, idx] = key.split('-');
-        const data = dataLookup[type][parseInt(idx)];
+        const [type, idx] = splitWorksheetKey(key);
+        const data = dataLookup[type][idx];
         const block = createPracticeBlock(data);
         worksheet.appendChild(block);
     });
 }
-
 function createPracticeBlock(data) {
     const block = document.createElement('div');
     block.className = 'practice-block';
-
     // Header with character info
     const header = document.createElement('div');
     header.className = 'practice-header';
@@ -530,36 +497,32 @@ function createPracticeBlock(data) {
         ${data.group ? `<span class="practice-label"><strong>GROUP:</strong> <span class="practice-char-display">${data.group}</span></span>` : ''}
     `;
     block.appendChild(header);
-
     // Grid
     const grid = document.createElement('div');
     grid.className = 'practice-grid';
-
     for (let row = 0; row < GRID_ROWS; row++) {
         for (let col = 0; col < GRID_COLS; col++) {
             const cell = document.createElement('div');
             cell.className = 'practice-cell';
-
             const cellIndex = row * GRID_COLS + col;
-
             if (cellIndex === 0) {
                 // Reference: solid black
                 cell.classList.add('cell-reference');
                 cell.innerHTML = `<span class="cell-char">${data.char}</span>`;
-            } else if (cellIndex <= 2) {
+            }
+            else if (cellIndex <= 2) {
                 // Traceable: light gray
                 cell.classList.add('cell-trace');
                 cell.innerHTML = `<span class="cell-char">${data.char}</span>`;
-            } else {
+            }
+            else {
                 // Empty with crosshair guides
                 cell.classList.add('cell-empty');
                 cell.innerHTML = '<div class="crosshair"></div>';
             }
-
             grid.appendChild(cell);
         }
     }
-
     block.appendChild(grid);
     return block;
 }

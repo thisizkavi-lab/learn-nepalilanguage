@@ -1,0 +1,64 @@
+/* An A4 worksheet for a selected word or passage. Physical page rules are shared
+   by preview and PDF. No selectors alter the existing alphabet or prompts. */
+.npw-dialog,.npw-dialog *,.npw-page,.npw-page *,.npw-measure,.npw-measure * {box-sizing:border-box}
+.npw-measure,.npw-print-host {position:fixed;left:-40000px;top:0;width:210mm;visibility:hidden;pointer-events:none}
+.npw-dialog {position:fixed;inset:0;margin:auto;padding:0;width:min(870px,calc(100vw - 28px));height:min(94dvh,1080px);max-width:none;max-height:none;overscroll-behavior:contain;border:1px solid #aab3ad;border-radius:14px;background:#edf0ed;color:#23322c;box-shadow:0 14px 55px #172b2250;font:450 14px/1.45 system-ui,sans-serif}
+.npw-dialog[open] {display:flex;flex-direction:column}
+.npw-dialog::backdrop {background:#132b2466}
+.npw-dialog .npw-toolbar {display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:11px 16px;background:#fffefa;border-bottom:1px solid #d1d8d2}
+.npw-toolbar-title h2 {margin:0;font:675 18px/1.3 system-ui,sans-serif;letter-spacing:-.028em;color:#24352d}
+.npw-toolbar-title p {margin:1px 0 0;font:500 12px/1.45 system-ui,sans-serif;color:#53645a}
+.npw-actions {display:flex;align-items:center;gap:6px}
+.npw-dialog button {min-height:38px;padding:6px 12px;border:1px solid #c6cfc7;border-radius:7px;background:transparent;color:#293c31;font:600 13px/1.3 system-ui,sans-serif;cursor:pointer}
+.npw-dialog .npw-print {background:#24599d;color:#fff;border-color:#24599d}
+.npw-dialog button:focus-visible {outline:2px solid #1b65bd;outline-offset:2px}
+.npw-preview {display:flex;flex:1 1 auto;min-height:0;flex-direction:column;align-items:center;gap:16px;overflow:auto;padding:15px;overscroll-behavior:contain}
+.npw-wrap {position:relative;flex:none;box-sizing:content-box;box-shadow:0 2px 9px #1f36291a}
+.npw-wrap > .npw-page {position:absolute;top:0;left:0;transform:scale(var(--npw-scale,1));transform-origin:top left}
+.npw-page {display:flex;align-items:stretch;flex-direction:column;position:relative;width:210mm;height:296.5mm;margin:0;padding:13mm 15mm 10mm;border:0;border-radius:0;background:#fff;color:#28382f;font:450 10pt/1.35 system-ui,-apple-system,sans-serif;letter-spacing:normal;text-align:left;overflow:hidden;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.npw-page .npw-top {flex:none}
+.npw-page .npw-mast,.npw-page .npw-running,.npw-page .npw-foot {display:flex;align-items:baseline;justify-content:space-between;gap:4mm;color:#546158}
+.npw-page .npw-mast {border-bottom:1pt solid #2e4938;padding:0 0 2.8mm}
+.npw-page .npw-brand {color:#24392c;font:675 15pt/1.1 Georgia,serif;letter-spacing:-.045em}
+.npw-page .npw-imprint {font:600 8pt/1.3 "Nepali Reference",system-ui,sans-serif;letter-spacing:.02em}
+.npw-page .npw-label {display:flex;align-items:baseline;gap:2.5mm;margin:5mm 0 1mm}
+.npw-page .npw-eyebrow,.npw-page .npw-smalltag {color:#596a5d;font:650 7.6pt/1.3 system-ui,sans-serif;letter-spacing:.075em;text-transform:uppercase}
+.npw-page .npw-smalltag {border-left:.5pt solid #bdc7bf;padding-left:2.5mm}
+.npw-page .npw-title {margin:0 0 1.5mm;padding:0;color:#25392c;font:650 19pt/1.22 "Nepali Reference",system-ui,sans-serif;letter-spacing:-.025em}
+.npw-page .npw-meaning,.npw-page .npw-reading {max-width:100%;margin:0 0 1.25mm;padding:0;color:#465b4d;font:450 9.5pt/1.45 system-ui,sans-serif;overflow-wrap:break-word}
+.npw-page .npw-reading {font-size:8.5pt;color:#56685c}
+.npw-page .npw-notice {display:flex;align-items:baseline;gap:2.6mm;margin:1mm 0 0;color:#4c5d51;font-size:8.2pt;line-height:1.45}
+.npw-page .npw-notice b {font:600 10.4pt/1.45 "Nepali Reference",system-ui,sans-serif;color:#293d2e}
+.npw-page .npw-running {padding:3mm 0 .5mm;color:#304633;font:600 10pt/1.35 "Nepali Reference",system-ui,sans-serif}
+.npw-page .npw-running span:last-child {color:#637066;font:500 8pt/1.3 system-ui,sans-serif}
+.npw-page .npw-main {flex:1 1 0;min-width:0;min-height:0;margin-top:4mm;overflow:hidden}
+.npw-page .npw-pair-head,.npw-page .npw-pair {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6mm;align-items:start}
+.npw-page .npw-section-heading,.npw-page .npw-copy-head {display:flex;align-items:baseline;flex-wrap:wrap;column-gap:2mm;row-gap:1mm;min-height:7mm;margin:0;padding:1.5mm 0;border-top:.65pt solid #859887}
+.npw-page .npw-num {font:650 7pt/1.2 system-ui,sans-serif;letter-spacing:.06em;color:#647a68}
+.npw-page .npw-section-title {font:650 10pt/1.3 system-ui,sans-serif;color:#293d2d}
+.npw-page .npw-hint {font:450 8pt/1.35 system-ui,sans-serif;color:#5f6e62}
+.npw-page .npw-pair {width:100%;break-inside:avoid;page-break-inside:avoid}
+.npw-page .npw-model,.npw-page .npw-trace,.npw-page .npw-empty {min-width:0;line-height:0}
+.npw-page .npw-line-svg {position:static!important;display:block!important;inset:auto!important;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;overflow:visible;box-shadow:none}
+.npw-page .npw-copy-head {margin-top:3.5mm}
+.npw-page .npw-blank-row {min-height:0;line-height:0;break-inside:avoid}
+.npw-page .npw-blank-row .npw-blank-svg {height:100%!important;width:100%!important}
+.npw-page .npw-foot {min-height:8mm;flex:none;align-items:flex-end;padding-top:2.2mm;border-top:.5pt solid #c1cac1;font:500 7.8pt/1.35 system-ui,sans-serif;color:#59675d}
+.npw-page .npw-signature {display:flex;align-items:baseline;gap:2mm}
+.npw-page .npw-name-rule,.npw-page .npw-date-rule {display:block;min-height:2.3mm;width:37mm;margin-right:2.5mm;border-bottom:.5pt solid #a6b4a8}
+.npw-page .npw-date-rule {width:24mm}
+@media screen and (max-width:540px) {
+ .npw-dialog {width:100vw;height:100dvh;max-width:100%;margin:0;border:0;border-radius:0}
+ .npw-dialog .npw-toolbar {padding:8px 10px}
+ .npw-preview {padding:8px;gap:10px}
+ .npw-dialog button {min-height:42px;padding:6px 9px}
+}
+@page nwPassagePaper {size:A4 portrait;margin:0}
+@media print {
+ html:has(body[data-nw-passage-print]),html body.ed-writing[data-nw-passage-print] {display:block!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;max-width:none!important;max-height:none!important;overflow:visible!important;position:static!important;background:white!important;}
+ html body.ed-writing[data-nw-passage-print] > :not(#nw-passage-sheet-print-host) {display:none!important}
+ html body.ed-writing[data-nw-passage-print] > #nw-passage-sheet-print-host {page:nwPassagePaper;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;visibility:visible!important;overflow:visible!important;padding:0!important;margin:0!important;}
+ html body.ed-writing[data-nw-passage-print] #nw-passage-sheet-print-host .npw-page {page:nwPassagePaper;display:flex!important;transform:none!important;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
+ html body.ed-writing[data-nw-passage-print] #nw-passage-sheet-print-host .npw-page:last-child {break-after:auto;page-break-after:auto}
+ .npw-dialog::backdrop {display:none!important;background:transparent!important}
+}

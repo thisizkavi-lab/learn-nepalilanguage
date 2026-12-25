@@ -1,0 +1,108 @@
+/* Scoped selected-letter paper. There is no change to the multi-letter
+   worksheet or to the browser's normal print commands outside this sheet. */
+.nw-letter-sheet-v2, .nw-letter-sheet-v2 * {box-sizing:border-box}
+.nw-letter-sheet-v2 {--ink:#25352f;--dim:#52605a;--rule:#a5afa9;--pale:#d4dbd5;--paper:#fff;--ne:"Nepali Reference","Noto Sans Devanagari","Kohinoor Devanagari",Mangal,sans-serif;--ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-family:var(--ui);color:var(--ink);background:var(--paper)}
+.nw-letter-sheet-v2 :is(p,h3,h4,ol) {margin:0;padding:0}
+.nw-letter-sheet-v2 section,.nw-letter-sheet-v2 header,.nw-letter-sheet-v2 footer {min-width:0}
+.nw-letter-sheet-v2 .nw-letter-sheet-hero,.nw-letter-sheet-v2 .nw-letter-sheet-header,.nw-letter-sheet-v2 .nw-letter-sheet-footer,.nw-letter-sheet-v2 .nw-letter-sheet-fields,.nw-letter-sheet-v2 .nw-letter-sheet-field,.nw-letter-sheet-v2 .nw-letter-sheet-title,.nw-letter-sheet-v2 .nw-letter-sheet-section-title {display:flex;align-items:center}
+.nw-letter-sheet-v2 .nw-letter-sheet-header,.nw-letter-sheet-v2 .nw-letter-sheet-footer {justify-content:space-between}
+.nw-letter-sheet-v2 .nw-letter-sheet-header {border-bottom:1px solid var(--ink)}
+.nw-letter-sheet-v2 .nw-letter-sheet-footer {border-top:1px solid var(--rule);color:var(--dim)}
+.nw-letter-sheet-v2 .nw-letter-sheet-field-rule {display:block;flex:1;min-width:0;border-bottom:1px solid #85928b}
+.nw-letter-sheet-v2 .nw-letter-sheet-hero {min-width:0}
+.nw-letter-sheet-v2 .nw-letter-sheet-key,.nw-letter-sheet-v2 .nw-letter-sheet-example,.nw-letter-sheet-v2 .nw-letter-sheet-word-info {min-width:0}
+.nw-letter-sheet-v2 .nw-letter-sheet-example {display:flex;align-items:flex-start;justify-content:center;flex-flow:column}
+.nw-letter-sheet-v2 .nw-letter-sheet-kicker,.nw-letter-sheet-v2 .nw-letter-sheet-word-head,.nw-letter-sheet-v2 .nw-letter-sheet-number {font-family:var(--ui);letter-spacing:.09em;text-transform:uppercase}
+.nw-letter-sheet-v2 .nw-letter-sheet-illustration {position:relative;flex:none;display:grid;place-items:center;overflow:hidden}
+.nw-letter-sheet-v2 .nw-letter-sheet-illustration:has(>img) .nw-letter-sheet-art-fallback {display:none}
+.nw-letter-sheet-v2 img.nw-letter-sheet-art {display:block;object-fit:contain;width:100%;height:100%}
+.nw-letter-sheet-v2 .nw-letter-sheet-section-title {gap:.65em}
+.nw-letter-sheet-v2 .nw-letter-sheet-number {color:var(--dim);font-weight:650;font-variant-numeric:tabular-nums}
+.nw-letter-sheet-v2 .nw-letter-sheet-section-name {font-family:var(--ui);font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.nw-letter-sheet-v2 .nw-letter-sheet-hint {margin-inline-start:auto;color:var(--dim);text-align:end;line-height:1.2}
+.nw-letter-sheet-v2 .nw-letter-sheet-grid {display:block;width:100%;height:auto}
+.nw-letter-sheet-v2 .nw-letter-sheet-step-strip {display:grid;grid-template-columns:repeat(var(--nw-stages,5),minmax(0,1fr));list-style:none;min-height:0;align-items:stretch}
+.nw-letter-sheet-v2 .nw-letter-sheet-step {position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;border-top:1px solid var(--pale);border-bottom:1px solid var(--pale)}
+.nw-letter-sheet-v2 .nw-letter-sheet-step + .nw-letter-sheet-step {border-left:1px solid var(--pale)}
+.nw-letter-sheet-v2 .nw-letter-sheet-step-no {position:absolute;left:.4em;top:.3em;font:600 .65em/1 var(--ui);color:var(--dim)}
+.nw-letter-sheet-v2 .nw-letter-sheet-sequence-svg {display:block;min-height:0;max-width:100%;height:100%;width:auto}
+.nw-letter-sheet-v2 .nw-letter-sheet-word-head,.nw-letter-sheet-v2 .nw-letter-sheet-word-row {display:grid;grid-template-columns:minmax(0,36fr) minmax(0,30fr) minmax(0,34fr)}
+.nw-letter-sheet-v2 .nw-letter-sheet-word-head {color:var(--dim);font-weight:650;text-align:left}
+.nw-letter-sheet-v2 .nw-letter-sheet-word-list {display:grid;grid-template-rows:repeat(var(--nw-word-count,4),minmax(0,1fr));border-top:1px solid var(--rule)}
+.nw-letter-sheet-v2 .nw-letter-sheet-word-row {align-items:stretch;min-height:0}
+.nw-letter-sheet-v2 .nw-letter-sheet-word-row + .nw-letter-sheet-word-row {border-top:1px solid var(--pale)}
+.nw-letter-sheet-v2 .nw-letter-sheet-word-info {display:flex;justify-content:center;align-items:flex-start;flex-direction:column;padding-block:0;line-height:1.1}
+.nw-letter-sheet-v2 .nw-letter-sheet-word-form,.nw-letter-sheet-v2 .nw-letter-sheet-word-ghost,.nw-letter-sheet-v2 .nw-letter-sheet-word,.nw-letter-sheet-v2 .nw-letter-sheet-letter {font-family:var(--ne)}
+.nw-letter-sheet-v2 .nw-letter-sheet-word-roman,.nw-letter-sheet-v2 .nw-letter-sheet-word-gloss {color:var(--dim);line-height:1.2;overflow-wrap:anywhere}
+.nw-letter-sheet-v2 .nw-letter-sheet-word-trace,.nw-letter-sheet-v2 .nw-letter-sheet-word-blank {position:relative;display:flex;align-items:center;min-width:0;min-height:0}
+.nw-letter-sheet-v2 .nw-letter-sheet-word-trace::after,.nw-letter-sheet-v2 .nw-letter-sheet-word-blank::after {content:"";display:block;position:absolute;left:0;right:3%;bottom:17%;border-bottom:1px solid #9aa69e}
+.nw-letter-sheet-v2 .nw-letter-sheet-word-trace::before,.nw-letter-sheet-v2 .nw-letter-sheet-word-blank::before {content:"";display:block;position:absolute;left:0;right:3%;top:32%;border-top:1px dashed #cbd1ca}
+.nw-letter-sheet-v2 .nw-letter-sheet-word-ghost {position:relative;z-index:1;color:#a2aaa4;line-height:1.55}
+.nw-letter-sheet-v2 .nw-letter-sheet-source {color:var(--dim);text-decoration:none}
+
+/* The screen already has the interactive hero/lesson above: below it, keep
+   just the paper exercises. On a narrow screen the writing table scrolls
+   with the page; it does not force horizontal page scrolling. */
+@media screen {
+ #nw-letter-sheet .nw-letter-sheet-v2 {display:grid;gap:1.2rem;padding:.6rem clamp(.15rem,1.4vw,1rem);color:#25352f;background:#fff;border-radius:.6rem}
+ #nw-letter-sheet .nw-letter-sheet-v2 :is(.nw-letter-sheet-header,.nw-letter-sheet-hero,.nw-letter-sheet-sequence,.nw-letter-sheet-footer){display:none!important}
+ #nw-letter-sheet .nw-letter-sheet-v2 .nw-letter-sheet-section-title{margin:.2rem 0 .45rem;gap:.5rem}
+ #nw-letter-sheet .nw-letter-sheet-v2 .nw-letter-sheet-section-name{font-size:.96rem}
+ #nw-letter-sheet .nw-letter-sheet-v2 .nw-letter-sheet-number,#nw-letter-sheet .nw-letter-sheet-v2 .nw-letter-sheet-hint{font-size:.7rem}
+ #nw-letter-sheet .nw-letter-sheet-v2 .nw-letter-sheet-grid{width:100%;max-height:none;border-radius:0}
+ #nw-letter-sheet .nw-letter-sheet-v2 .nw-letter-sheet-word-head{font-size:.6rem;padding:.3rem 0}
+ #nw-letter-sheet .nw-letter-sheet-v2 .nw-letter-sheet-word-row{min-height:clamp(3.8rem,8vw,5rem)}
+ #nw-letter-sheet .nw-letter-sheet-v2 .nw-letter-sheet-word-form{font-size:clamp(.85rem,2.8vw,1.35rem);font-weight:580;line-height:1.45}
+ #nw-letter-sheet .nw-letter-sheet-v2 .nw-letter-sheet-word-ghost{font-size:clamp(.8rem,2.4vw,1.35rem)}
+ #nw-letter-sheet .nw-letter-sheet-v2 :is(.nw-letter-sheet-word-gloss,.nw-letter-sheet-word-roman){font-size:.65rem}
+ @media (max-width:600px){#nw-letter-sheet .nw-letter-sheet-hint{display:none}#nw-letter-sheet .nw-letter-sheet-word-info{padding-right:3px}#nw-letter-sheet .nw-letter-sheet-word-row[data-long=true] .nw-letter-sheet-word-ghost{font-size:.7rem}}
+}
+
+@page nwLetterSheet {size:A4 portrait;margin:12mm}
+@media print {
+ body.nw-printing-letter #nw-letter-sheet-print-host .nw-letter-sheet-page.nw-letter-sheet-v2 {
+   page:nwLetterSheet;display:grid!important;width:100%!important;height:271.5mm;min-height:0;max-height:271.5mm;
+   grid-template-rows:10mm 35mm 31mm 69mm minmax(0,1fr) 6mm;gap:3mm;margin:0!important;padding:0!important;
+   align-content:stretch;page-break-inside:avoid;break-inside:avoid;box-shadow:none!important;border:0!important;border-radius:0!important;
+   font-size:10pt;line-height:1.2;color:#25352f!important;background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+ }
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 * {text-shadow:none;box-shadow:none;min-width:0}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 :is(.nw-letter-sheet-header,.nw-letter-sheet-footer) {display:flex!important;position:static!important;inset:auto!important;background:transparent!important;padding:0!important;border-radius:0!important;margin:0!important;color:var(--dim)}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-header{align-self:stretch;align-items:flex-start!important;justify-content:space-between;gap:5mm;border-bottom:1.2pt solid var(--ink);font-size:9pt;padding-top:.5mm!important}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-imprint{font-size:13pt;line-height:1;font-weight:750;letter-spacing:-.04em;color:var(--ink)}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-fields{display:flex;min-width:0;gap:5mm}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-field{display:flex;align-items:baseline;gap:2mm;font:500 8pt/1.25 var(--ui)}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-field-rule{display:block;width:35mm;min-width:0;height:3mm}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-field:last-child .nw-letter-sheet-field-rule{width:22mm}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-hero{gap:6mm;align-items:center;justify-content:space-between}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-key{flex:0 1 31%;min-width:0}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-kicker{font:650 7.5pt/1.1 var(--ui);color:var(--dim);letter-spacing:.095em;text-transform:uppercase}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-title{margin:1mm 0 0!important;gap:2.5mm;align-items:baseline}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-letter{font:530 40pt/1.3 var(--ne)}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-roman{font:500 10pt/1.25 var(--ui);color:var(--dim)}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-example{display:flex!important;flex:1 1 auto;align-items:flex-start;gap:1mm;margin:0!important;padding:0!important}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-word{font:600 20pt/1.32 var(--ne)}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-meaning{font:400 9pt/1.3 var(--ui);color:var(--dim)}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-illustration{display:grid;width:48mm;height:35mm;font-size:25pt}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 :is(.nw-letter-sheet-sequence,.nw-letter-sheet-practice){display:flex!important;flex-direction:column;justify-content:flex-start;gap:1.8mm;min-height:0;margin:0!important;padding:0}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-section-title{flex:none;min-height:5mm;align-items:baseline;gap:2mm}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-section-name{font-size:11pt;color:var(--ink)}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-number,#nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-hint{font-size:7.25pt}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-step-strip{flex:1}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-step-no{font-size:7pt}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-sequence-svg{width:auto;height:100%;max-height:22.8mm;max-width:90%}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-grid{display:block;width:100%!important;height:auto!important;max-height:62.1mm!important;border-radius:0;flex:0 0 auto}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-words{display:flex;flex-direction:column;gap:1.1mm;min-height:0;margin:0}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-word-head{flex:none;font:650 7pt/1.35 var(--ui);padding-top:.5mm}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-word-list{flex:1;min-height:0}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-word-form{font:570 15pt/1.35 var(--ne)}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-word-info{padding-right:3mm}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-word-roman{font-size:7.7pt}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-word-gloss{font-size:8.2pt}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-word-ghost{font-size:19pt;line-height:1.45}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-word-row[data-long=true] .nw-letter-sheet-word-ghost{font-size:14.2pt}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-word-row[data-long=true] .nw-letter-sheet-word-form{font-size:13pt}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-footer{display:flex!important;align-items:flex-end!important;justify-content:space-between;gap:4mm;font:500 7.5pt/1.3 var(--ui);border-top:1px solid var(--rule)}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-footer a{color:var(--dim)!important;text-decoration:none}
+ #nw-letter-sheet-print-host .nw-letter-sheet-v2 .nw-letter-sheet-static-note{font:400 10pt/1.45 var(--ui);color:var(--dim)}
+}

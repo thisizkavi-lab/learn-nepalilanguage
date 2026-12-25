@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t d">
+<title id="t">Knowledgeable</title><desc id="d">A leafy tree grows from the spine of an open book, an image of knowledge taking root and growing.</desc>
+<path fill="#f6f1e7" d="M36 115c-2-33 19-62 51-72 34-11 56-5 86-13 38-11 67-1 82 27 17 31 5 73-22 96-23 18-53 25-92 25-56 1-102-14-105-63Z"/>
+<circle cx="192" cy="55" r="22" fill="#f1d79f"/>
+<path fill="#e3ddc9" d="M39 171c29-9 71-9 109-7 45 2 83-3 114 3-37 10-70 13-112 13-52 0-90-1-111-9Z"/>
+<!-- Two uneven, turning sheets, joined by a curved bound spine. -->
+<path fill="#83564b" d="M48 149c27-4 65-3 96 11 24-14 57-20 95-18l8 13c-37 0-75 7-100 21-31-10-62-17-94-17Z"/>
+<path fill="#aa735d" d="M49 151c30-4 63 0 95 12l1 10c-34-11-64-16-92-16Z"/>
+<path fill="#d4bd95" d="M56 144c24-5 59 0 88 14 24-15 60-21 89-21l9 14c-37 0-69 8-96 23-29-12-56-18-91-18Z"/>
+<path fill="#e5d3ad" d="M58 140c25-3 59 1 86 15 25-16 53-21 85-23l9 16c-35 1-67 9-93 23-27-13-59-19-90-18Z"/>
+<path fill="#fbf0d6" d="M63 129c25-4 55 3 80 21l2 17c-27-15-52-22-88-20Z"/>
+<path fill="#efe0bc" d="M143 150c20-17 51-26 81-27l9 21c-34 0-64 10-88 23Z"/>
+<path fill="none" stroke="#c4aa81" stroke-linecap="round" stroke-width="1.5" d="M65 149c27 1 48 6 72 17m21-4c22-10 44-16 72-18m-71 21c26-11 48-15 69-16"/>
+<path fill="none" stroke="#b39c76" stroke-linecap="round" stroke-width="1.2" d="M76 134c17 0 31 4 47 11m-51-6c18 0 34 4 46 9"/>
+<path fill="#a86752" d="m192 142 7-2 5 15-5-1-4 5Z"/>
+<!-- An original branching symbol, not a portrait or an attainment stereotype. -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="#866d4d" stroke-width="4.2" d="M145 151c-1-19 0-32 8-48 7-14 10-30 7-46"/>
+  <path stroke="#8b7655" stroke-width="3.3" d="M150 111c-6-9-12-14-22-20m26 10c10-12 20-16 32-19m-28-5c-7-6-13-11-17-18"/>
+  <path stroke="#9c805a" stroke-width="2.7" d="M146 129c-7-6-16-9-24-11"/>
+</g>
+<path fill="#94a578" d="M129 92c-12 1-25-5-30-20 17 2 26 10 30 20Z"/>
+<path fill="#708d68" d="M132 96c-6-10-7-22-2-30 8 10 9 23 2 30Z"/>
+<path fill="#bec19a" d="M125 120c-11 6-25 5-35-5 11-6 25-5 35 5Z"/>
+<path fill="#7e9874" d="M140 61c-10-2-18-12-19-25 13 4 19 13 19 25Z"/>
+<path fill="#adba8c" d="M159 64c-3-13 1-25 11-33 3 14-1 25-11 33Z"/>
+<path fill="#708c69" d="M177 85c1-12 9-21 21-24-2 14-10 21-21 24Z"/>
+<path fill="#a7b78b" d="M183 83c12-8 23-8 34-3-10 9-23 11-34 3Z"/>
+<path fill="none" stroke="#e1dec2" stroke-width="1.15" stroke-linecap="round" d="m104 76 19 13m7-16 2 17m-35 25 20 3M127 42l9 14m30-18-6 17m31 11-11 14m11 2 17-2"/>
+</svg>
